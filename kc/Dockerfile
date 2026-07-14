@@ -1,0 +1,21 @@
+ARG KC_VER=23.0
+
+FROM quay.io/keycloak/keycloak:${KC_VER}
+
+# Copy realms
+COPY import/ /opt/keycloak/data/import/
+
+# Default configuration
+ENV KC_DB=postgres \
+    KC_DB_URL=jdbc:postgresql://pgdb:5432/kc \
+    KC_DB_USERNAME=kc_owner \
+    KC_HOSTNAME=localhost \
+    KC_HOSTNAME_STRICT=false \
+    KC_HOSTNAME_STRICT_HTTPS=false \
+    KC_LOG_LEVEL=info \
+    KC_METRICS_ENABLED=true \
+    KC_HEALTH_ENABLED=true \
+    KC_HTTP_ENABLED=true
+
+ENTRYPOINT ["/opt/keycloak/bin/kc.sh"]
+CMD ["start", "--import-realm"]
