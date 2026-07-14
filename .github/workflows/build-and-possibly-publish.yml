@@ -1,4 +1,4 @@
-name: Build Docker Images
+name: Build (& on main branch publish) docker images
 
 on:
   push:
@@ -53,7 +53,7 @@ jobs:
       - name: Build ${{ matrix.image }}
         uses: docker/build-push-action@v7
         with:
-          context: /${{ matrix.image }}
+          context: ./${{ matrix.image }}
           push: ${{ github.ref == 'refs/heads/main' }}
           build-args: |
             BUILD_MODE=CI
