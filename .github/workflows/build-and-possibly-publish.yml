@@ -1,20 +1,21 @@
-name: Build and publish Docker image
+name: Build Docker Images
 
 on:
   push:
-    branches: [ main ]
+    branches-ignore:
+      - main
+  pull_request:
   workflow_dispatch:
 
-permissions:
-  contents: read
-  packages: write
-
-env:
-  IMAGE_NAME: ${{ github.event.repository.name }}
-
 jobs:
-  build-and-push:
+  build:
     runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        image:
+          - kc
+
     steps:
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@v4
@@ -23,13 +24,6 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Log in to Docker Hub
-        uses: docker/login-action@v4
-        with:
-          registry: docker.io
-          username: ${{ vars.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
-      
       - name: Checkout repository
         uses: actions/checkout@v7
 
@@ -41,31 +35,28 @@ jobs:
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
-      
+
       - name: Lowercase repository owner
         run: |
           echo "OWNER_LOWERCASE=$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
-      
+
       - name: Create Root CA file
         env:
           ROOT_CA: ${{ secrets.ROOT_CA }}
         run: |
           mkdir -p ./dc/os/.tls
           echo "$ROOT_CA" > ./dc/os/.tls/root-ca.pem
-      
+
       - name: Create empty .nuget folder
         run: mkdir .nuget
 
-      - name: Build and push images
+      - name: Build ${{ matrix.image }}
         uses: docker/build-push-action@v7
         with:
-          context: .
-          file: ./app/Dockerfile
+          context: /${{ matrix.image }}
           push: ${{ github.ref == 'refs/heads/main' }}
           build-args: |
             BUILD_MODE=CI
           tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/${{ env.IMAGE_NAME }}:latest
-            docker.io/${{ vars.DOCKERHUB_USERNAME }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
-            docker.io/${{ vars.DOCKERHUB_USERNAME }}/${{ env.IMAGE_NAME }}:latest
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/${{ matrix.image }}:${{ github.sha }}
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/${{ matrix.image }}:latest
