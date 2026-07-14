@@ -27,8 +27,25 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Create .env file
-        run: cp +env .env
+      - name: Prepare
+        run: |
+          cp +env .env
+          mkdir -p opensearch/.tls
+          cat > opensearch/.tls/root-ca.pem <<'EOF'
+          ${{ secrets.ROOT_CA_PEM }}
+          EOF
+          cat > opensearch/.tls/admin.pem <<'EOF'
+          ${{ secrets.ADMIN_PUB_PEM }}
+          EOF
+          cat > opensearch/.tls/admin-key.pem <<'EOF'
+          ${{ secrets.ADMIN_KEY_PEM }}
+          EOF
+          cat > opensearch/.tls/node1.pem <<'EOF'
+          ${{ secrets.NODE1_PUB_PEM }}
+          EOF
+          cat > opensearch/.tls/node1-key.pem <<'EOF'
+          ${{ secrets.NODE1_KEY_PEM }}
+          EOF
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
@@ -47,8 +64,8 @@ jobs:
           mkdir -p ./dc/os/.tls
           echo "$ROOT_CA" > ./dc/os/.tls/root-ca.pem
 
-      - name: Create empty .nuget folder
-        run: mkdir .nuget
+      - name: Push?
+        run: echo ${{ github.ref == 'refs/heads/main' }}
 
       - name: Build ${{ matrix.image }}
         uses: docker/build-push-action@v7

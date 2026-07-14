@@ -1,5 +1,3 @@
-ARG KC_VER=23.0
-
 FROM quay.io/keycloak/keycloak:${KC_VER}
 
 # Copy realms

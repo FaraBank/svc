@@ -15,6 +15,10 @@ indent_style = tab
 indent_size = tab
 max_line_length = 200
 
+[*.{yml,yaml}]
+indent_style = space
+indent_size = 2
+
 # C# files
 [*.cs]
 csharp_place_constructor_initializer_on_same_line = true

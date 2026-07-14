@@ -1,0 +1,24 @@
+FROM opensearchproject/opensearch:${OS_VER}
+
+# Configuration
+COPY os_eg_cfg.yml /usr/share/opensearch/config/opensearch.yml
+
+# Security configuration
+COPY eg/os_eg_users.yml /usr/share/opensearch/config/opensearch-security/internal_users.yml
+COPY eg/os_eg_roles.yml /usr/share/opensearch/config/opensearch-security/roles.yml
+COPY eg/os_eg_roers.yml /usr/share/opensearch/config/opensearch-security/roles_mapping.yml
+COPY eg/os_eg_auth_config.yml /usr/share/opensearch/config/opensearch-security/config.yml
+
+# TLS certificates
+COPY .tls/root-ca.pem /usr/share/opensearch/config/root-ca.pem
+COPY .tls/admin.pem /usr/share/opensearch/config/admin.pem
+COPY .tls/admin-key.pem /usr/share/opensearch/config/admin-key.pem
+COPY .tls/node1.pem /usr/share/opensearch/config/node1.pem
+COPY .tls/node1-key.pem /usr/share/opensearch/config/node1-key.pem
+
+# Default configuration
+ENV discovery.type=single-node
+ENV bootstrap.memory_lock=true
+ENV OPENSEARCH_JAVA_OPTS="-Xms512m -Xmx512m"
+ENV DISABLE_INSTALL_DEMO_CONFIG=true
+ENV DISABLE_SECURITY_PLUGIN=false
