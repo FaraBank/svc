@@ -22,20 +22,20 @@ jobs:
 
       - name: Prepare
         run: |
-          mkdir -p os/.tls
-          cat > os/.tls/root-ca.pem <<'EOF'
+          mkdir -p os/eg/.tls
+          cat > os/eg/.tls/root-ca.pem <<'EOF'
           ${{ secrets.ROOT_CA_PEM }}
           EOF
-          cat > os/.tls/admin.pem <<'EOF'
+          cat > os/eg/.tls/admin.pem <<'EOF'
           ${{ secrets.ADMIN_PUB_PEM }}
           EOF
-          cat > os/.tls/admin-key.pem <<'EOF'
+          cat > os/eg/.tls/admin-key.pem <<'EOF'
           ${{ secrets.ADMIN_KEY_PEM }}
           EOF
-          cat > os/.tls/node1.pem <<'EOF'
+          cat > os/eg/.tls/node1.pem <<'EOF'
           ${{ secrets.NODE1_PUB_PEM }}
           EOF
-          cat > os/.tls/node1-key.pem <<'EOF'
+          cat > os/eg/.tls/node1-key.pem <<'EOF'
           ${{ secrets.NODE1_KEY_PEM }}
           EOF
 
@@ -56,10 +56,10 @@ jobs:
       - name: Push?
         run: echo ${{ github.ref == 'refs/heads/main' }}
 
-      - name: Build ${{ matrix.image }}
+      - name: Build OpenSearch Engine
         uses: docker/build-push-action@v7
         with:
-          context: ./os
+          context: ./os/eg
           push: ${{ github.ref == 'refs/heads/main' }}
           build-args: |
             BUILD_MODE=CI
