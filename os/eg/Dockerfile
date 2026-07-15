@@ -2,9 +2,7 @@ ARG OS_VER
 FROM opensearchproject/opensearch:${OS_VER}
 
 # Configuration
-COPY ./os_eg_cfg.yml /usr/share/opensearch/config/opensearch.yml
-
-# Security configuration
+COPY ./cfg/os_eg_cfg.yml /usr/share/opensearch/config/opensearch.yml
 COPY ./cfg/os_eg_users.yml /usr/share/opensearch/config/opensearch-security/internal_users.yml
 COPY ./cfg/os_eg_roles.yml /usr/share/opensearch/config/opensearch-security/roles.yml
 COPY ./cfg/os_eg_roers.yml /usr/share/opensearch/config/opensearch-security/roles_mapping.yml
