@@ -22,7 +22,7 @@ jobs:
 
       - name: Prepare
         run: |
-          cp +env .env
+          cp +env ./kc/.env
           EOF
 
       - name: Set up QEMU
@@ -30,7 +30,7 @@ jobs:
 
       - name: Load .env
         run: |
-          cat .env >> $GITHUB_ENV
+          cat ./kc/env >> $GITHUB_ENV
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
@@ -51,5 +51,5 @@ jobs:
             BUILD_MODE=CI
             KC_VER=${{ env.KC_VER }}
           tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/KeyCloak:${{ github.sha }}
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/KeyCloak:latest
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/keycloak:${{ github.sha }}
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/keycloak:latest
