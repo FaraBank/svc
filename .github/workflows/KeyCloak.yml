@@ -20,17 +20,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Prepare
-        run: |
-          cp +env ./kc/.env
-          EOF
-
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
 
-      - name: Load .env
+      - name: Load +env
         run: |
-          cat ./kc/env >> $GITHUB_ENV
+          cat +env >> $GITHUB_ENV
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
