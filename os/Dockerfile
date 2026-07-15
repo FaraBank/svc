@@ -1,3 +1,4 @@
+ARG OS_VER
 FROM opensearchproject/opensearch:${OS_VER}
 
 # Configuration

@@ -1,20 +1,13 @@
-name: Build (& on main branch publish) docker images
+name: OpenSearch
 
 on:
   push:
-    branches-ignore:
-      - main
   pull_request:
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
-    strategy:
-      matrix:
-        image:
-          - kc
 
     steps:
       - name: Log in to GitHub Container Registry
@@ -30,25 +23,29 @@ jobs:
       - name: Prepare
         run: |
           cp +env .env
-          mkdir -p opensearch/.tls
-          cat > opensearch/.tls/root-ca.pem <<'EOF'
+          mkdir -p os/.tls
+          cat > os/.tls/root-ca.pem <<'EOF'
           ${{ secrets.ROOT_CA_PEM }}
           EOF
-          cat > opensearch/.tls/admin.pem <<'EOF'
+          cat > os/.tls/admin.pem <<'EOF'
           ${{ secrets.ADMIN_PUB_PEM }}
           EOF
-          cat > opensearch/.tls/admin-key.pem <<'EOF'
+          cat > os/.tls/admin-key.pem <<'EOF'
           ${{ secrets.ADMIN_KEY_PEM }}
           EOF
-          cat > opensearch/.tls/node1.pem <<'EOF'
+          cat > os/.tls/node1.pem <<'EOF'
           ${{ secrets.NODE1_PUB_PEM }}
           EOF
-          cat > opensearch/.tls/node1-key.pem <<'EOF'
+          cat > os/.tls/node1-key.pem <<'EOF'
           ${{ secrets.NODE1_KEY_PEM }}
           EOF
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
+
+      - name: Load .env
+        run: |
+          cat .env >> $GITHUB_ENV
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
@@ -57,23 +54,17 @@ jobs:
         run: |
           echo "OWNER_LOWERCASE=$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
 
-      - name: Create Root CA file
-        env:
-          ROOT_CA: ${{ secrets.ROOT_CA }}
-        run: |
-          mkdir -p ./dc/os/.tls
-          echo "$ROOT_CA" > ./dc/os/.tls/root-ca.pem
-
       - name: Push?
         run: echo ${{ github.ref == 'refs/heads/main' }}
 
       - name: Build ${{ matrix.image }}
         uses: docker/build-push-action@v7
         with:
-          context: ./${{ matrix.image }}
+          context: ./os
           push: ${{ github.ref == 'refs/heads/main' }}
           build-args: |
             BUILD_MODE=CI
+            OS_VER=${{ env.OS_VER }}
           tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/${{ matrix.image }}:${{ github.sha }}
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/${{ matrix.image }}:latest
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/OpenSearch:${{ github.sha }}
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/OpenSearch:latest

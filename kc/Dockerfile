@@ -1,3 +1,4 @@
+ARG KC_VER
 FROM quay.io/keycloak/keycloak:${KC_VER}
 
 # Copy realms
