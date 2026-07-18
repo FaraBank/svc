@@ -19,7 +19,7 @@ RUN test -n "${PG_FW_VER}" && echo "PG_FW_VER=${PG_FW_VER}"
 COPY migrations/ /migrations
 
 # Install dependencies
-RUN apt-get update && apt-get install -y curl ca-certificates tar
+RUN apt-get update && apt-get install -y curl ca-certificates tar openjdk-21-jre-headless
 
 # Download Flyway
 RUN echo "Downloading Flyway from: https://github.com/flyway/flyway/releases/download/flyway-${PG_FW_VER}/flyway-commandline-${PG_FW_VER}.tar.gz" && \
