@@ -3,8 +3,8 @@ name: OpenSearch
 on:
   push:
     paths:
-      - OpenSearch/**
-      - .github/workflows/KeyCloak.yml
+      - OpenSearch/Engine/**
+      - .github/workflows/OpenSearch.yml
       - '\+env'
   workflow_dispatch:
 
@@ -62,11 +62,11 @@ jobs:
       - name: Build OpenSearch Engine
         uses: docker/build-push-action@v7
         with:
-          context: ./os/eg
+          context: ./OpenSearch/Engine
           push: ${{ github.ref == 'refs/heads/main' }}
           build-args: |
             BUILD_MODE=CI
-            OS_VER=${{ env.OS_VER }}
+            OS_EG_VER=${{ env.OS_EG_VER }}
           tags: |
             ghcr.io/${{ env.OWNER_LOWERCASE }}/opensearch:${{ github.sha }}
             ghcr.io/${{ env.OWNER_LOWERCASE }}/opensearch:latest

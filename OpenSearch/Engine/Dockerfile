@@ -1,5 +1,5 @@
-ARG OS_VER
-FROM opensearchproject/opensearch:${OS_VER}
+ARG OS_EG_VER
+FROM opensearchproject/opensearch:${OS_EG_VER}
 
 # Configuration
 COPY ./cfg/os_eg_cfg.yml /usr/share/opensearch/config/opensearch.yml

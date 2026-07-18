@@ -47,7 +47,7 @@ jobs:
           push: ${{ github.ref == 'refs/heads/main' }}
           build-args: |
             BUILD_MODE=CI
-            KC_VER=${{ env.KC_VER }}
+            KC_EG_VER=${{ env.KC_EG_VER }}
           tags: |
             ghcr.io/${{ env.OWNER_LOWERCASE }}/keycloak:${{ github.sha }}
             ghcr.io/${{ env.OWNER_LOWERCASE }}/keycloak:latest
