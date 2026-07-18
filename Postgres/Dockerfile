@@ -26,9 +26,6 @@ RUN echo "Downloading Flyway from: https://github.com/flyway/flyway/releases/dow
     curl -fSL "https://github.com/flyway/flyway/releases/download/flyway-${PG_FW_VER}/flyway-commandline-${PG_FW_VER}.tar.gz" \
     -o /tmp/flyway.tar.gz
 
-# Verify downloaded file
-RUN ls -lh /tmp/flyway.tar.gz && file /tmp/flyway.tar.gz
-
 # Extract Flyway
 RUN tar -xzf /tmp/flyway.tar.gz -C /opt
 
