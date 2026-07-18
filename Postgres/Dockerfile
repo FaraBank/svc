@@ -22,7 +22,7 @@ COPY migrations/ /migrations
 RUN apt-get update && apt-get install -y curl ca-certificates tar
 
 # Download Flyway
-RUN echo "Downloading Flyway version: ${PG_FW_VER}" && \
+RUN echo "Downloading Flyway from: https://repo1.maven.org/maven2/org/flywaydb/flyway-commandline/${PG_FW_VER}/flyway-commandline-${PG_FW_VER}-linux-x64.tar.gz" && \
     curl -fSL "https://repo1.maven.org/maven2/org/flywaydb/flyway-commandline/${PG_FW_VER}/flyway-commandline-${PG_FW_VER}-linux-x64.tar.gz" \
     -o /tmp/flyway.tar.gz
 
