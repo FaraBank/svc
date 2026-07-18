@@ -44,8 +44,7 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: ./Postgres
-          push: true
-          #push: ${{ github.ref == 'refs/heads/main' }}
+          push: ${{ github.ref == 'refs/heads/main' }}
           build-args: |
             BUILD_MODE=CI
             PG_EG_VER=${{ env.PG_EG_VER }}
@@ -55,5 +54,5 @@ jobs:
             POSTGRES_FB_DML_API_PASSWORD=${{ env.POSTGRES_FB_DML_API_PASSWORD }}
             POSTGRES_KC_OWNER_PASSWORD=${{ env.POSTGRES_KC_OWNER_PASSWORD }}
           tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/opensearch:${{ github.sha }}
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/opensearch:dev
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/Postgres:${{ github.sha }}
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/Postgres:dev
