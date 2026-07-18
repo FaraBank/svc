@@ -50,4 +50,4 @@ jobs:
             KC_EG_VER=${{ env.KC_EG_VER }}
           tags: |
             ghcr.io/${{ env.OWNER_LOWERCASE }}/keycloak:${{ github.sha }}
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/keycloak:latest
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/keycloak:dev

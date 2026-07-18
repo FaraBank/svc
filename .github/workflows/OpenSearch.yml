@@ -69,4 +69,4 @@ jobs:
             OS_EG_VER=${{ env.OS_EG_VER }}
           tags: |
             ghcr.io/${{ env.OWNER_LOWERCASE }}/opensearch:${{ github.sha }}
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/opensearch:latest
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/opensearch:dev
