@@ -2,7 +2,7 @@ ARG PG_EG_VER
 ARG PG_FW_VER
 FROM postgres:${PG_EG_VER}
 
-RUN echo ${PG_FW_VER}
+RUN echo "PG_FW_VER:${PG_FW_VER}"
 
 # Passwords baked into image
 ARG POSTGRES_FB_OWNER_PASSWORD
