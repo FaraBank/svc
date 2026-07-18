@@ -5,7 +5,7 @@ on:
     paths:
       - OpenSearch/**
       - .github/workflows/KeyCloak.yml
-      - +env
+      - '\+env'
   workflow_dispatch:
 
 jobs:
