@@ -29,11 +29,14 @@ RUN echo "Downloading Flyway from: https://github.com/flyway/flyway/releases/dow
 # Extract Flyway
 RUN tar -xzf /tmp/flyway.tar.gz -C /opt
 
-# Create Flyway command
-RUN ln -s /opt/flyway-${PG_FW_VER}/flyway /usr/local/bin/flyway
+# Show extracted files
+RUN ls -la /opt && find /opt -maxdepth 3
 
-# Verify Flyway installation
-RUN flyway -v
+# Create symlink to the actual executable
+RUN ln -sf /opt/flyway-${PG_FW_VER}/flyway /usr/local/bin/flyway
+
+# Verify installation
+RUN /usr/local/bin/flyway -v
 
 # Show migration files copied into image
 RUN echo "Migration files:" && find /migrations -type f -print
