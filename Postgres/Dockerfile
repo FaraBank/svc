@@ -1,6 +1,6 @@
-ARG PG_VER
-ARG FW_VER
-FROM postgres:${PG_VER}
+ARG PG_EG_VER
+ARG PG_FW_VER
+FROM postgres:${PG_EG_VER}
 
 # Passwords baked into image
 ARG POSTGRES_FB_OWNER_PASSWORD
@@ -16,9 +16,9 @@ ENV POSTGRES_KC_OWNER_PASSWORD=${POSTGRES_KC_OWNER_PASSWORD}
 # Install Flyway
 RUN apt-get update && \
     apt-get install -y curl ca-certificates tar && \
-    curl -L https://repo1.maven.org/maven2/org/flywaydb/flyway-commandline/${FW_VER}/flyway-commandline-${FW_VER}-linux-x64.tar.gz \
+    curl -L https://repo1.maven.org/maven2/org/flywaydb/flyway-commandline/${PG_FW_VER}/flyway-commandline-${PG_FW_VER}-linux-x64.tar.gz \
     | tar -xz -C /opt && \
-    ln -s /opt/flyway-${FW_VER}/flyway /usr/local/bin/flyway && \
+    ln -s /opt/flyway-${PG_FW_VER}/flyway /usr/local/bin/flyway && \
     apt-get remove -y curl && \
     apt-get autoremove -y && \
     apt-get clean && \

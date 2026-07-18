@@ -40,15 +40,15 @@ jobs:
       - name: Push?
         run: echo ${{ github.ref == 'refs/heads/main' }}
 
-      - name: Build OpenSearch Engine
+      - name: Build Postgres Engine
         uses: docker/build-push-action@v7
         with:
           context: ./Postgres
           push: ${{ github.ref == 'refs/heads/main' }}
           build-args: |
             BUILD_MODE=CI
-            PG_VER=${{ env.PG_VER }}
-            FW_VER=${{ env.FW_VER }}
+            PG_DB_VER=${{ env.PG_DB_VER }}
+            PG_FW_VER=${{ env.PG_FW_VER }}
             POSTGRES_FB_OWNER_PASSWORD=${{ env.POSTGRES_FB_OWNER_PASSWORD }}
             POSTGRES_FB_DDL_FLYWAY_PASSWORD=${{ env.POSTGRES_FB_DDL_FLYWAY_PASSWORD }}
             POSTGRES_FB_DML_API_PASSWORD=${{ env.POSTGRES_FB_DML_API_PASSWORD }}
