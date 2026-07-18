@@ -25,7 +25,7 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/*
 
 # Initialization
-COPY init.sh /docker-entrypoint-initdb.d/01-init.sh
+COPY pg.sh /docker-entrypoint-initdb.d/01-init.sh
 
 # Flyway
 COPY migrations/ /migrations
