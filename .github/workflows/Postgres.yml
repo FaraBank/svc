@@ -1,20 +1,16 @@
-name: Build (& on main branch publish) docker images
+name: PostgreSQL
 
 on:
   push:
-    branches-ignore:
-      - main
-  pull_request:
+    paths:
+      - Postgres/**
+      - .github/workflows/Postgres.yml
+      - '\+env'
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
-    strategy:
-      matrix:
-        image:
-          - kc
 
     steps:
       - name: Log in to GitHub Container Registry
@@ -27,11 +23,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Create .env file
-        run: cp +env .env
-
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
+
+      - name: Load +env
+        run: |
+          cat +env >> $GITHUB_ENV
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
@@ -40,23 +37,22 @@ jobs:
         run: |
           echo "OWNER_LOWERCASE=$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
 
-      - name: Create Root CA file
-        env:
-          ROOT_CA: ${{ secrets.ROOT_CA }}
-        run: |
-          mkdir -p ./dc/os/.tls
-          echo "$ROOT_CA" > ./dc/os/.tls/root-ca.pem
+      - name: Push?
+        run: echo ${{ github.ref == 'refs/heads/main' }}
 
-      - name: Create empty .nuget folder
-        run: mkdir .nuget
-
-      - name: Build ${{ matrix.image }}
+      - name: Build Postgres Engine
         uses: docker/build-push-action@v7
         with:
-          context: ./${{ matrix.image }}
+          context: ./Postgres
           push: ${{ github.ref == 'refs/heads/main' }}
           build-args: |
             BUILD_MODE=CI
+            PG_EG_VER=${{ env.PG_EG_VER }}
+            PG_FW_VER=${{ env.PG_FW_VER }}
+            POSTGRES_FB_OWNER_PASSWORD=${{ env.POSTGRES_FB_OWNER_PASSWORD }}
+            POSTGRES_FB_DDL_FLYWAY_PASSWORD=${{ env.POSTGRES_FB_DDL_FLYWAY_PASSWORD }}
+            POSTGRES_FB_DML_API_PASSWORD=${{ env.POSTGRES_FB_DML_API_PASSWORD }}
+            POSTGRES_KC_OWNER_PASSWORD=${{ env.POSTGRES_KC_OWNER_PASSWORD }}
           tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/${{ matrix.image }}:${{ github.sha }}
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/${{ matrix.image }}:latest
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/postgres:${{ github.sha }}
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/postgres:dev

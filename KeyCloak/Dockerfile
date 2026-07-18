@@ -1,6 +1,5 @@
-ARG KC_VER=23.0
-
-FROM quay.io/keycloak/keycloak:${KC_VER}
+ARG KC_EG_VER
+FROM quay.io/keycloak/keycloak:${KC_EG_VER}
 
 # Copy realms
 COPY import/ /opt/keycloak/data/import/

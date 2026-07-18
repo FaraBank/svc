@@ -1,0 +1,72 @@
+name: OpenSearch
+
+on:
+  push:
+    paths:
+      - OpenSearch/Engine/**
+      - .github/workflows/OpenSearch.yml
+      - '\+env'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Prepare
+        run: |
+          mkdir -p OpenSearch/Engine/.tls
+          cat > OpenSearch/Engine/.tls/root-ca.pem <<'EOF'
+          ${{ secrets.ROOT_CA_PEM }}
+          EOF
+          cat > OpenSearch/Engine/.tls/admin.pem <<'EOF'
+          ${{ secrets.ADMIN_PUB_PEM }}
+          EOF
+          cat > OpenSearch/Engine/.tls/admin-key.pem <<'EOF'
+          ${{ secrets.ADMIN_KEY_PEM }}
+          EOF
+          cat > OpenSearch/Engine/.tls/node1.pem <<'EOF'
+          ${{ secrets.NODE1_PUB_PEM }}
+          EOF
+          cat > OpenSearch/Engine/.tls/node1-key.pem <<'EOF'
+          ${{ secrets.NODE1_KEY_PEM }}
+          EOF
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v4
+
+      - name: Load +env
+        run: |
+          cat +env >> $GITHUB_ENV
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Lowercase repository owner
+        run: |
+          echo "OWNER_LOWERCASE=$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
+
+      - name: Push?
+        run: echo ${{ github.ref == 'refs/heads/main' }}
+
+      - name: Build OpenSearch Engine
+        uses: docker/build-push-action@v7
+        with:
+          context: ./OpenSearch/Engine
+          push: ${{ github.ref == 'refs/heads/main' }}
+          build-args: |
+            BUILD_MODE=CI
+            OS_EG_VER=${{ env.OS_EG_VER }}
+          tags: |
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/opensearch:${{ github.sha }}
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/opensearch:dev
