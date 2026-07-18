@@ -36,13 +36,11 @@ RUN ls -la /opt && find /opt -maxdepth 3
 RUN ln -sf /opt/flyway-${PG_FW_VER}/flyway /usr/local/bin/flyway
 
 # Verify installation
+RUN java -version
 RUN /usr/local/bin/flyway -v
 
 # Show migration files copied into image
 RUN echo "Migration files:" && find /migrations -type f -print
-
-# Run migration with detailed output
-RUN flyway -X -locations=filesystem:/migrations migrate
 
 # Cleanup
 RUN apt-get remove -y curl && \
