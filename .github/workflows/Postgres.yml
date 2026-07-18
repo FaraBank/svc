@@ -43,7 +43,7 @@ jobs:
       - name: Build OpenSearch Engine
         uses: docker/build-push-action@v7
         with:
-          context: ./os/eg
+          context: ./Postgres
           push: ${{ github.ref == 'refs/heads/main' }}
           build-args: |
             BUILD_MODE=CI

@@ -2,7 +2,10 @@ name: KeyCloak
 
 on:
   push:
-  pull_request:
+    paths:
+      - KeyCloak/**
+      - .github/workflows/KeyCloak.yml
+      - .env
   workflow_dispatch:
 
 jobs:
@@ -40,7 +43,7 @@ jobs:
       - name: Build KeyCloak
         uses: docker/build-push-action@v7
         with:
-          context: ./kc
+          context: ./KeyCloak
           push: ${{ github.ref == 'refs/heads/main' }}
           build-args: |
             BUILD_MODE=CI

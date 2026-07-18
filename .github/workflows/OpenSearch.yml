@@ -2,7 +2,10 @@ name: OpenSearch
 
 on:
   push:
-  pull_request:
+    paths:
+      - OpenSearch/**
+      - .github/workflows/OpenSearch.yml
+      - .env
   workflow_dispatch:
 
 jobs:
@@ -59,7 +62,7 @@ jobs:
       - name: Build OpenSearch Engine
         uses: docker/build-push-action@v7
         with:
-          context: ./os/eg
+          context: ./OpenSearch/eg
           push: ${{ github.ref == 'refs/heads/main' }}
           build-args: |
             BUILD_MODE=CI
