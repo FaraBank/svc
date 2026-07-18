@@ -54,5 +54,5 @@ jobs:
             POSTGRES_FB_DML_API_PASSWORD=${{ env.POSTGRES_FB_DML_API_PASSWORD }}
             POSTGRES_KC_OWNER_PASSWORD=${{ env.POSTGRES_KC_OWNER_PASSWORD }}
           tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/Postgres:${{ github.sha }}
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/Postgres:dev
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/postgres:${{ github.sha }}
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/postgres:dev
