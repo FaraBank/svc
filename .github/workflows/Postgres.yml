@@ -47,7 +47,7 @@ jobs:
           push: ${{ github.ref == 'refs/heads/main' }}
           build-args: |
             BUILD_MODE=CI
-            PG_DB_VER=${{ env.PG_DB_VER }}
+            PG_EG_VER=${{ env.PG_EG_VER }}
             PG_FW_VER=${{ env.PG_FW_VER }}
             POSTGRES_FB_OWNER_PASSWORD=${{ env.POSTGRES_FB_OWNER_PASSWORD }}
             POSTGRES_FB_DDL_FLYWAY_PASSWORD=${{ env.POSTGRES_FB_DDL_FLYWAY_PASSWORD }}
