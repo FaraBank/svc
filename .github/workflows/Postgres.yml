@@ -43,7 +43,24 @@ jobs:
       - name: Build Postgres Engine
         uses: docker/build-push-action@v7
         with:
-          context: ./Postgres
+          context: ./Postgres/Engine
+          push: ${{ github.ref == 'refs/heads/main' }}
+          build-args: |
+            BUILD_MODE=CI
+            PG_EG_VER=${{ env.PG_EG_VER }}
+            PG_FW_VER=${{ env.PG_FW_VER }}
+            POSTGRES_FB_OWNER_PASSWORD=${{ env.POSTGRES_FB_OWNER_PASSWORD }}
+            POSTGRES_FB_DDL_FLYWAY_PASSWORD=${{ env.POSTGRES_FB_DDL_FLYWAY_PASSWORD }}
+            POSTGRES_FB_DML_API_PASSWORD=${{ env.POSTGRES_FB_DML_API_PASSWORD }}
+            POSTGRES_KC_OWNER_PASSWORD=${{ env.POSTGRES_KC_OWNER_PASSWORD }}
+          tags: |
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/postgres:${{ github.sha }}
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/postgres:dev
+
+      - name: Build Postgres UI
+        uses: docker/build-push-action@v7
+        with:
+          context: ./Postgres/UI
           push: ${{ github.ref == 'refs/heads/main' }}
           build-args: |
             BUILD_MODE=CI
