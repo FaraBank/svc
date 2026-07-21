@@ -4,6 +4,9 @@ FROM quay.io/keycloak/keycloak:${KC_EG_VER}
 # Copy realms
 COPY import/fb-realm.json /opt/keycloak/data/import/fb-realm.json
 
+RUN test -n "${PG_KC_OWNER_PWD}" && echo "PG_KC_OWNER_PWD is empty"
+RUN test -n "${KC_ADMIN_PWD}" && echo "KC_ADMIN_PWD is empty"
+
 # Default configuration
 ENV KC_DB=postgres
 ENV KC_DB_URL=jdbc:postgresql://pgdb:5432/kc
