@@ -29,7 +29,7 @@ RUN test -n "${PG_KC_OWNER_PWD}" && echo "PG_KC_OWNER_PWD is empty"
 
 
 # Flyway
-COPY srv.json /tmp/servers.template.json
+COPY srv.json /var/lib/pgadmin/servers.json
 COPY srv.sh /srv.sh
 
 ENTRYPOINT ["/bin/sh", "/srv.sh"]

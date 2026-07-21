@@ -12,6 +12,8 @@ services:
     image: ghcr.io/farabank/pgmg:dev
     container_name: fb__services__pgmg
     restart: always
+    ports:
+      - "39998:80"
     depends_on:
       pgdb:
         condition: service_healthy
