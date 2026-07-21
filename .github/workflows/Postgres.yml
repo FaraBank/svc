@@ -50,11 +50,11 @@ jobs:
             PG_EG_VER=${{ env.PG_EG_VER }}
             PG_FW_VER=${{ env.PG_FW_VER }}
             PG_PG_PWD=${{ env.PG_PG_PWD }}
-            PG_FB_OWNER_PASSWORD=${{ env.PG_FB_OWNER_PWD }}
-            PG_FB_OWNER_PASSWORD=${{ env.PG_FB_OWNER_PWD }}
-            PG_FB_DDL_FW_PASSWORD=${{ env.PG_FB_DDL_FW_PWD }}
-            PG_FB_DML_API_PASSWORD=${{ env.PG_FB_DML_API_PWD }}
-            PG_KC_OWNER_PASSWORD=${{ env.PG_KC_OWNER_PWD }}
+            PG_FB_OWNER_PWD=${{ env.PG_FB_OWNER_PWD }}
+            PG_FB_OWNER_PWD=${{ env.PG_FB_OWNER_PWD }}
+            PG_FB_DDL_FW_PWD=${{ env.PG_FB_DDL_FW_PWD }}
+            PG_FB_DML_API_PWD=${{ env.PG_FB_DML_API_PWD }}
+            PG_KC_OWNER_PWD=${{ env.PG_KC_OWNER_PWD }}
           tags: |
             ghcr.io/${{ env.OWNER_LOWERCASE }}/postgres:${{ github.sha }}
             ghcr.io/${{ env.OWNER_LOWERCASE }}/postgres:dev
@@ -68,11 +68,11 @@ jobs:
             BUILD_MODE=CI
             PG_MG_VER=${{ env.PG_MG_VER }}
             PGADMIN_DEFAULT_EMAIL=${{ env.PG_MG_EMAIL }}
-            PGADMIN_DEFAULT_PASSWORD=${{ env.PG_MG_PWD }}
-            PG_FB_OWNER_PASSWORD=${{ env.PG_FB_OWNER_PWD }}
-            PG_FB_DDL_FW_PASSWORD=${{ env.PG_FB_DDL_FW_PWD }}
-            PG_FB_DML_API_PASSWORD=${{ env.PG_FB_DML_API_PWD }}
-            PG_KC_OWNER_PASSWORD=${{ env.PG_KC_OWNER_PWD }}
+            PGADMIN_DEFAULT_PWD=${{ env.PG_MG_PWD }}
+            PG_FB_OWNER_PWD=${{ env.PG_FB_OWNER_PWD }}
+            PG_FB_DDL_FW_PWD=${{ env.PG_FB_DDL_FW_PWD }}
+            PG_FB_DML_API_PWD=${{ env.PG_FB_DML_API_PWD }}
+            PG_KC_OWNER_PWD=${{ env.PG_KC_OWNER_PWD }}
           tags: |
             ghcr.io/${{ env.OWNER_LOWERCASE }}/pgmg:${{ github.sha }}
             ghcr.io/${{ env.OWNER_LOWERCASE }}/pgmg:dev
