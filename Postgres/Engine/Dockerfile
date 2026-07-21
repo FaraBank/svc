@@ -36,7 +36,8 @@ RUN test -n "${POSTGRES_KC_OWNER_PWD}" && echo "POSTGRES_KC_OWNER_PWD is empty"
 COPY migrations/ /migrations
 
 # Install dependencies
-RUN apt-get update && apt-get install -y curl ca-certificates tar openjdk-21-jre-headless gettext-base
+RUN apt-get update && apt-get install -y curl ca-certificates tar openjdk-21-jre-headless gettext-base && rm -rf /var/lib/apt/lists/*
+
 
 # Download Flyway
 RUN echo "Downloading Flyway from: https://github.com/flyway/flyway/releases/download/flyway-${PG_FW_VER}/flyway-commandline-${PG_FW_VER}.tar.gz" && \
@@ -46,17 +47,20 @@ RUN echo "Downloading Flyway from: https://github.com/flyway/flyway/releases/dow
 # Extract Flyway
 RUN tar -xzf /tmp/flyway.tar.gz -C /opt
 
-# Show extracted files
-RUN ls -la /opt && find /opt -maxdepth 3
 
-# Create symlink to the actual executable
+# Create symlink
 RUN ln -sf /opt/flyway-${PG_FW_VER}/flyway /usr/local/bin/flyway
+
+
+# Fix permissions for postgres user
+RUN chmod 755 /opt/flyway-${PG_FW_VER}/flyway
+
 
 # Verify installation
 RUN java -version
 RUN /usr/local/bin/flyway -v
 
-# Show migration files copied into image
+# Show migration files
 RUN echo "Migration files:" && find /migrations -type f -print
 
 # Initialization
@@ -64,18 +68,25 @@ COPY pg.sh /tmp/pg.sh
 RUN envsubst '$PG_FB_OWNER_PWD $PG_FB_DDL_FW_PWD $PG_FB_DML_API_PWD $PG_KC_OWNER_PWD' \
     < /tmp/pg.sh \
     > /docker-entrypoint-initdb.d/01-init.sh && \
-    chmod +x /docker-entrypoint-initdb.d/01-init.sh && \
+    chmod 755 /docker-entrypoint-initdb.d/01-init.sh && \
     rm /tmp/pg.sh
 
-# Script executed after PostgreSQL is ready
+
+# Flyway startup script (NOT initdb script)
 COPY fw.sh /tmp/fw.sh
+
 RUN envsubst '$PG_FB_DDL_FW_PWD' \
     < /tmp/fw.sh \
-    > /docker-entrypoint-initdb.d/99-fw.sh && \
-    chmod +x /docker-entrypoint-initdb.d/99-fw.sh && \
+    > /usr/local/bin/fw.sh && \
+    chmod 755 /usr/local/bin/fw.sh && \
     rm /tmp/fw.sh
 
-RUN chmod +x \
-	/opt/flyway-${PG_FW_VER}/flyway \
-    /docker-entrypoint-initdb.d/01-init.sh \
-    /docker-entrypoint-initdb.d/99-fw.sh
+
+# Custom entrypoint
+COPY ep.sh /usr/local/bin/ep.sh
+
+RUN chmod 755 /usr/local/bin/ep.sh
+
+
+ENTRYPOINT ["ep.sh"]
+CMD ["postgres"]

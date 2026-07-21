@@ -11,7 +11,7 @@ echo "Running Flyway migrations..."
 
 flyway \
     -X \
-    -url="jdbc:postgresql://%2Fvar%2Frun%2Fpostgresql/fb" \
+    -url="jdbc:postgresql://localhost/fb?socketFactory=org.postgresql.core.PGStream&socketFactoryArg=/var/run/postgresql" \
     -user="fb_ddl_fw" \
     -password="${PG_FB_DDL_FW_PWD}" \
     -locations="filesystem:/migrations" \
