@@ -26,7 +26,7 @@
       "Host": "pgdb",
       "Port": 5432,
       "MaintenanceDB": "postgres",
-      "Username": "fb_ddl_flyway",
+      "Username": "fb_ddl_fw",
       "SSLMode": "prefer",
       "PassFile": "/var/lib/pgadmin/.pgpass"
     },
@@ -36,7 +36,7 @@
       "Host": "pgdb",
       "Port": 5432,
       "MaintenanceDB": "postgres",
-      "Username": "fb_dml_flyway",
+      "Username": "fb_dml_api",
       "SSLMode": "prefer",
       "PassFile": "/var/lib/pgadmin/.pgpass"
     },
