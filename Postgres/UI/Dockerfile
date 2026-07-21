@@ -31,7 +31,7 @@ ENV PG_KC_OWNER_PWD=${PG_KC_OWNER_PWD}
 RUN test -n "${PG_KC_OWNER_PWD}" && echo "PG_KC_OWNER_PWD is empty"
 
 ENV PGADMIN_SERVER_JSON_FILE=/var/lib/pgadmin/servers.json
-ENV PGPASS_FILE=/var/lib/pgadmin/.pgpass
+ENV PGPASSFILE=/var/lib/pgadmin/.pgpass
 
 COPY srv.json /var/lib/pgadmin/servers.json
 COPY srv.sh /srv.sh
