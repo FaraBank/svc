@@ -63,7 +63,7 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: ./OpenSearch/Engine
-          push: ${{ github.ref == 'refs/heads/main' }}
+          push: true
           build-args: |
             BUILD_MODE=CI
             OS_EG_VER=${{ env.OS_EG_VER }}

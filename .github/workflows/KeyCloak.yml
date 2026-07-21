@@ -44,7 +44,7 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: ./KeyCloak
-          push: ${{ github.ref == 'refs/heads/main' }}
+          push: true
           build-args: |
             BUILD_MODE=CI
             KC_EG_VER=${{ env.KC_EG_VER }}
