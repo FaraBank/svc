@@ -1,5 +1,5 @@
 services:
-  pgeg:
+  pgdb:
     image: ghcr.io/farabank/postgres:dev
     container_name: fb__services__pg_eg
     restart: always
@@ -22,7 +22,7 @@ services:
     container_name: fb__services__kc_eg
     restart: always
     ports:
-      - "39998:80"
+      - "39999:8080"
     depends_on:
       pgdb:
         condition: service_healthy
@@ -31,7 +31,8 @@ services:
     container_name: fb__services__os_eg
     restart: always
     ports:
-      - "39998:80"
+      - "39996:9200"
+      - "39995:9600"
     depends_on:
       pgdb:
         condition: service_healthy

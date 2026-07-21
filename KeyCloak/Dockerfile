@@ -5,16 +5,19 @@ FROM quay.io/keycloak/keycloak:${KC_EG_VER}
 COPY import/fb-realm.json /opt/keycloak/data/import/fb-realm.json
 
 # Default configuration
-ENV KC_DB=postgres \
-    KC_DB_URL=jdbc:postgresql://pgdb:5432/kc \
-    KC_DB_USERNAME=kc_owner \
-    KC_HOSTNAME=localhost \
-    KC_HOSTNAME_STRICT=false \
-    KC_HOSTNAME_STRICT_HTTPS=false \
-    KC_LOG_LEVEL=info \
-    KC_METRICS_ENABLED=true \
-    KC_HEALTH_ENABLED=true \
-    KC_HTTP_ENABLED=true
+ENV KC_DB=postgres
+ENV KC_DB_URL=jdbc:postgresql://pgdb:5432/kc
+ENV KC_DB_USERNAME=kc_owner
+ENV KC_DB_PASSWORD=${PG_KC_OWNER_PWD}
+ENV KC_HOSTNAME=localhost
+ENV KC_HOSTNAME_STRICT=false
+ENV KC_HOSTNAME_STRICT_HTTPS=false
+ENV KC_LOG_LEVEL=info
+ENV KC_METRICS_ENABLED=true
+ENV KC_HEALTH_ENABLED=true
+ENV KEYCLOAK_ADMIN=admin
+ENV KEYCLOAK_ADMIN_PASSWORD=${KC_ADMIN_PWD}
+ENV KC_HTTP_ENABLED=true
 
 ENTRYPOINT ["/opt/keycloak/bin/kc.sh"]
 CMD ["start", "--import-realm"]

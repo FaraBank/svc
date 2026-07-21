@@ -39,9 +39,6 @@ jobs:
 
       - name: Push?
         run: echo ${{ github.ref == 'refs/heads/main' }}
-      
-      - name: Validate KC_EG_VER
-        run: test -n "${{ env.KC_EG_VER }}" || (echo "KC_EG_VER is required" && exit 1)
 
       - name: Build KeyCloak
         uses: docker/build-push-action@v7
@@ -51,6 +48,8 @@ jobs:
           build-args: |
             BUILD_MODE=CI
             KC_EG_VER=${{ env.KC_EG_VER }}
+            PG_KC_OWNER_PWD=${{ env.PG_KC_OWNER_PWD }}
+            KC_ADMIN_PWD=${{ env.KC_ADMIN_PWD }}
           tags: |
             ghcr.io/${{ env.OWNER_LOWERCASE }}/keycloak:${{ github.sha }}
             ghcr.io/${{ env.OWNER_LOWERCASE }}/keycloak:dev
