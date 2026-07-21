@@ -2,7 +2,7 @@ ARG KC_EG_VER
 FROM quay.io/keycloak/keycloak:${KC_EG_VER}
 
 # Copy realms
-COPY import/ /opt/keycloak/data/import/
+COPY import/fb-realm.json /opt/keycloak/data/import/fb-realm.json
 
 # Default configuration
 ENV KC_DB=postgres \
