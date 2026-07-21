@@ -63,13 +63,6 @@ RUN envsubst '$PG_FB_OWNER_PWD $PG_FB_DDL_FW_PWD $PG_FB_DML_API_PWD $PG_KC_OWNER
 # Script executed after PostgreSQL is ready
 COPY fw.sh /docker-entrypoint-initdb.d/99-fw.sh
 
-# Cleanup
-RUN apt-get remove -y curl && \
-    apt-get remove -y envsubst && \
-    apt-get autoremove -y && \
-    apt-get clean && \
-    rm -rf /var/lib/apt/lists/*
-
 RUN chmod +x \
     /docker-entrypoint-initdb.d/01-init.sh \
     /docker-entrypoint-initdb.d/99-fw.sh
