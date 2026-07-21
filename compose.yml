@@ -1,0 +1,17 @@
+services:
+  pgdb:
+    image: ghcr.io/farabank/postgres:dev
+    container_name: fb__services__pgdb
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pg -d fb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+  pgmg:
+    image: ghcr.io/farabank/pgmg:dev
+    container_name: fb__services__pgmg
+    restart: always
+    depends_on:
+      pgdb:
+        condition: service_healthy

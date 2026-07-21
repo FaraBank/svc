@@ -7,7 +7,6 @@
       "Port": 5432,
       "MaintenanceDB": "postgres",
       "Username": "pg",
-      "Password": "${POSTGRES_DATABASE_PASSWORD}",
       "SSLMode": "prefer",
       "PassFile": "/var/lib/pgadmin/.pgpass"
     },
@@ -18,7 +17,6 @@
       "Port": 5432,
       "MaintenanceDB": "postgres",
       "Username": "fb_owner",
-      "Password": "${POSTGRES_DATABASE_PASSWORD}",
       "SSLMode": "prefer",
       "PassFile": "/var/lib/pgadmin/.pgpass"
     },
@@ -29,7 +27,6 @@
       "Port": 5432,
       "MaintenanceDB": "postgres",
       "Username": "fb_ddl_flyway",
-      "Password": "${POSTGRES_DATABASE_PASSWORD}",
       "SSLMode": "prefer",
       "PassFile": "/var/lib/pgadmin/.pgpass"
     },
@@ -40,7 +37,6 @@
       "Port": 5432,
       "MaintenanceDB": "postgres",
       "Username": "fb_dml_flyway",
-      "Password": "${POSTGRES_DATABASE_PASSWORD}",
       "SSLMode": "prefer",
       "PassFile": "/var/lib/pgadmin/.pgpass"
     },
@@ -51,7 +47,6 @@
       "Port": 5432,
       "MaintenanceDB": "postgres",
       "Username": "kc_owner",
-      "Password": "${POSTGRES_DATABASE_PASSWORD}",
       "SSLMode": "prefer",
       "PassFile": "/var/lib/pgadmin/.pgpass"
     }
