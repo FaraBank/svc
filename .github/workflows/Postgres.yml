@@ -44,7 +44,7 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: ./Postgres/Engine
-          push: ${{ github.ref == 'refs/heads/main' }}
+          push: true
           build-args: |
             BUILD_MODE=CI
             PG_EG_VER=${{ env.PG_EG_VER }}
@@ -61,7 +61,7 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: ./Postgres/UI
-          push: ${{ github.ref == 'refs/heads/main' }}
+          push: true
           build-args: |
             BUILD_MODE=CI
             PG_MG_VER=${{ env.PG_MG_VER }}
