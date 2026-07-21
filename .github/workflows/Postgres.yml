@@ -68,6 +68,7 @@ jobs:
             PG_MG_VER=${{ env.PG_MG_VER }}
             PGADMIN_DEFAULT_EMAIL=${{ env.PG_MG_EMAIL }}
             PGADMIN_DEFAULT_PWD=${{ env.PG_MG_PWD }}
+            PG_PG_PWD=${{ env.PG_PG_PWD }}
             PG_FB_OWNER_PWD=${{ env.PG_FB_OWNER_PWD }}
             PG_FB_DDL_FW_PWD=${{ env.PG_FB_DDL_FW_PWD }}
             PG_FB_DML_API_PWD=${{ env.PG_FB_DML_API_PWD }}
