@@ -8,7 +8,7 @@
       "MaintenanceDB": "postgres",
       "Username": "pg",
       "SSLMode": "prefer",
-      "PassFile": "/var/lib/pgadmin/.pgpass"
+			"Password": "password"
     },
     "2": {
       "Name": "FB_OWN",
@@ -18,7 +18,7 @@
       "MaintenanceDB": "postgres",
       "Username": "fb_owner",
       "SSLMode": "prefer",
-      "PassFile": "/var/lib/pgadmin/.pgpass"
+			"Password": "password"
     },
     "3": {
       "Name": "FB DDL",
@@ -28,7 +28,7 @@
       "MaintenanceDB": "postgres",
       "Username": "fb_ddl_fw",
       "SSLMode": "prefer",
-      "PassFile": "/var/lib/pgadmin/.pgpass"
+			"Password": "password"
     },
     "4": {
       "Name": "FB DML",
@@ -38,7 +38,7 @@
       "MaintenanceDB": "postgres",
       "Username": "fb_dml_api",
       "SSLMode": "prefer",
-      "PassFile": "/var/lib/pgadmin/.pgpass"
+			"Password": "password"
     },
     "5": {
       "Name": "KC OWNER",
@@ -48,7 +48,7 @@
       "MaintenanceDB": "postgres",
       "Username": "kc_owner",
       "SSLMode": "prefer",
-      "PassFile": "/var/lib/pgadmin/.pgpass"
+			"Password": "password"
     }
   }
 }
