@@ -61,7 +61,6 @@ RUN echo "Migration files:" && find /migrations -type f -print
 
 # Initialization
 COPY pg.sh /tmp/pg.sh
-
 RUN envsubst '$PG_FB_OWNER_PWD $PG_FB_DDL_FW_PWD $PG_FB_DML_API_PWD $PG_KC_OWNER_PWD' \
     < /tmp/pg.sh \
     > /docker-entrypoint-initdb.d/01-init.sh && \
@@ -69,7 +68,12 @@ RUN envsubst '$PG_FB_OWNER_PWD $PG_FB_DDL_FW_PWD $PG_FB_DML_API_PWD $PG_KC_OWNER
     rm /tmp/pg.sh
 
 # Script executed after PostgreSQL is ready
-COPY fw.sh /docker-entrypoint-initdb.d/99-fw.sh
+COPY fw.sh /tmp/fw.sh
+RUN envsubst '$PG_FB_OWNER_PWD $PG_FB_DDL_FW_PWD $PG_FB_DML_API_PWD $PG_KC_OWNER_PWD' \
+    < /tmp/fw.sh \
+    > /docker-entrypoint-initdb.d/99-fw.sh && \
+    chmod +x /docker-entrypoint-initdb.d/01-fw.sh && \
+    rm /tmp/fw.sh
 
 RUN chmod +x \
     /docker-entrypoint-initdb.d/01-init.sh \
