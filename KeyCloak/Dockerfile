@@ -4,7 +4,10 @@ FROM quay.io/keycloak/keycloak:${KC_EG_VER}
 # Copy realms
 COPY import/fb-realm.json /opt/keycloak/data/import/fb-realm.json
 
+ARG PG_KC_OWNER_PWD
 RUN test -n "${PG_KC_OWNER_PWD}" && echo "PG_KC_OWNER_PWD is empty"
+
+ARG KC_ADMIN_PWD
 RUN test -n "${KC_ADMIN_PWD}" && echo "KC_ADMIN_PWD is empty"
 
 # Default configuration
