@@ -72,7 +72,7 @@ COPY fw.sh /tmp/fw.sh
 RUN envsubst '$PG_FB_DDL_FW_PWD' \
     < /tmp/fw.sh \
     > /docker-entrypoint-initdb.d/99-fw.sh && \
-    chmod +x /docker-entrypoint-initdb.d/01-fw.sh && \
+    chmod +x /docker-entrypoint-initdb.d/99-fw.sh && \
     rm /tmp/fw.sh
 
 RUN chmod +x \
