@@ -1,7 +1,7 @@
 services:
-  pgdb:
+  pgeg:
     image: ghcr.io/farabank/postgres:dev
-    container_name: fb__services__pgdb
+    container_name: fb__services__pg_eg
     restart: always
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U pg -d fb"]
@@ -10,7 +10,25 @@ services:
       retries: 5
   pgmg:
     image: ghcr.io/farabank/pgmg:dev
-    container_name: fb__services__pgmg
+    container_name: fb__services__pg_mg
+    restart: always
+    ports:
+      - "39998:80"
+    depends_on:
+      pgdb:
+        condition: service_healthy
+  kceg:
+    image: ghcr.io/farabank/keycloak:dev
+    container_name: fb__services__kc_eg
+    restart: always
+    ports:
+      - "39998:80"
+    depends_on:
+      pgdb:
+        condition: service_healthy
+  oseg:
+    image: ghcr.io/farabank/opensearch:dev
+    container_name: fb__services__os_eg
     restart: always
     ports:
       - "39998:80"

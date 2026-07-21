@@ -39,6 +39,9 @@ jobs:
 
       - name: Push?
         run: echo ${{ github.ref == 'refs/heads/main' }}
+      
+      - name: Validate KC_EG_VER
+        run: test -n "${{ env.KC_EG_VER }}" || (echo "KC_EG_VER is required" && exit 1)
 
       - name: Build KeyCloak
         uses: docker/build-push-action@v7
