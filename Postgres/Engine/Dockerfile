@@ -88,5 +88,5 @@ COPY ep.sh /usr/local/bin/ep.sh
 RUN chmod 755 /usr/local/bin/ep.sh
 
 
-ENTRYPOINT ["ep.sh"]
+ENTRYPOINT ["/usr/local/bin/ep.sh"]
 CMD ["postgres"]
