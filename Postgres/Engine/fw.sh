@@ -3,7 +3,7 @@ set -e
 
 echo "Waiting for PostgreSQL..."
 
-until pg_isready -h localhost -p 5432 -U fb_ddl_flyway -d fb; do
+until pg_isready -U fb_ddl_flyway -d fb; do
     sleep 2
 done
 
