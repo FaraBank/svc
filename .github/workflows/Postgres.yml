@@ -49,10 +49,10 @@ jobs:
             BUILD_MODE=CI
             PG_EG_VER=${{ env.PG_EG_VER }}
             PG_FW_VER=${{ env.PG_FW_VER }}
-            POSTGRES_FB_OWNER_PASSWORD=${{ env.POSTGRES_FB_OWNER_PASSWORD }}
-            POSTGRES_FB_DDL_FLYWAY_PASSWORD=${{ env.POSTGRES_FB_DDL_FLYWAY_PASSWORD }}
-            POSTGRES_FB_DML_API_PASSWORD=${{ env.POSTGRES_FB_DML_API_PASSWORD }}
-            POSTGRES_KC_OWNER_PASSWORD=${{ env.POSTGRES_KC_OWNER_PASSWORD }}
+            POSTGRES_FB_OWNER_PASSWORD=${{ env.PG_FB_OWNER_PWD }}
+            POSTGRES_FB_DDL_FW_PASSWORD=${{ env.PG_FB_DDL_FW_PWD }}
+            POSTGRES_FB_DML_API_PASSWORD=${{ env.PG_FB_DML_API_PWD }}
+            POSTGRES_KC_OWNER_PASSWORD=${{ env.PG_KC_OWNER_PWD }}
           tags: |
             ghcr.io/${{ env.OWNER_LOWERCASE }}/postgres:${{ github.sha }}
             ghcr.io/${{ env.OWNER_LOWERCASE }}/postgres:dev
@@ -64,12 +64,13 @@ jobs:
           push: ${{ github.ref == 'refs/heads/main' }}
           build-args: |
             BUILD_MODE=CI
-            PG_EG_VER=${{ env.PG_EG_VER }}
-            PG_FW_VER=${{ env.PG_FW_VER }}
-            POSTGRES_FB_OWNER_PASSWORD=${{ env.POSTGRES_FB_OWNER_PASSWORD }}
-            POSTGRES_FB_DDL_FLYWAY_PASSWORD=${{ env.POSTGRES_FB_DDL_FLYWAY_PASSWORD }}
-            POSTGRES_FB_DML_API_PASSWORD=${{ env.POSTGRES_FB_DML_API_PASSWORD }}
-            POSTGRES_KC_OWNER_PASSWORD=${{ env.POSTGRES_KC_OWNER_PASSWORD }}
+            PG_MG_VER=${{ env.PG_MG_VER }}
+            PGADMIN_DEFAULT_EMAIL=${{ env.PG_MG_EMAIL }}
+            PGADMIN_DEFAULT_PASSWORD=${{ env.PG_MG_PWD }}
+            POSTGRES_FB_OWNER_PASSWORD=${{ env.PG_FB_OWNER_PWD }}
+            POSTGRES_FB_DDL_FW_PASSWORD=${{ env.PG_FB_DDL_FW_PWD }}
+            POSTGRES_FB_DML_API_PASSWORD=${{ env.PG_FB_DML_API_PWD }}
+            POSTGRES_KC_OWNER_PASSWORD=${{ env.PG_KC_OWNER_PWD }}
           tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/postgres:${{ github.sha }}
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/postgres:dev
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/pgmg:${{ github.sha }}
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/pgmg:dev
