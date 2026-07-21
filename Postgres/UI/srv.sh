@@ -1,4 +1,6 @@
 #!/bin/sh
+
+
 # Create pgpass file in pgAdmin's storage directory
 mkdir -p /var/lib/pgadmin
 echo "pgdb:5432:*:pg:${PG_PG_PWD}" >> /var/lib/pgadmin/.pgpass

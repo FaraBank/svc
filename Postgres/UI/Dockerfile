@@ -32,7 +32,6 @@ RUN test -n "${PG_KC_OWNER_PWD}" && echo "PG_KC_OWNER_PWD is empty"
 
 ENV PGADMIN_SERVER_JSON_FILE=/var/lib/pgadmin/servers.json
 COPY srv.json /var/lib/pgadmin/servers.json
-RUN chmod 644 /var/lib/pgadmin/servers.json
 COPY srv.sh /srv.sh
 
 ENTRYPOINT ["/bin/sh", "/srv.sh"]
