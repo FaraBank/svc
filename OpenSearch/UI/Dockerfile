@@ -1,0 +1,11 @@
+ARG OS_UI_VER
+FROM opensearchproject/opensearch-dashboards:${OS_UI_VER}
+
+COPY ./cfg/os_db_cfg.yml /usr/share/opensearch-dashboards/config/opensearch_dashboards.yml
+COPY ./.tls/root-ca.pem /usr/share/opensearch-dashboards/config/root-ca.pem
+COPY ./.tls/admin.pem /usr/share/opensearch-dashboards/config/admin.pem
+COPY ./.tls/admin-key.pem /usr/share/opensearch-dashboards/config/admin-key.pem
+
+# Default configuration
+ENV DISABLE_SECURITY_DASHBOARDS_PLUGIN=false
+ENV OPENSEARCH_INITIAL_ADMIN_PASSWORD=${OS_EG_PWD}

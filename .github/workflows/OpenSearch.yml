@@ -26,18 +26,35 @@ jobs:
       - name: Prepare
         run: |
           mkdir -p OpenSearch/Engine/.tls
+
+          cat > OpenSearch/UI/.tls/root-ca.pem <<'EOF'
+          ${{ secrets.ROOT_CA_PUB_PEM }}
+          EOF
+
+          cat > OpenSearch/UI/.tls/admin.pem <<'EOF'
+          ${{ secrets.ADMIN_PUB_PEM }}
+          EOF
+          
+          cat > OpenSearch/UI/.tls/admin-key.pem <<'EOF'
+          ${{ secrets.ADMIN_KEY_PEM }}
+          EOF
+
           cat > OpenSearch/Engine/.tls/root-ca.pem <<'EOF'
           ${{ secrets.ROOT_CA_PUB_PEM }}
           EOF
+
           cat > OpenSearch/Engine/.tls/admin.pem <<'EOF'
           ${{ secrets.ADMIN_PUB_PEM }}
           EOF
+          
           cat > OpenSearch/Engine/.tls/admin-key.pem <<'EOF'
           ${{ secrets.ADMIN_KEY_PEM }}
           EOF
+          
           cat > OpenSearch/Engine/.tls/node1.pem <<'EOF'
           ${{ secrets.NODE1_PUB_PEM }}
           EOF
+          
           cat > OpenSearch/Engine/.tls/node1-key.pem <<'EOF'
           ${{ secrets.NODE1_KEY_PEM }}
           EOF
@@ -67,6 +84,20 @@ jobs:
           build-args: |
             BUILD_MODE=CI
             OS_EG_VER=${{ env.OS_EG_VER }}
+            OS_EG_PWD=${{ env.OS_EG_PWD }}
           tags: |
             ghcr.io/${{ env.OWNER_LOWERCASE }}/opensearch:${{ github.sha }}
             ghcr.io/${{ env.OWNER_LOWERCASE }}/opensearch:dev
+
+      - name: Build OpenSearch UI
+        uses: docker/build-push-action@v7
+        with:
+          context: ./OpenSearch/UI
+          push: true
+          build-args: |
+            BUILD_MODE=CI
+            OS_UI_VER=${{ env.OS_UI_VER }}
+            OS_EG_PWD=${{ env.OS_EG_PWD }}
+          tags: |
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/os-ui:${{ github.sha }}
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/os-ui:dev
