@@ -26,6 +26,7 @@ jobs:
       - name: Prepare
         run: |
           mkdir -p OpenSearch/Engine/.tls
+          mkdir -p OpenSearch/UI/.tls
 
           cat > OpenSearch/UI/.tls/root-ca.pem <<'EOF'
           ${{ secrets.ROOT_CA_PUB_PEM }}
