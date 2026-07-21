@@ -26,8 +26,6 @@ RUN test -n "${PG_FB_DDL_FW_PWD}" && echo "PG_FB_DDL_FW_PWD is empty"
 RUN test -n "${PG_FB_DML_API_PWD}" && echo "PG_FB_DML_API_PWD is empty"
 RUN test -n "${PG_KC_OWNER_PWD}" && echo "PG_KC_OWNER_PWD is empty"
 
-
-
 # Flyway
 COPY srv.json /var/lib/pgadmin/servers.json
 COPY srv.sh /srv.sh

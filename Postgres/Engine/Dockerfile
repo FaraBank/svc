@@ -28,7 +28,7 @@ RUN test -n "${POSTGRES_KC_OWNER_PWD}" && echo "POSTGRES_KC_OWNER_PWD=${POSTGRES
 COPY migrations/ /migrations
 
 # Install dependencies
-RUN apt-get update && apt-get install -y curl ca-certificates tar openjdk-21-jre-headless
+RUN apt-get update && apt-get install -y curl ca-certificates tar openjdk-21-jre-headless gettext-base
 
 # Download Flyway
 RUN echo "Downloading Flyway from: https://github.com/flyway/flyway/releases/download/flyway-${PG_FW_VER}/flyway-commandline-${PG_FW_VER}.tar.gz" && \
@@ -51,17 +51,24 @@ RUN /usr/local/bin/flyway -v
 # Show migration files copied into image
 RUN echo "Migration files:" && find /migrations -type f -print
 
-# Cleanup
-RUN apt-get remove -y curl && \
-    apt-get autoremove -y && \
-    apt-get clean && \
-    rm -rf /var/lib/apt/lists/*
-
 # Initialization
-COPY pg.sh /docker-entrypoint-initdb.d/01-init.sh
+COPY pg.sh /tmp/pg.sh
+
+RUN envsubst '$PG_FB_OWNER_PWD $PG_FB_DDL_FW_PWD $PG_FB_DML_API_PWD $PG_KC_OWNER_PWD' \
+    < /tmp/pg.sh \
+    > /docker-entrypoint-initdb.d/01-init.sh && \
+    chmod +x /docker-entrypoint-initdb.d/01-init.sh && \
+    rm /tmp/pg.sh
 
 # Script executed after PostgreSQL is ready
 COPY fw.sh /docker-entrypoint-initdb.d/99-fw.sh
+
+# Cleanup
+RUN apt-get remove -y curl && \
+    apt-get remove -y envsubst && \
+    apt-get autoremove -y && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
 
 RUN chmod +x \
     /docker-entrypoint-initdb.d/01-init.sh \
