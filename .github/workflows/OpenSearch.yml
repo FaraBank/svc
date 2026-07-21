@@ -27,7 +27,7 @@ jobs:
         run: |
           mkdir -p OpenSearch/Engine/.tls
           cat > OpenSearch/Engine/.tls/root-ca.pem <<'EOF'
-          ${{ secrets.ROOT_CA_PEM }}
+          ${{ secrets.ROOT_CA_PUB_PEM }}
           EOF
           cat > OpenSearch/Engine/.tls/admin.pem <<'EOF'
           ${{ secrets.ADMIN_PUB_PEM }}
