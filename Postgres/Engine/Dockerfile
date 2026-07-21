@@ -69,7 +69,7 @@ RUN envsubst '$PG_FB_OWNER_PWD $PG_FB_DDL_FW_PWD $PG_FB_DML_API_PWD $PG_KC_OWNER
 
 # Script executed after PostgreSQL is ready
 COPY fw.sh /tmp/fw.sh
-RUN envsubst '$PG_FB_OWNER_PWD $PG_FB_DDL_FW_PWD $PG_FB_DML_API_PWD $PG_KC_OWNER_PWD' \
+RUN envsubst '$PG_FB_DDL_FW_PWD' \
     < /tmp/fw.sh \
     > /docker-entrypoint-initdb.d/99-fw.sh && \
     chmod +x /docker-entrypoint-initdb.d/01-fw.sh && \
