@@ -76,5 +76,6 @@ RUN envsubst '$PG_FB_DDL_FW_PWD' \
     rm /tmp/fw.sh
 
 RUN chmod +x \
+	/opt/flyway-${PG_FW_VER}/flyway \
     /docker-entrypoint-initdb.d/01-init.sh \
     /docker-entrypoint-initdb.d/99-fw.sh
