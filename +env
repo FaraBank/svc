@@ -1,4 +1,6 @@
+PG_PG_USR=pg
 PG_PG_PWD=password
+PG_PG_DB=pg
 PG_FB_OWNER_PWD=password
 PG_FB_DDL_FW_PWD=password
 PG_FB_DML_API_PWD=password

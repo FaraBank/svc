@@ -49,7 +49,9 @@ jobs:
             BUILD_MODE=CI
             PG_EG_VER=${{ env.PG_EG_VER }}
             PG_FW_VER=${{ env.PG_FW_VER }}
+            PG_PG_USR=${{ env.PG_PG_USR }}
             PG_PG_PWD=${{ env.PG_PG_PWD }}
+            PG_PG_DB=${{ env.PG_PG_DB }}
             PG_FB_OWNER_PWD=${{ env.PG_FB_OWNER_PWD }}
             PG_FB_DDL_FW_PWD=${{ env.PG_FB_DDL_FW_PWD }}
             PG_FB_DML_API_PWD=${{ env.PG_FB_DML_API_PWD }}
