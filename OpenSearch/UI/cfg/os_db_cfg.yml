@@ -5,7 +5,7 @@ server.host: "0.0.0.0"
 opensearch.ssl.verificationMode: certificate
 opensearch.ssl.certificateAuthorities: [ "/usr/share/opensearch-dashboards/config/root-ca.pem" ]
 opensearch.username: "admin"
-opensearch.password: "${OPENSEARCH_INITIAL_ADMIN_PASSWORD}"
+opensearch.password: "${OS_EG_PWD}"
 
 # Enable the plugin UI screens
 opensearch_security.multitenancy.enabled: true
