@@ -36,3 +36,18 @@ services:
     depends_on:
       pgdb:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-u", "admin:${OPENSEARCH_INITIAL_ADMIN_PASSWORD}", "-k", "https://localhost:9200",]
+      interval: 30s
+      timeout: 10s
+      retries: 12
+      start_period: 60s
+  osui:
+    image: ghcr.io/farabank/os-ui:dev
+    container_name: fb__services__os_ui
+    restart: always
+    ports:
+      - "39997:5601"
+    depends_on:
+      oseg:
+        condition: service_healthy

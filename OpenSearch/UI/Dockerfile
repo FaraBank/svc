@@ -8,4 +8,7 @@ COPY ./.tls/admin-key.pem /usr/share/opensearch-dashboards/config/admin-key.pem
 
 # Default configuration
 ENV DISABLE_SECURITY_DASHBOARDS_PLUGIN=false
+
+ARG OS_EG_PWD
 ENV OPENSEARCH_INITIAL_ADMIN_PASSWORD=${OS_EG_PWD}
+RUN test -n "${OPENSEARCH_INITIAL_ADMIN_PASSWORD}" && echo "OPENSEARCH_INITIAL_ADMIN_PASSWORD is empty"
