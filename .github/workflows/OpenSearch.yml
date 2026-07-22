@@ -99,7 +99,7 @@ jobs:
             BUILD_MODE=CI
             OS_UI_VER=${{ env.OS_UI_VER }}
             OS_EG_PWD=${{ env.OS_EG_PWD }}
-            OS_EG_URL=${{ env.OS_EG_PWD }}
+            OS_EG_URL=${{ env.OS_EG_URL }}
           tags: |
             ghcr.io/${{ env.OWNER_LOWERCASE }}/os-ui:${{ github.sha }}
             ghcr.io/${{ env.OWNER_LOWERCASE }}/os-ui:dev
