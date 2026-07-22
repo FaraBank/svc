@@ -3,7 +3,7 @@ name: OpenSearch
 on:
   push:
     paths:
-      - OpenSearch/Engine/**
+      - OpenSearch/**
       - .github/workflows/OpenSearch.yml
       - '\+env'
   workflow_dispatch:
