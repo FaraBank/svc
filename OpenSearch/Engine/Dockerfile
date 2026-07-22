@@ -25,3 +25,8 @@ ENV DISABLE_SECURITY_PLUGIN=false
 ARG OS_EG_PWD
 ENV OPENSEARCH_INITIAL_ADMIN_PASSWORD=${OS_EG_PWD}
 RUN test -n "${OPENSEARCH_INITIAL_ADMIN_PASSWORD}" && echo "OPENSEARCH_INITIAL_ADMIN_PASSWORD is empty"
+
+COPY ./scripts/init-security.sh /usr/local/bin/init-security.sh
+RUN chmod +x /usr/local/bin/init-security.sh
+
+ENTRYPOINT ["/usr/local/bin/init-security.sh"]
