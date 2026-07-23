@@ -6,7 +6,7 @@ set -euo pipefail
 # -----------------------------
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-ENV_FILE="$(realpath "$SCRIPT_DIR/../\+env")"
+ENV_FILE="$(realpath "$SCRIPT_DIR/../+env")"
 USERS_FILE="$(realpath "$SCRIPT_DIR/../cfg/os_eg_users.yml")"
 
 echo "ENV file   : $ENV_FILE"
