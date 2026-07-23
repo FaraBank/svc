@@ -131,6 +131,7 @@ fi
 
 
 echo "Current hash: $CURRENT_HASH"
+echo "New hash: $HASH"
 
 
 # -----------------------------
