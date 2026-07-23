@@ -42,6 +42,45 @@ services:
       timeout: 10s
       retries: 12
       start_period: 60s
+  
+  security-init:
+    image: opensearchproject/opensearch:3.0.0
+    depends_on:
+      oseg:
+        condition: service_healthy
+    restart: "no"
+    volumes:
+      - ./dc/os/engine/os_eg_auth_config.yml:/usr/share/opensearch/config/opensearch-security/os_eg_auth_config.yml
+      - ./dc/os/engine/os_eg_cfg.yml:/usr/share/opensearch/config/opensearch-security/os_eg_cfg.yml
+      - ./dc/os/engine/os_eg_roers.yml:/usr/share/opensearch/config/opensearch-security/os_eg_roers.yml
+      - ./dc/os/engine/os_eg_roles.yml:/usr/share/opensearch/config/opensearch-security/os_eg_roles.yml
+      - ./dc/os/engine/os_eg_users.yml:/usr/share/opensearch/config/opensearch-security/os_eg_users.yml
+      - ./dc/os/certs:/usr/share/opensearch/config:ro
+    entrypoint:
+      - /bin/bash
+      - -c
+      - |
+        set -e
+        echo "Checking if security index exists..."
+        if curl -sk \
+          --cert /usr/share/opensearch/config/admin.pem \
+          --key /usr/share/opensearch/config/admin-key.pem \
+          --cacert /usr/share/opensearch/config/root-ca.pem \
+          https://oseg:9200/.opensearch-security \
+          | grep -q '"index"'; then
+          echo "Security index already exists. Skipping initialization."
+          exit 0
+        fi
+        echo "Initializing OpenSearch security..."
+        /usr/share/opensearch/plugins/opensearch-security/tools/securityadmin.sh \
+          -cd /usr/share/opensearch/config/opensearch-security \
+          -cacert /usr/share/opensearch/config/root-ca.pem \
+          -cert /usr/share/opensearch/config/admin.pem \
+          -key /usr/share/opensearch/config/admin-key.pem \
+          -icl \
+          -nhnv \
+          -h oseg
+        echo "Done."
   osui:
     image: ghcr.io/farabank/os-ui:dev
     container_name: fb__services__os_ui
@@ -51,3 +90,5 @@ services:
     depends_on:
       oseg:
         condition: service_healthy
+      security-init:
+        condition: service_completed_successfully
