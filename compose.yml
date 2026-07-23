@@ -76,6 +76,9 @@ services:
     image: ghcr.io/farabank/os-ui:dev
     container_name: fb__services__os_ui
     restart: always
+    environment:
+      - LOGGING_ROOT_LEVEL=debug
+      - LOGGING_LOGGERS=[{"name":"opensearch","level":"trace"},{"name":"opensearch.data","level":"trace"}]
     ports:
       - "39997:5601"
     depends_on:
