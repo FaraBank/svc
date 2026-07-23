@@ -55,7 +55,7 @@ services:
       - ./dc/os/engine/os_eg_roers.yml:/usr/share/opensearch/config/opensearch-security/os_eg_roers.yml
       - ./dc/os/engine/os_eg_roles.yml:/usr/share/opensearch/config/opensearch-security/os_eg_roles.yml
       - ./dc/os/engine/os_eg_users.yml:/usr/share/opensearch/config/opensearch-security/os_eg_users.yml
-      - ./dc/os/certs:/usr/share/opensearch/config:ro
+      - ./dc/os/certs:/usr/share/opensearch/config
     entrypoint:
       - /bin/bash
       - -c

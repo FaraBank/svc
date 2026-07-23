@@ -29,11 +29,11 @@ jobs:
           mkdir -p OpenSearch/UI/.tls
 
           cat > OpenSearch/UI/.tls/root-ca.pem <<'EOF'
-          ${{ secrets.ROOT_CA_PUB_PEM }}
+          ${{ vars.ROOT_CA_PUB_PEM }}
           EOF
 
           cat > OpenSearch/UI/.tls/admin.pem <<'EOF'
-          ${{ secrets.ADMIN_PUB_PEM }}
+          ${{ vars.ADMIN_PUB_PEM }}
           EOF
           
           cat > OpenSearch/UI/.tls/admin-key.pem <<'EOF'
@@ -41,11 +41,11 @@ jobs:
           EOF
 
           cat > OpenSearch/Engine/.tls/root-ca.pem <<'EOF'
-          ${{ secrets.ROOT_CA_PUB_PEM }}
+          ${{ vars.ROOT_CA_PUB_PEM }}
           EOF
 
           cat > OpenSearch/Engine/.tls/admin.pem <<'EOF'
-          ${{ secrets.ADMIN_PUB_PEM }}
+          ${{ vars.ADMIN_PUB_PEM }}
           EOF
           
           cat > OpenSearch/Engine/.tls/admin-key.pem <<'EOF'
@@ -53,7 +53,7 @@ jobs:
           EOF
           
           cat > OpenSearch/Engine/.tls/node1.pem <<'EOF'
-          ${{ secrets.NODE1_PUB_PEM }}
+          ${{ vars.NODE1_PUB_PEM }}
           EOF
           
           cat > OpenSearch/Engine/.tls/node1-key.pem <<'EOF'
