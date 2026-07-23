@@ -62,6 +62,11 @@ jobs:
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
+      
+      - name: Run password hash updater
+        run: |
+          chmod +x OpenSearch/Engine/scripts/osph.sh
+          ./OpenSearch/Engine/scripts/osph.sh
 
       - name: Load +env
         run: |

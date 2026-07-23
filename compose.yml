@@ -45,6 +45,7 @@ services:
   
   security-init:
     image: opensearchproject/opensearch:3.0.0
+    container_name: fb__services__os_in
     depends_on:
       oseg:
         condition: service_healthy
@@ -55,28 +56,18 @@ services:
       - ./dc/os/engine/os_eg_roers.yml:/usr/share/opensearch/config/opensearch-security/os_eg_roers.yml
       - ./dc/os/engine/os_eg_roles.yml:/usr/share/opensearch/config/opensearch-security/os_eg_roles.yml
       - ./dc/os/engine/os_eg_users.yml:/usr/share/opensearch/config/opensearch-security/os_eg_users.yml
-      - ./dc/os/certs:/usr/share/opensearch/config
+      - ./dc/os/.certs:/usr/share/opensearch/config/certs
     entrypoint:
       - /bin/bash
       - -c
       - |
         set -e
-        echo "Checking if security index exists..."
-        if curl -sk \
-          --cert /usr/share/opensearch/config/admin.pem \
-          --key /usr/share/opensearch/config/admin-key.pem \
-          --cacert /usr/share/opensearch/config/root-ca.pem \
-          https://oseg:9200/.opensearch-security \
-          | grep -q '"index"'; then
-          echo "Security index already exists. Skipping initialization."
-          exit 0
-        fi
         echo "Initializing OpenSearch security..."
         /usr/share/opensearch/plugins/opensearch-security/tools/securityadmin.sh \
           -cd /usr/share/opensearch/config/opensearch-security \
-          -cacert /usr/share/opensearch/config/root-ca.pem \
-          -cert /usr/share/opensearch/config/admin.pem \
-          -key /usr/share/opensearch/config/admin-key.pem \
+          -cacert /usr/share/opensearch/config/certs/root-ca.pem \
+          -cert /usr/share/opensearch/config/certs/admin.pem \
+          -key /usr/share/opensearch/config/certs/admin-key.pem \
           -icl \
           -nhnv \
           -h oseg
