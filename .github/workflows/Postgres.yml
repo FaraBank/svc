@@ -45,6 +45,7 @@ jobs:
         with:
           context: ./Postgres/Engine
           push: true
+          platforms: linux/amd64,linux/arm64
           build-args: |
             BUILD_MODE=CI
             PG_EG_VER=${{ env.PG_EG_VER }}
@@ -65,6 +66,7 @@ jobs:
         with:
           context: ./Postgres/UI
           push: true
+          platforms: linux/amd64,linux/arm64
           build-args: |
             BUILD_MODE=CI
             PG_MG_VER=${{ env.PG_MG_VER }}
