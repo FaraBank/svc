@@ -27,7 +27,7 @@ services:
       pgdb:
         condition: service_healthy
   oseg:
-    image: ghcr.io/farabank/opensearch:dev
+    image: ghcr.io/farabank/os-eg:dev
     container_name: fb__services__os_eg
     restart: always
     ports:

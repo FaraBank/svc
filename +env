@@ -15,5 +15,5 @@ PG_MG_VER=9.15.0
 PG_FW_VER=12.9.0
 KC_EG_VER=23.0
 SW_EG_VER=4.38
-OS_EG_PWD=yf6hHRbo__RSxahWm7
+OS_EG_PWD="yf6hHRbo__RSxahWm7"
 OS_EG_URL=["https://oseg:9200"]
