@@ -20,7 +20,7 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
-  pgmg:
+  pgui:
     build:
       context: ./Postgres/UI/
       dockerfile: Dockerfile
@@ -40,7 +40,7 @@ services:
     depends_on:
       pgdb:
         condition: service_healthy
-  kceg:
+  kckc:
     build:
       context: ./KeyCloak/
       dockerfile: Dockerfile
