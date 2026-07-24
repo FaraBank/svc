@@ -49,5 +49,5 @@ services:
     ports:
       - "39997:5601"
     depends_on:
-      osin:
-        condition: service_completed_successfully
+      oseg:
+        condition: service_healthy

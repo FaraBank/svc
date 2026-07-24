@@ -62,20 +62,10 @@ jobs:
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
-      
-      - name: Run password hash updater
-        run: |
-          chmod +x OpenSearch/Engine/scripts/osph.sh
-          ./OpenSearch/Engine/scripts/osph.sh
 
       - name: Load +env
         run: |
           cat +env >> $GITHUB_ENV
-
-      - name: Replace OpenSearch password in config
-        run: |
-          source +env
-          sed -i "s|\${OS_EG_PWD}|${OS_EG_PWD}|g" OpenSearch/UI/cfg/opensearch_dashboards.yml
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
