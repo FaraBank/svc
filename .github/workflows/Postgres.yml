@@ -77,4 +77,4 @@ jobs:
             PG_FB_DML_API_PWD=${{ env.PG_FB_DML_API_PWD }}
             PG_KC_OWNER_PWD=${{ env.PG_KC_OWNER_PWD }}
           tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/pgxmg:dev
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/pgxui:dev
