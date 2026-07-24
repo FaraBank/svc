@@ -43,7 +43,7 @@ services:
       retries: 12
       start_period: 60s
   
-  security-init:
+  osin:
     image: opensearchproject/opensearch:3.0.0
     container_name: fb__services__os_in
     depends_on:
@@ -51,12 +51,12 @@ services:
         condition: service_healthy
     restart: "no"
     volumes:
-      - ./dc/os/engine/os_eg_auth_config.yml:/usr/share/opensearch/config/opensearch-security/os_eg_auth_config.yml
-      - ./dc/os/engine/os_eg_cfg.yml:/usr/share/opensearch/config/opensearch-security/os_eg_cfg.yml
-      - ./dc/os/engine/os_eg_roers.yml:/usr/share/opensearch/config/opensearch-security/os_eg_roers.yml
-      - ./dc/os/engine/os_eg_roles.yml:/usr/share/opensearch/config/opensearch-security/os_eg_roles.yml
-      - ./dc/os/engine/os_eg_users.yml:/usr/share/opensearch/config/opensearch-security/os_eg_users.yml
-      - ./dc/os/.certs:/usr/share/opensearch/config/certs
+      - ./OpenSearch/Engine/cfg/opensearch.yml:/usr/share/opensearch/config/opensearch.yml
+      - ./OpenSearch/Engine/cfg/opensearch-security/internal_users.yml:/usr/share/opensearch/config/opensearch-security/internal_users.yml
+      - ./OpenSearch/Engine/cfg/opensearch-security/roles.yml:/usr/share/opensearch/config/opensearch-security/roles.yml
+      - ./OpenSearch/Engine/cfg/opensearch-security/roles_mapping.yml:/usr/share/opensearch/config/opensearch-security/roles_mapping.yml
+      - ./OpenSearch/Engine/cfg/opensearch-security/config.yml:/usr/share/opensearch/config/opensearch-security/config.yml
+      - ./OpenSearch/.tls:/usr/share/opensearch/config/certs
     entrypoint:
       - /bin/bash
       - -c
@@ -76,13 +76,8 @@ services:
     image: ghcr.io/farabank/os-ui:dev
     container_name: fb__services__os_ui
     restart: always
-    environment:
-      - LOGGING_ROOT_LEVEL=debug
-      - LOGGING_LOGGERS=[{"name":"opensearch","level":"trace"},{"name":"opensearch.data","level":"trace"}]
     ports:
       - "39997:5601"
     depends_on:
-      oseg:
-        condition: service_healthy
-      security-init:
+      osin:
         condition: service_completed_successfully
