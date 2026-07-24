@@ -5,10 +5,10 @@ FROM quay.io/keycloak/keycloak:${KC_EG_VER}
 COPY import/fb-realm.json /opt/keycloak/data/import/fb-realm.json
 
 ARG PG_KC_OWNER_PWD
-RUN test -n "${PG_KC_OWNER_PWD}" && echo "PG_KC_OWNER_PWD is empty"
+RUN test -n "${PG_KC_OWNER_PWD}" && echo "PG_KC_OWNER_PWD is `${PG_KC_OWNER_PWD}`"
 
 ARG KC_ADMIN_PWD
-RUN test -n "${KC_ADMIN_PWD}" && echo "KC_ADMIN_PWD is empty"
+RUN test -n "${KC_ADMIN_PWD}" && echo "KC_ADMIN_PWD is `${KC_ADMIN_PWD}`"
 
 # Default configuration
 ENV KC_DB=postgres
