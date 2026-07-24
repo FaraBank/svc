@@ -88,7 +88,7 @@ jobs:
             OS_EG_VER=${{ env.OS_EG_VER }}
             OS_EG_PWD=${{ env.OS_EG_PWD }}
           tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/OSxEG:dev
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/osxeg:dev
 
       - name: Build OpenSearch UI
         uses: docker/build-push-action@v7
@@ -102,4 +102,4 @@ jobs:
             OS_EG_PWD=${{ env.OS_EG_PWD }}
             OS_EG_URL=${{ env.OS_EG_URL }}
           tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/OSxUI:dev
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/osxui:dev
