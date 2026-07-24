@@ -75,7 +75,7 @@ jobs:
       - name: Replace OpenSearch password in config
         run: |
           source +env
-          sed -i "s|\${OS_EG_PWD}|${OS_EG_PWD}|g" OpenSearch/UI/cfg/os_db_cfg.yml
+          sed -i "s|\${OS_EG_PWD}|${OS_EG_PWD}|g" OpenSearch/UI/cfg/opensearch_dashboards.yml
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
