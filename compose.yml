@@ -42,36 +42,6 @@ services:
       timeout: 10s
       retries: 12
       start_period: 60s
-  
-  osin:
-    image: opensearchproject/opensearch:3.0.0
-    container_name: fb__services__os_in
-    depends_on:
-      oseg:
-        condition: service_healthy
-    restart: "no"
-    volumes:
-      - ./OpenSearch/Engine/cfg/opensearch.yml:/usr/share/opensearch/config/opensearch.yml
-      - ./OpenSearch/Engine/cfg/opensearch-security/internal_users.yml:/usr/share/opensearch/config/opensearch-security/internal_users.yml
-      - ./OpenSearch/Engine/cfg/opensearch-security/roles.yml:/usr/share/opensearch/config/opensearch-security/roles.yml
-      - ./OpenSearch/Engine/cfg/opensearch-security/roles_mapping.yml:/usr/share/opensearch/config/opensearch-security/roles_mapping.yml
-      - ./OpenSearch/Engine/cfg/opensearch-security/config.yml:/usr/share/opensearch/config/opensearch-security/config.yml
-      - ./OpenSearch/.tls:/usr/share/opensearch/config/certs
-    entrypoint:
-      - /bin/bash
-      - -c
-      - |
-        set -e
-        echo "Initializing OpenSearch security..."
-        /usr/share/opensearch/plugins/opensearch-security/tools/securityadmin.sh \
-          -cd /usr/share/opensearch/config/opensearch-security \
-          -cacert /usr/share/opensearch/config/certs/root-ca.pem \
-          -cert /usr/share/opensearch/config/certs/admin.pem \
-          -key /usr/share/opensearch/config/certs/admin-key.pem \
-          -icl \
-          -nhnv \
-          -h oseg
-        echo "Done."
   osui:
     image: ghcr.io/farabank/os-ui:dev
     container_name: fb__services__os_ui
