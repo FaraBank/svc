@@ -58,8 +58,7 @@ jobs:
             PG_FB_DML_API_PWD=${{ env.PG_FB_DML_API_PWD }}
             PG_KC_OWNER_PWD=${{ env.PG_KC_OWNER_PWD }}
           tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/postgres:${{ github.sha }}
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/postgres:dev
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/PGxDB:dev
 
       - name: Build Postgres UI
         uses: docker/build-push-action@v7
@@ -78,4 +77,4 @@ jobs:
             PG_FB_DML_API_PWD=${{ env.PG_FB_DML_API_PWD }}
             PG_KC_OWNER_PWD=${{ env.PG_KC_OWNER_PWD }}
           tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/pgmg:dev
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/PGxMG:dev
