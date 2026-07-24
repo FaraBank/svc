@@ -21,6 +21,10 @@ COPY ./.tls/admin-key.pem /usr/share/opensearch/config/admin-key.pem
 COPY ./.tls/node1.pem /usr/share/opensearch/config/node1.pem
 COPY ./.tls/node1-key.pem /usr/share/opensearch/config/node1-key.pem
 
+RUN chown opensearch:opensearch /usr/share/opensearch/config/*.pem
+RUN chmod 600 /usr/share/opensearch/config/*-key.pem
+RUN chmod 644 /usr/share/opensearch/config/*.pem
+
 COPY ./scripts/update-opensearch-password.sh /tmp/update-opensearch-password.sh
 
 RUN chmod +x /tmp/update-opensearch-password.sh && OS_EG_PWD="${OS_EG_PWD}" /tmp/update-opensearch-password.sh
