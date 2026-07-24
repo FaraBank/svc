@@ -13,7 +13,7 @@
 			}
 		},
 		"2": {
-			"Name": "FB_OWN",
+			"Name": "FB OWN",
 			"Group": "Servers",
 			"Host": "pgdb",
 			"Port": 5432,
@@ -49,7 +49,7 @@
 			}
 		},
 		"5": {
-			"Name": "KC OWNER",
+			"Name": "KC OWN",
 			"Group": "Servers",
 			"Host": "pgdb",
 			"Port": 5432,
