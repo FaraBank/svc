@@ -11,7 +11,7 @@ config:
         description: "Authenticate via SSL client certificates"
         http_enabled: true
         transport_enabled: false
-        order: 0
+        order: 1
         http_authenticator:
           type: clientcert
           challenge: false
@@ -23,7 +23,7 @@ config:
         description: "Authenticate via HTTP Basic against internal users database"
         http_enabled: true
         transport_enabled: true
-        order: 1
+        order: 0
         http_authenticator:
           type: basic
           challenge: true

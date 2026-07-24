@@ -44,10 +44,12 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: ./KeyCloak
-          push: ${{ github.ref == 'refs/heads/main' }}
+          push: true
+          platforms: linux/amd64,linux/arm64
           build-args: |
             BUILD_MODE=CI
             KC_EG_VER=${{ env.KC_EG_VER }}
+            PG_KC_OWNER_PWD=${{ env.PG_KC_OWNER_PWD }}
+            KC_ADMIN_PWD=${{ env.KC_ADMIN_PWD }}
           tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/keycloak:${{ github.sha }}
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/keycloak:dev
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/kcxkc:dev

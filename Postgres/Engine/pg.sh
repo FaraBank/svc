@@ -11,15 +11,15 @@ psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<-E
 -- Roles
 -- ---------------------------------------------------------------------------
 CREATE USER fb_owner
-WITH LOGIN PASSWORD '$POSTGRES_FB_OWNER_PASSWORD'
+WITH LOGIN PASSWORD '$PG_FB_OWNER_PWD'
 NOSUPERUSER NOCREATEDB;
 
-CREATE USER fb_ddl_flyway
-WITH LOGIN PASSWORD '$POSTGRES_FB_DDL_FLYWAY_PASSWORD'
+CREATE USER fb_ddl_fw
+WITH LOGIN PASSWORD '$PG_FB_DDL_FW_PWD'
 NOSUPERUSER NOCREATEDB;
 
 CREATE USER fb_dml_api
-WITH LOGIN PASSWORD '$POSTGRES_FB_DML_API_PASSWORD'
+WITH LOGIN PASSWORD '$PG_FB_DML_API_PWD'
 NOSUPERUSER NOCREATEDB;
 
 -- ---------------------------------------------------------------------------
@@ -28,7 +28,7 @@ NOSUPERUSER NOCREATEDB;
 CREATE DATABASE fb OWNER fb_owner;
 
 -- Flyway needs ability to create schemas
-GRANT CONNECT, CREATE ON DATABASE fb TO fb_ddl_flyway;
+GRANT CONNECT, CREATE ON DATABASE fb TO fb_ddl_fw;
 
 -- API only connects
 GRANT CONNECT ON DATABASE fb TO fb_dml_api;
@@ -46,7 +46,7 @@ psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "fb" <<-EOSQL
 -- ---------------------------------------------------------------------------
 ALTER SCHEMA public OWNER TO fb_owner;
 
-GRANT USAGE, CREATE ON SCHEMA public TO fb_ddl_flyway;
+GRANT USAGE, CREATE ON SCHEMA public TO fb_ddl_fw;
 GRANT USAGE ON SCHEMA public TO fb_dml_api;
 
 -- ---------------------------------------------------------------------------
@@ -64,10 +64,10 @@ TO fb_dml_api;
 -- Default privileges (CRITICAL)
 -- ---------------------------------------------------------------------------
 -- Objects created by Flyway
-ALTER DEFAULT PRIVILEGES FOR ROLE fb_ddl_flyway
+ALTER DEFAULT PRIVILEGES FOR ROLE fb_ddl_fw
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO fb_dml_api;
 
-ALTER DEFAULT PRIVILEGES FOR ROLE fb_ddl_flyway
+ALTER DEFAULT PRIVILEGES FOR ROLE fb_ddl_fw
 GRANT USAGE, SELECT ON SEQUENCES TO fb_dml_api;
 
 -- Objects created by owner (if any migrations run under owner)
@@ -86,7 +86,7 @@ EOSQL
 psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<-EOSQL
 
 CREATE USER kc_owner
-WITH LOGIN PASSWORD '$POSTGRES_KC_OWNER_PASSWORD'
+WITH LOGIN PASSWORD '$PG_KC_OWNER_PWD'
 NOSUPERUSER NOCREATEDB;
 
 CREATE DATABASE kc OWNER kc_owner;

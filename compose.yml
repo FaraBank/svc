@@ -1,0 +1,53 @@
+services:
+  pgdb:
+    image: ghcr.io/farabank/pgxdb:dev
+    container_name: fb__services__pg_db
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pg -d fb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+  pgui:
+    image: ghcr.io/farabank/pgxui:dev
+    container_name: fb__services__pg_ui
+    restart: always
+    ports:
+      - "39998:80"
+    depends_on:
+      pgdb:
+        condition: service_healthy
+  kckc:
+    image: ghcr.io/farabank/kcxkc:dev
+    container_name: fb__services__kc_eg
+    restart: always
+    ports:
+      - "39999:8080"
+    depends_on:
+      pgdb:
+        condition: service_healthy
+  oseg:
+    image: ghcr.io/farabank/osxeg:dev
+    container_name: fb__services__os_eg
+    restart: always
+    ports:
+      - "39996:9200"
+      - "39995:9600"
+    depends_on:
+      pgdb:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-u", "admin:${OS_EG_PWD}", "-k", "https://localhost:9200",]
+      interval: 30s
+      timeout: 10s
+      retries: 12
+      start_period: 60s
+  osui:
+    image: ghcr.io/farabank/osxui:dev
+    container_name: fb__services__os_ui
+    restart: always
+    ports:
+      - "39997:5601"
+    depends_on:
+      oseg:
+        condition: service_healthy

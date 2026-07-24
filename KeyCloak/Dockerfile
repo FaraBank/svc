@@ -2,19 +2,28 @@ ARG KC_EG_VER
 FROM quay.io/keycloak/keycloak:${KC_EG_VER}
 
 # Copy realms
-COPY import/ /opt/keycloak/data/import/
+COPY import/fb-realm.json /opt/keycloak/data/import/fb-realm.json
+
+ARG PG_KC_OWNER_PWD
+RUN test -n "${PG_KC_OWNER_PWD}" && echo "PG_KC_OWNER_PWD is `${PG_KC_OWNER_PWD}`"
+
+ARG KC_ADMIN_PWD
+RUN test -n "${KC_ADMIN_PWD}" && echo "KC_ADMIN_PWD is `${KC_ADMIN_PWD}`"
 
 # Default configuration
-ENV KC_DB=postgres \
-    KC_DB_URL=jdbc:postgresql://pgdb:5432/kc \
-    KC_DB_USERNAME=kc_owner \
-    KC_HOSTNAME=localhost \
-    KC_HOSTNAME_STRICT=false \
-    KC_HOSTNAME_STRICT_HTTPS=false \
-    KC_LOG_LEVEL=info \
-    KC_METRICS_ENABLED=true \
-    KC_HEALTH_ENABLED=true \
-    KC_HTTP_ENABLED=true
+ENV KC_DB=postgres
+ENV KC_DB_URL=jdbc:postgresql://pgdb:5432/kc
+ENV KC_DB_USERNAME=kc_owner
+ENV KC_DB_PASSWORD=${PG_KC_OWNER_PWD}
+ENV KC_HOSTNAME=localhost
+ENV KC_HOSTNAME_STRICT=false
+ENV KC_HOSTNAME_STRICT_HTTPS=false
+ENV KC_LOG_LEVEL=info
+ENV KC_METRICS_ENABLED=true
+ENV KC_HEALTH_ENABLED=true
+ENV KEYCLOAK_ADMIN=admin
+ENV KEYCLOAK_ADMIN_PASSWORD=${KC_ADMIN_PWD}
+ENV KC_HTTP_ENABLED=true
 
 ENTRYPOINT ["/opt/keycloak/bin/kc.sh"]
 CMD ["start", "--import-realm"]
