@@ -1,4 +1,4 @@
-FROM ghcr.io/farabank/api:latest
+FROM ghcr.io/farabank/api:57
 
 
 ARG PGDB_FB_DML_API_PWD
