@@ -68,6 +68,6 @@ jobs:
           platforms: linux/amd64,linux/arm64
           build-args: |
             BUILD_MODE=CI
-            PGDB_FB_DML_API_PWD=${{ env.PGDB_FB_DML_API_PWD }}
+            PG_FB_DML_API_PWD=${{ env.PG_FB_DML_API_PWD }}
           tags: |
             ghcr.io/${{ env.OWNER_LOWERCASE }}/fbapi:dev
