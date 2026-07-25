@@ -1,14 +1,14 @@
 FROM ghcr.io/farabank/api:57
 
 
-ARG PGDB_FB_DML_API_PWD
-RUN test -n "${PGDB_FB_DML_API_PWD}" && echo "PGDB_FB_DML_API_PWD is `${PGDB_FB_DML_API_PWD}`"
+ARG PG_FB_DML_API_PWD
+RUN test -n "${PG_FB_DML_API_PWD}" && echo "PG_FB_DML_API_PWD is `${PG_FB_DML_API_PWD}`"
 
 ENV ASPNETCORE_ENVIRONMENT=DockerDevelopment
 ENV CorsConfig__Origins__0=http://localhost:5173
 ENV CorsConfig__Methods__0=*
 ENV CorsConfig__Headers__0=*
-ENV NHibernateExtendedConfig__ConnectionString=Server=pgdb;Port=5432;Database=fb;uid=fb_dml_api;pwd=${PGDB_FB_DML_API_PWD}
+ENV NHibernateExtendedConfig__ConnectionString=Server=pgdb;Port=5432;Database=fb;uid=fb_dml_api;pwd=${PG_FB_DML_API_PWD}
 ENV OAuth2Config__PublicUrl=http://localhost:19999/realms/fb
 ENV OAuth2Config__PrivateUrl=http://kckc:8080/realms/fb
 ENV OAuth2Config__HealthUrl=http://kckc:8080/health/ready
