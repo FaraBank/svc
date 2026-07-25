@@ -1,0 +1,28 @@
+FROM ghcr.io/farabank/api:latest
+
+
+ARG PGDB_FB_DML_API_PWD
+RUN test -n "${PGDB_FB_DML_API_PWD}" && echo "PGDB_FB_DML_API_PWD is `${PGDB_FB_DML_API_PWD}`"
+
+ENV ASPNETCORE_ENVIRONMENT=DockerDevelopment
+ENV CorsConfig__Origins__0=http://localhost:5173
+ENV CorsConfig__Methods__0=*
+ENV CorsConfig__Headers__0=*
+ENV NHibernateExtendedConfig__ConnectionString=Server=pgdb;Port=5432;Database=fb;uid=fb_dml_api;pwd=${PGDB_FB_DML_API_PWD}
+ENV OAuth2Config__PublicUrl=http://localhost:19999/realms/fb
+ENV OAuth2Config__PrivateUrl=http://kckc:8080/realms/fb
+ENV OAuth2Config__HealthUrl=http://kckc:8080/health/ready
+ENV OpenSearchConfig__HealthUrl=https://oseg:9200/_cluster/health
+ENV Serilog__WriteTo__1__Name=OpenSearch
+ENV Serilog__WriteTo__1__Args__nodeUris=https://oseg:9200
+ENV Serilog__WriteTo__1__Args__indexFormat=fb-api-logs-{0:yyyy.MM.dd}
+ENV Serilog__WriteTo__1__Args__emitEventFailure=WriteToSelfLog
+ENV Serilog__WriteTo__1__Args__autoRegisterTemplate=true
+ENV Serilog__WriteTo__1__Args__connection="No1.OpenSearchCommons.OpenSearchClientCertificateHttpConnection, No1.OpenSearchCommons"
+ENV StorageConfig__ServiceUrl=http://fb-sw-s3:8333
+ENV StorageConfig__AccessKey=FILE_S3_KEY
+ENV StorageConfig__SecretKey=SECRET33
+
+COPY ./.tls/root-ca.pem /usr/share/opensearch/config/root-ca.pem
+COPY ./.tls/client.pem /usr/share/opensearch/config/client.pem
+COPY ./.tls/client-key.pem /usr/share/opensearch/config/client-key.pem
