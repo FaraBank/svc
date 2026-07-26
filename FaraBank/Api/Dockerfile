@@ -27,3 +27,9 @@ ENV StorageConfig__SecretKey=SECRET33
 COPY ./.tls/root-ca.pem /usr/share/opensearch/config/root-ca.pem
 COPY ./.tls/client.pem /usr/share/opensearch/config/client.pem
 COPY ./.tls/client-key.pem /usr/share/opensearch/config/client-key.pem
+
+USER root
+RUN chown app:app /usr/share/opensearch/config/*.pem
+RUN chmod 600 /usr/share/opensearch/config/*-key.pem
+RUN chmod 644 /usr/share/opensearch/config/*.pem
+USER app

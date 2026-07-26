@@ -1,4 +1,55 @@
 services:
+  apidev:
+    build:
+      context: ./FaraBank/Api/
+      dockerfile: Dockerfile
+      args:
+        FB_AP_VER: ${FB_AP_VER}
+        PG_FB_DML_API_PWD: ${PG_FB_DML_API_PWD}
+    container_name: fb__services__fb_ap
+    restart: always
+    depends_on:
+      pgdb:
+        condition: service_healthy
+      oseg:
+        condition: service_healthy
+    ports:
+      - "30000:8080"
+  
+  sw-mt:
+    image: chrislusf/seaweedfs:latest
+    container_name: fb__services__sw_master
+    hostname: fb-sw-master
+    command: master
+
+  sw-vl:
+    image: chrislusf/seaweedfs:latest
+    container_name: fb__services__sw_volume
+    hostname: fb-sw-volume
+    command: volume -mserver=sw-mt:9333 -dir=/data
+    depends_on:
+      - sw-mt
+    volumes:
+      - sw_vl:/data
+
+  sw-fl:
+    image: chrislusf/seaweedfs:latest
+    container_name: fb__services__sw_filer
+    hostname: fb-sw-filer
+    command: filer -master=sw-mt:9333
+    depends_on:
+      - sw-mt
+
+  sw-s3:
+    image: chrislusf/seaweedfs:latest
+    container_name: fb__services__sw_s3
+    hostname: fb-sw-s3
+    command: s3 -filer=sw-fl:8888
+    environment:
+      - AWS_ACCESS_KEY_ID=FILE_S3_KEY
+      - AWS_SECRET_ACCESS_KEY=SECRET33
+    depends_on:
+      - sw-fl
   pgdb:
     build:
       context: ./Postgres/Engine/
@@ -91,3 +142,6 @@ services:
     depends_on:
       oseg:
         condition: service_healthy
+volumes:
+  sw_vl:
+    name: fb__services__sw_vl
