@@ -68,6 +68,7 @@ jobs:
           platforms: linux/amd64,linux/arm64
           build-args: |
             BUILD_MODE=CI
+            FB_AP_VER=${{ github.ref_name }}
             PG_FB_DML_API_PWD=${{ env.PG_FB_DML_API_PWD }}
           tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/fbapi:dev
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/apidev:${{ github.ref_name }}

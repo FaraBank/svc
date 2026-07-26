@@ -1,4 +1,5 @@
-FROM ghcr.io/farabank/api:57
+ARG FB_AP_VER
+FROM ghcr.io/farabank/api:${FB_AP_VER}
 
 
 ARG PG_FB_DML_API_PWD
