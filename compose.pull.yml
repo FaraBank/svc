@@ -4,7 +4,7 @@ services:
     container_name: fb__services__fb_ap
     restart: always
     environment:
-      - PRT_PFX=1
+      - OAuth2Config__PublicUrl=http://localhost:39999/realms/fb
     depends_on:
       pgdb:
         condition: service_healthy
