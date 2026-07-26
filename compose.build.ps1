@@ -1,4 +1,9 @@
-clear
+Clear-Host
+Copy-Item .\+env .env -Force
+./OpenSearch/Engine/scripts/build-certificates.ps1
+Copy-Item .tls ./FaraBank/Api/ -Recurse -Force
+Copy-Item .tls ./OpenSearch/Engine/ -Recurse -Force
+Copy-Item .tls ./OpenSearch/UI/ -Recurse -Force
 $env:FB_AP_VER = git branch --show-current
 Write-Output "Version to build apidev is '$env:FB_AP_VER'"
 docker compose -f compose.build.yml up -d --build
