@@ -4,6 +4,7 @@ Copy-Item .\+env .env -Force
 Copy-Item .tls ./FaraBank/Api/ -Recurse -Force
 Copy-Item .tls ./OpenSearch/Engine/ -Recurse -Force
 Copy-Item .tls ./OpenSearch/UI/ -Recurse -Force
+$env:PRT_PFX = 1
 $env:FB_AP_VER = git branch --show-current
 Write-Output "Version to build apidev is '$env:FB_AP_VER'"
 docker compose -f compose.build.yml up -d --build

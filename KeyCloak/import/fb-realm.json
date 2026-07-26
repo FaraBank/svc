@@ -1067,12 +1067,18 @@
 			"clientAuthenticatorType": "client-secret",
 			"secret": "UBZJJQiHzv8L5dk1X5mEAK8nFoFrWD41",
 			"redirectUris": [
+				"http://localhost:10000/swagger/oauth2-redirect.html",
 				"http://localhost:20000/swagger/oauth2-redirect.html",
-				"http://localhost:10000/swagger/oauth2-redirect.html"
+				"http://localhost:30000/swagger/oauth2-redirect.html",
+				"http://localhost:40000/swagger/oauth2-redirect.html",
+				"http://localhost:50000/swagger/oauth2-redirect.html"
 			],
 			"webOrigins": [
+				"http://localhost:10000",
 				"http://localhost:20000",
-				"http://localhost:10000"
+				"http://localhost:30000",
+				"http://localhost:40000",
+				"http://localhost:50000"
 			],
 			"notBefore": 0,
 			"bearerOnly": false,

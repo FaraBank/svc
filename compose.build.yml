@@ -6,6 +6,7 @@ services:
       args:
         FB_AP_VER: ${FB_AP_VER}
         PG_FB_DML_API_PWD: ${PG_FB_DML_API_PWD}
+        PRT_PFX: ${PRT_PFX}
     container_name: fb__services__fb_ap
     restart: always
     depends_on:

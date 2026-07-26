@@ -66,5 +66,6 @@ jobs:
             BUILD_MODE=CI
             FB_AP_VER=${{ github.ref_name }}
             PG_FB_DML_API_PWD=${{ env.PG_FB_DML_API_PWD }}
+            PRT_PFX=1
           tags: |
             ghcr.io/${{ env.OWNER_LOWERCASE }}/apidev:${{ github.ref_name }}
