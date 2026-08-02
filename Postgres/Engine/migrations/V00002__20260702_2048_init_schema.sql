@@ -142,7 +142,7 @@ create table file_patterns (
 	deleted timestamp,
 	key varchar(255) not null unique,
 	entity_type varchar(255) not null,
-	propert_name varchar(255) not null,
+	property_name varchar(255) not null,
 	extensions varchar(255) not null,
 	max_length int8 not null,
 	authorization_expression varchar(255) not null,
