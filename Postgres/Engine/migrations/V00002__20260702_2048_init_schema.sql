@@ -220,7 +220,7 @@ create table audit.file_patterns_revisions (
 );
 
 create table audit.REVINFO (
-	REV serial,
+	REV BIGINT default nextval('id') not null,
 	REVTSTMP timestamp,
 	primary key (REV)
 );
