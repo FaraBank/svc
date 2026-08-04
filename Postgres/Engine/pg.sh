@@ -63,18 +63,8 @@ TO fb_dml;
 -- Default privileges (CRITICAL)
 -- ---------------------------------------------------------------------------
 -- Objects created by Flyway
-ALTER DEFAULT PRIVILEGES FOR ROLE fb_ddl
-GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO fb_dml;
-
-ALTER DEFAULT PRIVILEGES FOR ROLE fb_ddl
-GRANT USAGE, SELECT ON SEQUENCES TO fb_dml;
-
--- Objects created by owner (if any migrations run under owner)
-ALTER DEFAULT PRIVILEGES FOR ROLE fb_ddl
-GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO fb_dml;
-
-ALTER DEFAULT PRIVILEGES FOR ROLE fb_ddl
-GRANT USAGE, SELECT ON SEQUENCES TO fb_dml;
+ALTER DEFAULT PRIVILEGES FOR ROLE fb_ddl GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO fb_dml;
+ALTER DEFAULT PRIVILEGES FOR ROLE fb_ddl GRANT USAGE, SELECT ON SEQUENCES TO fb_dml;
 
 EOSQL
 
