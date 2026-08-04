@@ -4,18 +4,27 @@ INSERT INTO public.platforms
 
 INSERT INTO public.clients
 	(id, version, created, updated, name, latest_version_id, global_id, sync_forced)
-	VALUES (2, 1, now(), now(), 'SWAGGER', null, gen_random_uuid(), false);
+VALUES 
+	(2, 1, now(), now(), 'SWAGGER', null, gen_random_uuid(), false),
+	(3, 1, now(), now(), 'ADMIN', null, gen_random_uuid(), false);
 
 INSERT INTO 
 	public.client_platforms (id, Version, created, updated, client_id, platform_id, global_id, sync_forced)
-	VALUES(3, 1, now(), now(), 2, 1, gen_random_uuid(), false);
+VALUES
+	(4, 1, now(), now(), 2, 1, gen_random_uuid(), false),
+	(5, 1, now(), now(), 3, 1, gen_random_uuid(), false);
 
 INSERT INTO public.client_versions
 	(id, version, released, deprecation, expiration, created, updated, client_id, version_code, version_number, version_key, download_link, changes, global_id, sync_forced)
-	VALUES (4, 1, now(), null, null, now(), now(), 2, '_', 1, 'SWAGGER#1', '', '', gen_random_uuid(), false);
+VALUES 
+	(6, 1, now(), null, null, now(), now(), 2, '_', 1, 'SWAGGER#1', '', '', gen_random_uuid(), false),
+	(7, 1, now(), null, null, now(), now(), 3, '_', 1, 'ADMIN#1', '', '', gen_random_uuid(), false);
 
 INSERT INTO public.endpoints_version_clients(
 	id, version, created, updated, endpoints_version, client_version_id, global_id, sync_forced)
-	VALUES (5, 1, now(), now(), 1, 4, gen_random_uuid(), false);
+VALUES 
+	(8, 1, now(), now(), 1, 6, gen_random_uuid(), false),
+	(9, 1, now(), now(), 1, 7, gen_random_uuid(), false);
 
-UPDATE public.clients SET latest_version_id = 4 WHERE id= 2;
+UPDATE public.clients SET latest_version_id = 4 WHERE id= 6;
+UPDATE public.clients SET latest_version_id = 5 WHERE id= 7;
