@@ -10,17 +10,16 @@ psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<-E
 -- ---------------------------------------------------------------------------
 -- Roles
 -- ---------------------------------------------------------------------------
-CREATE USER fb_owner
-WITH LOGIN PASSWORD '$PG_FB_OWNER_PWD'
-NOSUPERUSER NOCREATEDB;
+CREATE ROLE fb_ddl NOLOGIN;
+CREATE ROLE fb_dml NOLOGIN;
 
-CREATE USER fb_ddl_fw
-WITH LOGIN PASSWORD '$PG_FB_DDL_FW_PWD'
-NOSUPERUSER NOCREATEDB;
+CREATE USER fb_owner WITH LOGIN PASSWORD '$PG_FB_OWNER_PWD' NOSUPERUSER NOCREATEDB;
 
-CREATE USER fb_dml_api
-WITH LOGIN PASSWORD '$PG_FB_DML_API_PWD'
-NOSUPERUSER NOCREATEDB;
+CREATE USER fb_ddl_fw WITH LOGIN PASSWORD '$PG_FB_DDL_FW_PWD' NOSUPERUSER NOCREATEDB;
+GRANT fb_ddl TO fb_ddl_fw;
+
+CREATE USER fb_dml_api WITH LOGIN PASSWORD '$PG_FB_DML_API_PWD' NOSUPERUSER NOCREATEDB;
+GRANT fb_dml TO fb_dml_api;
 
 -- ---------------------------------------------------------------------------
 -- Database
@@ -28,10 +27,10 @@ NOSUPERUSER NOCREATEDB;
 CREATE DATABASE fb OWNER fb_owner;
 
 -- Flyway needs ability to create schemas
-GRANT CONNECT, CREATE ON DATABASE fb TO fb_ddl_fw;
+GRANT CONNECT, CREATE ON DATABASE fb TO fb_ddl;
 
 -- API only connects
-GRANT CONNECT ON DATABASE fb TO fb_dml_api;
+GRANT CONNECT ON DATABASE fb TO fb_dml;
 
 EOSQL
 
@@ -46,36 +45,36 @@ psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "fb" <<-EOSQL
 -- ---------------------------------------------------------------------------
 ALTER SCHEMA public OWNER TO fb_owner;
 
-GRANT USAGE, CREATE ON SCHEMA public TO fb_ddl_fw;
-GRANT USAGE ON SCHEMA public TO fb_dml_api;
+GRANT USAGE, CREATE ON SCHEMA public TO fb_ddl;
+GRANT USAGE ON SCHEMA public TO fb_dml;
 
 -- ---------------------------------------------------------------------------
 -- Existing objects (if any exist at init time)
 -- ---------------------------------------------------------------------------
 GRANT SELECT, INSERT, UPDATE, DELETE
 ON ALL TABLES IN SCHEMA public
-TO fb_dml_api;
+TO fb_dml;
 
 GRANT USAGE, SELECT
 ON ALL SEQUENCES IN SCHEMA public
-TO fb_dml_api;
+TO fb_dml;
 
 -- ---------------------------------------------------------------------------
 -- Default privileges (CRITICAL)
 -- ---------------------------------------------------------------------------
 -- Objects created by Flyway
-ALTER DEFAULT PRIVILEGES FOR ROLE fb_ddl_fw
-GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO fb_dml_api;
+ALTER DEFAULT PRIVILEGES FOR ROLE fb_ddl
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO fb_dml;
 
-ALTER DEFAULT PRIVILEGES FOR ROLE fb_ddl_fw
-GRANT USAGE, SELECT ON SEQUENCES TO fb_dml_api;
+ALTER DEFAULT PRIVILEGES FOR ROLE fb_ddl
+GRANT USAGE, SELECT ON SEQUENCES TO fb_dml;
 
 -- Objects created by owner (if any migrations run under owner)
-ALTER DEFAULT PRIVILEGES FOR ROLE fb_owner
-GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO fb_dml_api;
+ALTER DEFAULT PRIVILEGES FOR ROLE fb_ddl
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO fb_dml;
 
-ALTER DEFAULT PRIVILEGES FOR ROLE fb_owner
-GRANT USAGE, SELECT ON SEQUENCES TO fb_dml_api;
+ALTER DEFAULT PRIVILEGES FOR ROLE fb_ddl
+GRANT USAGE, SELECT ON SEQUENCES TO fb_dml;
 
 EOSQL
 

@@ -1,5 +1,7 @@
 services:
   apidev:
+    profiles:
+      - api
     build:
       context: ./FaraBank/Api/
       dockerfile: Dockerfile
@@ -18,12 +20,16 @@ services:
       - "30000:8080"
   
   sw-mt:
+    profiles:
+      - sw
     image: chrislusf/seaweedfs:latest
     container_name: fb__services__sw_master
     hostname: fb-sw-master
     command: master
 
   sw-vl:
+    profiles:
+      - sw
     image: chrislusf/seaweedfs:latest
     container_name: fb__services__sw_volume
     hostname: fb-sw-volume
@@ -34,6 +40,8 @@ services:
       - sw_vl:/data
 
   sw-fl:
+    profiles:
+      - sw
     image: chrislusf/seaweedfs:latest
     container_name: fb__services__sw_filer
     hostname: fb-sw-filer
@@ -42,6 +50,8 @@ services:
       - sw-mt
 
   sw-s3:
+    profiles:
+      - sw
     image: chrislusf/seaweedfs:latest
     container_name: fb__services__sw_s3
     hostname: fb-sw-s3
@@ -52,6 +62,8 @@ services:
     depends_on:
       - sw-fl
   pgdb:
+    profiles:
+      - pg
     build:
       context: ./Postgres/Engine/
       dockerfile: Dockerfile
@@ -73,6 +85,8 @@ services:
       timeout: 5s
       retries: 5
   pgui:
+    profiles:
+      - pg
     build:
       context: ./Postgres/UI/
       dockerfile: Dockerfile
@@ -93,6 +107,8 @@ services:
       pgdb:
         condition: service_healthy
   kckc:
+    profiles:
+      - kc
     build:
       context: ./KeyCloak/
       dockerfile: Dockerfile
@@ -108,6 +124,8 @@ services:
       pgdb:
         condition: service_healthy
   oseg:
+    profiles:
+      - os
     build:
       context: ./OpenSearch/Engine/
       dockerfile: Dockerfile
@@ -129,6 +147,8 @@ services:
       retries: 12
       start_period: 60s
   osui:
+    profiles:
+      - os
     build:
       context: ./OpenSearch/UI/
       dockerfile: Dockerfile
