@@ -3,8 +3,8 @@ name: NGinX
 on:
   push:
     paths:
-      - NGinx/**
-      - .github/workflows/NGinx.yml
+      - NGinX/**
+      - .github/workflows/NGinX.yml
       - '\+env'
   workflow_dispatch:
 
@@ -40,10 +40,10 @@ jobs:
       - name: Push?
         run: echo ${{ github.ref == 'refs/heads/main' }}
 
-      - name: Build FaraBank Api
+      - name: Build NGinX Api
         uses: docker/build-push-action@v7
         with:
-          context: ./FaraBank/Api
+          context: ./NGinX/Api
           push: true
           platforms: linux/amd64,linux/arm64
           build-args: |
