@@ -43,7 +43,7 @@ jobs:
       - name: Build NGinX Api
         uses: docker/build-push-action@v7
         with:
-          context: ./NGinX/Api
+          context: ./NGinX
           push: true
           platforms: linux/amd64,linux/arm64
           build-args: |
