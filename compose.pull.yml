@@ -13,6 +13,18 @@ services:
     ports:
       - "30000:8080"
   
+  nginx:
+    image: ghcr.io/farabank/nginx:main
+    build:
+      context: ./NGinX/
+      dockerfile: Dockerfile
+    container_name: fb__services__nginx
+    hostname: fb-nginx
+    ports:
+      - "19994:80"
+    depends_on:
+      - sw-s3
+  
   sw-mt:
     image: chrislusf/seaweedfs:latest
     container_name: fb__services__sw_master
