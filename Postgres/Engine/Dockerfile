@@ -42,10 +42,8 @@ RUN apt-get update && apt-get install -y curl ca-certificates tar openjdk-21-jre
 # Download Flyway
 RUN echo "Downloading Flyway from: https://github.com/flyway/flyway/releases/download/flyway-${PG_FW_VER}/flyway-commandline-${PG_FW_VER}.tar.gz" && \
     curl -fSL "https://github.com/flyway/flyway/releases/download/flyway-${PG_FW_VER}/flyway-commandline-${PG_FW_VER}.tar.gz" \
-    -o /tmp/flyway.tar.gz
-
-# Extract Flyway
-RUN tar -xzf /tmp/flyway.tar.gz -C /opt
+    -o /tmp/flyway.tar.gz && \
+	tar -xzf /tmp/flyway.tar.gz -C /opt
 
 
 # Create symlink

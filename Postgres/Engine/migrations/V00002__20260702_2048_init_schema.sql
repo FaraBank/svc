@@ -4,7 +4,6 @@ create table bank_accounts (
 	balance_last_update timestamp,
 	created timestamp not null,
 	updated timestamp not null,
-	deleted timestamp,
 	owner_global_id uuid not null,
 	currency varchar(255) not null,
 	name varchar(255),
@@ -25,7 +24,6 @@ create table bank_enterprises (
 	Version int4 not null,
 	created timestamp not null,
 	updated timestamp not null,
-	deleted timestamp,
 	name varchar(255) not null,
 	bic varchar(255) not null,
 	logo_id int8,
@@ -39,7 +37,6 @@ create table clients (
 	Version int4 not null,
 	created timestamp not null,
 	updated timestamp not null,
-	deleted timestamp,
 	name varchar(255) not null,
 	latest_version_id int8,
 	global_id uuid not null unique,
@@ -53,7 +50,6 @@ create table client_platforms (
 	Version int4 not null,
 	created timestamp not null,
 	updated timestamp not null,
-	deleted timestamp,
 	client_id int8 not null,
 	platform_id int8 not null,
 	global_id uuid not null unique,
@@ -70,7 +66,6 @@ create table client_versions (
 	expiration timestamp,
 	created timestamp not null,
 	updated timestamp not null,
-	deleted timestamp,
 	client_id int8 not null,
 	version_code varchar(255) not null,
 	version_number int4 not null,
@@ -90,7 +85,6 @@ create table endpoints_version_clients (
 	Version int4 not null,
 	created timestamp not null,
 	updated timestamp not null,
-	deleted timestamp,
 	endpoints_version int4 not null,
 	client_version_id int8 not null,
 	global_id uuid not null unique,
@@ -104,7 +98,6 @@ create table platforms (
 	Version int4 not null,
 	created timestamp not null,
 	updated timestamp not null,
-	deleted timestamp,
 	name varchar(255) not null,
 	global_id uuid not null unique,
 	sync_forced boolean not null,
@@ -118,7 +111,6 @@ create table files (
 	last_downloaded timestamp,
 	created timestamp not null,
 	updated timestamp not null,
-	deleted timestamp,
 	version_global_id uuid not null,
 	pattern_id int8 not null,
 	entity_global_id uuid not null,
@@ -139,7 +131,6 @@ create table file_patterns (
 	Version int4 not null,
 	created timestamp not null,
 	updated timestamp not null,
-	deleted timestamp,
 	key varchar(255) not null unique,
 	entity_type varchar(255) not null,
 	property_name varchar(255) not null,
@@ -157,7 +148,6 @@ create table file_versions (
 	Version int4 not null,
 	created timestamp not null,
 	updated timestamp not null,
-	deleted timestamp,
 	file_id int8 not null,
 	extension varchar(255) not null,
 	mime_type varchar(255) not null,
@@ -173,7 +163,6 @@ create table file_version_properties (
 	Version int4 not null,
 	created timestamp not null,
 	updated timestamp not null,
-	deleted timestamp,
 	file_version_id int8 not null,
 	key varchar(255) not null,
 	value varchar(255) not null,
@@ -189,7 +178,6 @@ create table authorization_role_permissions (
 	Version int4 not null,
 	created timestamp not null,
 	updated timestamp not null,
-	deleted timestamp,
 	role varchar(255) not null,
 	permission varchar(255) not null,
 	global_id uuid not null unique,
@@ -203,7 +191,6 @@ create table transactions (
 	Version int4 not null,
 	created timestamp not null,
 	updated timestamp not null,
-	deleted timestamp,
 	owner_global_id uuid not null,
 	picture_id int8,
 	global_id uuid not null unique,
@@ -211,28 +198,47 @@ create table transactions (
 	primary key (id)
 );
 
-create index bank_accounts__deleted on bank_accounts (deleted);
+create table audit.file_patterns_revisions (
+	id BIGINT not null,
+	REV int4 not null,
+	REVTYPE int2 not null,
+	key varchar(255),
+	Key_Modified boolean,
+	entity_type varchar(255),
+	EntityType_Modified boolean,
+	property_name varchar(255),
+	PropertyName_Modified boolean,
+	extensions varchar(255),
+	Extensions_Modified boolean,
+	max_length int8,
+	MaxLength_Modified boolean,
+	authorization_expression varchar(255),
+	AuthorizationExpression_Modified boolean,
+	download_mode varchar(255),
+	DownloadMode_Modified boolean,
+	primary key (id, REV)
+);
+
+create table audit.REVINFO (
+	REV BIGINT default nextval('id') not null,
+	REVTSTMP timestamp,
+	primary key (REV)
+);
 
 alter table
 	bank_accounts
 add
 	constraint FK_8EE01756 foreign key (bank_enterprise_id) references bank_enterprises;
 
-create index bank_enterprises__deleted on bank_enterprises (deleted);
-
 alter table
 	bank_enterprises
 add
 	constraint FK_80187FE8 foreign key (logo_id) references files;
 
-create index clients__deleted on clients (deleted);
-
 alter table
 	clients
 add
 	constraint FK_68B4B6F2 foreign key (latest_version_id) references client_versions;
-
-create index client_platforms__deleted on client_platforms (deleted);
 
 alter table
 	client_platforms
@@ -244,23 +250,15 @@ alter table
 add
 	constraint FK_A7C2A245 foreign key (platform_id) references platforms;
 
-create index client_versions__deleted on client_versions (deleted);
-
 alter table
 	client_versions
 add
 	constraint FK_8A733FA6 foreign key (client_id) references clients;
 
-create index endpoints_version_clients__deleted on endpoints_version_clients (deleted);
-
 alter table
 	endpoints_version_clients
 add
 	constraint FK_C2FB3FCD foreign key (client_version_id) references client_versions;
-
-create index platforms__deleted on platforms (deleted);
-
-create index files__deleted on files (deleted);
 
 create index files__version_global_id on files (version_global_id);
 
@@ -269,18 +267,12 @@ alter table
 add
 	constraint FK_EAE00B32 foreign key (pattern_id) references file_patterns;
 
-create index file_patterns__deleted on file_patterns (deleted);
-
-create index file_versions__deleted on file_versions (deleted);
-
 create index file_versions__file on file_versions (file_id);
 
 alter table
 	file_versions
 add
 	constraint FK_5170269D foreign key (file_id) references files;
-
-create index file_version_properties__deleted on file_version_properties (deleted);
 
 create index file_version_properties__file_version on file_version_properties (file_version_id);
 
@@ -289,11 +281,12 @@ alter table
 add
 	constraint FK_218FA428 foreign key (file_version_id) references file_versions;
 
-create index authorization_role_permissions__deleted on authorization_role_permissions (deleted);
-
-create index transactions__deleted on transactions (deleted);
-
 alter table
 	transactions
 add
 	constraint FK_7124626F foreign key (picture_id) references files;
+
+alter table
+	audit.file_patterns_revisions
+add
+	constraint FK_29B88511 foreign key (REV) references audit.REVINFO;
