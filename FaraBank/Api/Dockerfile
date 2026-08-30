@@ -13,6 +13,9 @@ ENV CorsConfig__Origins__0=http://localhost:5173
 ENV CorsConfig__Methods__0=*
 ENV CorsConfig__Headers__0=*
 ENV NHibernateExtendedConfig__ConnectionString=Server=pgdb;Port=5432;Database=fb;uid=fb_dml_api;pwd=${PG_FB_DML_API_PWD}
+ENV NHibernateExtendedConfig__MappingsExportFolder=
+ENV NHibernateExtendedConfig__LogFormattedSql=true
+ENV NHibernateExtendedConfig__LogSqlInConsole=true
 ENV OAuth2Config__PublicUrl=http://localhost:${PRT_PFX}9999/realms/fb
 ENV OAuth2Config__PrivateUrl=http://kckc:8080/realms/fb
 ENV OAuth2Config__HealthUrl=http://kckc:8080/health/ready
@@ -24,6 +27,8 @@ ENV Serilog__WriteTo__1__Args__emitEventFailure=WriteToSelfLog
 ENV Serilog__WriteTo__1__Args__autoRegisterTemplate=true
 ENV Serilog__WriteTo__1__Args__connection="No1.OpenSearchCommons.OpenSearchClientCertificateHttpConnection, No1.OpenSearchCommons"
 ENV StorageConfig__ServiceUrl=http://fb-sw-s3:8333
+ENV StorageConfig__publicUrl=http://localhost:12345
+ENV StorageConfig__DownloadUrlTimeout=00:05:00
 ENV StorageConfig__AccessKey=FILE_S3_KEY
 ENV StorageConfig__SecretKey=SECRET33
 

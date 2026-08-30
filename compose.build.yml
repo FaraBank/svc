@@ -22,6 +22,7 @@ services:
   nginx:
     profiles:
       - nginx
+      - api
     build:
       context: ./NGinX/
       dockerfile: Dockerfile
@@ -35,6 +36,7 @@ services:
   sw-mt:
     profiles:
       - sw
+      - api
     image: chrislusf/seaweedfs:latest
     container_name: fb__services__sw_master
     hostname: fb-sw-master
@@ -43,6 +45,7 @@ services:
   sw-vl:
     profiles:
       - sw
+      - api
     image: chrislusf/seaweedfs:latest
     container_name: fb__services__sw_volume
     hostname: fb-sw-volume
@@ -55,6 +58,7 @@ services:
   sw-fl:
     profiles:
       - sw
+      - api
     image: chrislusf/seaweedfs:latest
     container_name: fb__services__sw_filer
     hostname: fb-sw-filer
@@ -65,6 +69,7 @@ services:
   sw-s3:
     profiles:
       - sw
+      - api
     image: chrislusf/seaweedfs:latest
     container_name: fb__services__sw_s3
     hostname: fb-sw-s3
@@ -77,6 +82,8 @@ services:
   pgdb:
     profiles:
       - pg
+      - kc
+      - api
     build:
       context: ./Postgres/Engine/
       dockerfile: Dockerfile
@@ -100,6 +107,8 @@ services:
   pgui:
     profiles:
       - pg
+      - kc
+      - api
     build:
       context: ./Postgres/UI/
       dockerfile: Dockerfile
@@ -122,6 +131,7 @@ services:
   kckc:
     profiles:
       - kc
+      - api
     build:
       context: ./KeyCloak/
       dockerfile: Dockerfile
@@ -139,6 +149,7 @@ services:
   oseg:
     profiles:
       - os
+      - api
     build:
       context: ./OpenSearch/Engine/
       dockerfile: Dockerfile
@@ -162,6 +173,7 @@ services:
   osui:
     profiles:
       - os
+      - api
     build:
       context: ./OpenSearch/UI/
       dockerfile: Dockerfile
