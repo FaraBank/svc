@@ -32,6 +32,7 @@ services:
       - "19994:80"
     depends_on:
       - sw-s3
+      - kckc
   
   sw-mt:
     profiles:
@@ -140,6 +141,7 @@ services:
         PG_KC_OWNER_PWD: ${PG_KC_OWNER_PWD}
         KC_ADMIN_PWD: ${KC_ADMIN_PWD}
     container_name: fb__services__kc_eg
+    hostname: kc
     restart: always
     ports:
       - "39999:8080"
