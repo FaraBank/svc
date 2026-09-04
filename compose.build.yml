@@ -29,11 +29,6 @@ services:
     container_name: fb__services__nginx
     hostname: fb-nginx
     ports:
-      - "19994:80"
-    depends_on:
-      - sw-s3
-      - kckc
-=======
       - "10010:10010"
       - "10011:10011"
       - "10012:10012"
@@ -41,7 +36,6 @@ services:
       - sw-s3
       - kckc
       - apidev
->>>>>>> Stashed changes
   
   sw-mt:
     profiles:
