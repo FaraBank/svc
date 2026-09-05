@@ -2,6 +2,7 @@ services:
   apidev:
     profiles:
       - api
+    image: ghcr.local/farabank/api:local
     build:
       context: ./FaraBank/Api/
       dockerfile: Dockerfile
