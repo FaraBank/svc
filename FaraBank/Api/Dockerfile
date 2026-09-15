@@ -11,6 +11,7 @@ RUN test -n "${PRT_PFX}" && echo "PRT_PFX is `${PRT_PFX}`"
 
 ENV ASPNETCORE_ENVIRONMENT=DockerDevelopment
 ENV CorsConfig__Origins__0=http://localhost:5173
+ENV CorsConfig__Origins__1=http://localhost:8080
 ENV CorsConfig__Methods__0=*
 ENV CorsConfig__Headers__0=*
 ENV NHibernateExtendedConfig__ConnectionString=Server=pgdb;Port=5432;Database=fb;uid=fb_dml_api;pwd=${PG_FB_DML_API_PWD}
@@ -22,6 +23,7 @@ ENV OAuth2Config__PrivateUrl=http://kckc:8080/realms/fb
 ENV OAuth2Config__HealthUrl=http://kckc:8080/health/ready
 ENV OAuth2Config__Issuers__0=http://localhost:19999/realms/fb
 ENV OAuth2Config__Issuers__1=http://10.0.2.2:10011/realms/fb
+ENV OAuth2Config__Issuers__2=http://localhost:10011/realms/fb
 ENV OpenSearchConfig__HealthUrl=https://oseg:9200/_cluster/health
 ENV Serilog__WriteTo__1__Name=OpenSearch
 ENV Serilog__WriteTo__1__Args__nodeUris=https://oseg:9200
