@@ -10,9 +10,9 @@ INSERT INTO public.clients
 VALUES 
 	(1, 1, now(), now(), 'SWAGGER', null, gen_random_uuid(), false),
 	(2, 1, now(), now(), 'ADMIN', null, gen_random_uuid(), false),
-	(3, 1, now(), now(), 'KMP@Android', null, gen_random_uuid(), false),
-	(4, 1, now(), now(), 'KMP@iOS', null, gen_random_uuid(), false),
-	(5, 1, now(), now(), 'KMP@Web', null, gen_random_uuid(), false);
+	(3, 1, now(), now(), 'KMP$AND', null, gen_random_uuid(), false),
+	(4, 1, now(), now(), 'KMP$IOS', null, gen_random_uuid(), false),
+	(5, 1, now(), now(), 'KMP$WEB', null, gen_random_uuid(), false);
 
 INSERT INTO 
 	public.client_platforms (id, Version, created, updated, client_id, platform_id, global_id, sync_forced)
@@ -29,9 +29,9 @@ INSERT INTO public.client_versions
 VALUES 
 	(1, 1, now(), null, null, now(), now(), 1, '_', 1, 'SWAGGER#1', '', '', gen_random_uuid(), false),
 	(2, 1, now(), null, null, now(), now(), 2, '_', 1, 'ADMIN#1', '', '', gen_random_uuid(), false),
-	(3, 1, now(), null, null, now(), now(), 3, '_', 1, 'KMP@Android#1', '', '', gen_random_uuid(), false),
-	(4, 1, now(), null, null, now(), now(), 4, '_', 1, 'KMP@iOS#1', '', '', gen_random_uuid(), false),
-	(5, 1, now(), null, null, now(), now(), 5, '_', 1, 'KMP@Web#1', '', '', gen_random_uuid(), false)
+	(3, 1, now(), null, null, now(), now(), 3, '_', 1, 'KMP$AND#1', '', '', gen_random_uuid(), false),
+	(4, 1, now(), null, null, now(), now(), 4, '_', 1, 'KMP$IOS#1', '', '', gen_random_uuid(), false),
+	(5, 1, now(), null, null, now(), now(), 5, '_', 1, 'KMP$WEB#1', '', '', gen_random_uuid(), false)
 	;
 
 INSERT INTO public.endpoints_version_clients(
