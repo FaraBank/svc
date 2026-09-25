@@ -59,6 +59,7 @@ jobs:
             PG_KC_OWNER_PWD=${{ env.PG_KC_OWNER_PWD }}
           tags: |
             ghcr.io/${{ env.OWNER_LOWERCASE }}/pgxdb:dev
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/pgxdb:${{ github.ref_name }}
 
       - name: Build Postgres UI
         uses: docker/build-push-action@v7
@@ -78,3 +79,4 @@ jobs:
             PG_KC_OWNER_PWD=${{ env.PG_KC_OWNER_PWD }}
           tags: |
             ghcr.io/${{ env.OWNER_LOWERCASE }}/pgxui:dev
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/pgxui:${{ github.ref_name }}

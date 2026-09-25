@@ -1,10 +1,22 @@
+create table authorization_role_permissions (
+	id BIGINT default nextval('id') not null,
+	Version int4 not null,
+	created timestamp not null,
+	updated timestamp not null,
+	role varchar(255) not null,
+	permission varchar(255) not null,
+	global_id uuid not null unique,
+	sync_forced boolean not null,
+	primary key (id),
+	unique (role, permission)
+);
+
 create table bank_accounts (
 	id BIGINT default nextval('id') not null,
 	Version int4 not null,
 	balance_last_update timestamp,
 	created timestamp not null,
 	updated timestamp not null,
-	owner_global_id uuid not null,
 	currency varchar(255) not null,
 	name varchar(255),
 	balance_signed decimal(19, 5) not null,
@@ -14,6 +26,7 @@ create table bank_accounts (
 	customer_id varchar(255) not null,
 	comment varchar(255) not null,
 	bank_enterprise_id int8,
+	owner_global_id uuid not null,
 	global_id uuid not null unique,
 	sync_forced boolean not null,
 	primary key (id)
@@ -93,18 +106,6 @@ create table endpoints_version_clients (
 	unique (endpoints_version, client_version_id)
 );
 
-create table platforms (
-	id BIGINT default nextval('id') not null,
-	Version int4 not null,
-	created timestamp not null,
-	updated timestamp not null,
-	name varchar(255) not null,
-	global_id uuid not null unique,
-	sync_forced boolean not null,
-	primary key (id),
-	unique (name)
-);
-
 create table files (
 	id BIGINT default nextval('id') not null,
 	Version int4 not null,
@@ -112,6 +113,7 @@ create table files (
 	created timestamp not null,
 	updated timestamp not null,
 	version_global_id uuid not null,
+	version_permanent_url varchar(255),
 	pattern_id int8 not null,
 	entity_global_id uuid not null,
 	file_name varchar(255) not null,
@@ -173,17 +175,16 @@ create table file_version_properties (
 	unique (file_version_id, key)
 );
 
-create table authorization_role_permissions (
+create table platforms (
 	id BIGINT default nextval('id') not null,
 	Version int4 not null,
 	created timestamp not null,
 	updated timestamp not null,
-	role varchar(255) not null,
-	permission varchar(255) not null,
+	name varchar(255) not null,
 	global_id uuid not null unique,
 	sync_forced boolean not null,
 	primary key (id),
-	unique (role, permission)
+	unique (name)
 );
 
 create table transactions (
@@ -191,31 +192,84 @@ create table transactions (
 	Version int4 not null,
 	created timestamp not null,
 	updated timestamp not null,
-	owner_global_id uuid not null,
 	picture_id int8,
+	owner_global_id uuid not null,
 	global_id uuid not null unique,
 	sync_forced boolean not null,
 	primary key (id)
 );
 
-create table audit.file_patterns_revisions (
+create table audit.transactions_revisions (
+	id BIGINT not null,
+	REV int4 not null,
+	REVTYPE int2 not null,
+	owner_global_id uuid,
+	OwnerGlobalID_Modified boolean,
+	picture_id BIGINT,
+	Picture_Modified boolean,
+	primary key (id, REV)
+);
+
+create table audit.file_version_properties_revisions (
 	id BIGINT not null,
 	REV int4 not null,
 	REVTYPE int2 not null,
 	key varchar(255),
 	Key_Modified boolean,
-	entity_type varchar(255),
-	EntityType_Modified boolean,
-	property_name varchar(255),
-	PropertyName_Modified boolean,
-	extensions varchar(255),
-	Extensions_Modified boolean,
-	max_length int8,
-	MaxLength_Modified boolean,
-	authorization_expression varchar(255),
-	AuthorizationExpression_Modified boolean,
-	download_mode varchar(255),
-	DownloadMode_Modified boolean,
+	value varchar(255),
+	Value_Modified boolean,
+	position int4,
+	Position_Modified boolean,
+	file_version_id BIGINT,
+	FileVersion_Modified boolean,
+	primary key (id, REV)
+);
+
+create table audit.file_versions_revisions (
+	id BIGINT not null,
+	REV int4 not null,
+	REVTYPE int2 not null,
+	extension varchar(255),
+	Extension_Modified boolean,
+	mime_type varchar(255),
+	MimeType_Modified boolean,
+	bytes_count int8,
+	BytesCount_Modified boolean,
+	sha512 varchar(255),
+	SHA512_Modified boolean,
+	file_id BIGINT,
+	File_Modified boolean,
+	Properties_Modified boolean,
+	primary key (id, REV)
+);
+
+create table audit.files_revisions (
+	id BIGINT not null,
+	REV int4 not null,
+	REVTYPE int2 not null,
+	last_downloaded timestamp,
+	LastDownloaded_Modified boolean,
+	version_global_id uuid,
+	VersionGlobalID_Modified boolean,
+	version_permanent_url varchar(255),
+	VersionPermanentUrl_Modified boolean,
+	entity_global_id uuid,
+	EntityGlobalID_Modified boolean,
+	file_name varchar(255),
+	FileName_Modified boolean,
+	title varchar(255),
+	Title_Modified boolean,
+	description varchar(255),
+	Description_Modified boolean,
+	owner_global_id uuid,
+	OwnerGlobalID_Modified boolean,
+	uploader_id uuid,
+	UploaderID_Modified boolean,
+	downloads_count int8,
+	DownloadsCount_Modified boolean,
+	pattern_id BIGINT,
+	Pattern_Modified boolean,
+	Versions_Modified boolean,
 	primary key (id, REV)
 );
 
@@ -287,6 +341,21 @@ add
 	constraint FK_7124626F foreign key (picture_id) references files;
 
 alter table
-	audit.file_patterns_revisions
+	audit.transactions_revisions
 add
-	constraint FK_29B88511 foreign key (REV) references audit.REVINFO;
+	constraint FK_B258E5A8 foreign key (REV) references audit.REVINFO;
+
+alter table
+	audit.file_version_properties_revisions
+add
+	constraint FK_1E47D03D foreign key (REV) references audit.REVINFO;
+
+alter table
+	audit.file_versions_revisions
+add
+	constraint FK_93560DD foreign key (REV) references audit.REVINFO;
+
+alter table
+	audit.files_revisions
+add
+	constraint FK_EF80983B foreign key (REV) references audit.REVINFO;

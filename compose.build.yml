@@ -85,6 +85,7 @@ services:
     depends_on:
       - sw-fl
   pgdb:
+    image: ghcr.local/farabank/pgxdb:dev
     profiles:
       - pg
       - kc
