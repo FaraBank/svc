@@ -8,6 +8,7 @@ PG_KC_OWNER_PWD=password
 PG_MG_EMAIL=pg@fb.ir
 PG_MG_PWD=password
 KC_ADMIN_PWD=password
+KC_PUB_URL=http://localhost:19999/realms/fb
 OS_EG_VER=3.6.0
 OS_UI_VER=3.6.0
 PG_EG_VER=18.4

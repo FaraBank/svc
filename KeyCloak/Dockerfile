@@ -26,5 +26,8 @@ ENV KEYCLOAK_ADMIN_PASSWORD=${KC_ADMIN_PWD}
 ENV KC_HTTP_ENABLED=true
 ENV KC_PROXY_HEADERS=xforwarded
 
+#KC < 23
+ENV KC_PROXY=edge
+
 ENTRYPOINT ["/opt/keycloak/bin/kc.sh"]
 CMD ["start", "--import-realm"]
