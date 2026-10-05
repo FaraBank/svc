@@ -9,8 +9,8 @@ RUN test -n "${PG_FB_DML_API_PWD}" && echo "PG_FB_DML_API_PWD is `${PG_FB_DML_AP
 ARG PRT_PFX
 RUN test -n "${PRT_PFX}" && echo "PRT_PFX is `${PRT_PFX}`"
 
-ARG KC_PUB_URL
-RUN test -n "${KC_PUB_URL}" && echo "KC_PUB_URL is `${KC_PUB_URL}`"
+ARG KC_PUB_REALM_URL
+RUN test -n "${KC_PUB_REALM_URL}" && echo "KC_PUB_REALM_URL is `${KC_PUB_REALM_URL}`"
 
 ENV ASPNETCORE_ENVIRONMENT=DockerDevelopment
 ENV CorsConfig__Origins__0=http://localhost:5173
@@ -21,10 +21,10 @@ ENV NHibernateExtendedConfig__ConnectionString=Server=pgdb;Port=5432;Database=fb
 ENV NHibernateExtendedConfig__MappingsExportFolder=
 ENV NHibernateExtendedConfig__LogFormattedSql=true
 ENV NHibernateExtendedConfig__LogSqlInConsole=true
-ENV OAuth2Config__PrivateUrl=http://kckc:8080/realms/fb
+ENV OAuth2Config__PrivateRealmUrl=http://kckc:8080/realms/fb
 ENV OAuth2Config__HealthUrl=http://kckc:8080/health/ready
-ENV OAuth2Config__PublicUrl=${KC_PUB_URL}
-ENV OAuth2Config__Issuers__0=${KC_PUB_URL}
+ENV OAuth2Config__PublicRealmUrl=${KC_PUB_REALM_URL}
+ENV OAuth2Config__Issuers__0=${KC_PUB_REALM_URL}
 ENV OpenSearchConfig__HealthUrl=https://oseg:9200/_cluster/health
 ENV Serilog__WriteTo__1__Name=OpenSearch
 ENV Serilog__WriteTo__1__Args__nodeUris=https://oseg:9200
