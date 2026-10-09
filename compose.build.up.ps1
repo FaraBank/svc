@@ -22,12 +22,18 @@ $env:PRT_PFX = 1
 $env:FB_AP_VER = git branch --show-current
 $env:FB_AP_VER = "main"
 
-Write-Output "Version to build apidev is '$env:FB_AP_VER'"
+$env:KC_URL = $env:FB_AUTH_REALM_URL -replace '/realms/[^/]+$', ''
+$env:KC_REALM = $env:FB_AUTH_REALM_URL -replace '^.*/realms/', ''
+
+Write-Host "KC_URL: $env:KC_URL"
+Write-Host "KC_REALM: $env:KC_REALM"
 
 if ($container) {
+	Write-Host "container $container"
     docker compose --profile api -f compose.build.yml up -d --build $container
 }
 else {
+	Write-Host "No container"
     docker compose --profile api -f compose.build.yml down -v
     docker compose --profile api -f compose.build.yml build --no-cache
     docker compose --profile api -f compose.build.yml up -d

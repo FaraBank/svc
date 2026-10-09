@@ -1,8 +1,9 @@
 services:
-  apidev:
+  fbapi:
     profiles:
       - api
     image: ghcr.local/farabank/api:local
+    hostname: fb-api
     build:
       context: ./FaraBank/Api/
       dockerfile: Dockerfile
@@ -20,6 +21,35 @@ services:
         condition: service_healthy
     ports:
       - "30000:8080"
+    healthcheck:
+      # Use port 8080 for .NET 8+ (or port 80 for .NET 6/7)
+      test: ["CMD-SHELL", "curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/health | grep -qE '^(200|401)$'"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+  
+  fbadmin:
+    profiles:
+      - api
+      - admin
+      - full
+    image: ghcr.local/farabank/admin:local
+    hostname: fb-admin
+    build:
+      context: ./FaraBank/Admin/
+      dockerfile: Dockerfile
+      args:
+        KC_URL: ${KC_URL}
+        KC_REALM: ${KC_REALM}
+        FB_API_URL: ${FB_API_URL}
+    container_name: fb__services__fb_ad
+    restart: always
+    depends_on:
+      fbapi:
+        condition: service_healthy
+    ports:
+      - "30001:80"
   
   nginx:
     profiles:
@@ -34,10 +64,12 @@ services:
       - "10010:10010"
       - "10011:10011"
       - "10012:10012"
+      - "10013:10013"
     depends_on:
       - sw-s3
       - kckc
-      - apidev
+      - fbapi
+      - fbadmin
   
   sw-mt:
     profiles:
