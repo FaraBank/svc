@@ -6,15 +6,19 @@ FROM ghcr.local/farabank/api:dev
 ARG PG_FB_DML_API_PWD
 RUN test -n "${PG_FB_DML_API_PWD}" && echo "PG_FB_DML_API_PWD is `${PG_FB_DML_API_PWD}`"
 
-ARG PRT_PFX
-RUN test -n "${PRT_PFX}" && echo "PRT_PFX is `${PRT_PFX}`"
-
 ARG KC_PUB_REALM_URL
 RUN test -n "${KC_PUB_REALM_URL}" && echo "KC_PUB_REALM_URL is `${KC_PUB_REALM_URL}`"
+
+ARG FILES_PUB_URL
+RUN test -n "${FILES_PUB_URL}" && echo "FILES_PUB_URL is `${FILES_PUB_URL}`"
 
 ENV ASPNETCORE_ENVIRONMENT=DockerDevelopment
 ENV CorsConfig__Origins__0=http://localhost:5173
 ENV CorsConfig__Origins__1=http://localhost:8080
+ENV CorsConfig__Origins__2=https://winad.farabank.app
+ENV CorsConfig__Origins__3=https://macad.farabank.app
+ENV CorsConfig__Origins__4=https://winkmp.farabank.app
+ENV CorsConfig__Origins__5=https://mackmp.farabank.app
 ENV CorsConfig__Methods__0=*
 ENV CorsConfig__Headers__0=*
 ENV NHibernateExtendedConfig__ConnectionString=Server=pgdb;Port=5432;Database=fb;uid=fb_dml_api;pwd=${PG_FB_DML_API_PWD}
@@ -33,7 +37,7 @@ ENV Serilog__WriteTo__1__Args__emitEventFailure=WriteToSelfLog
 ENV Serilog__WriteTo__1__Args__autoRegisterTemplate=true
 ENV Serilog__WriteTo__1__Args__connection="No1.OpenSearchCommons.OpenSearchClientCertificateHttpConnection, No1.OpenSearchCommons"
 ENV StorageConfig__ServiceUrl=http://fb-sw-s3:8333
-ENV StorageConfig__publicUrl=http://localhost:12345
+ENV StorageConfig__publicUrl=${FILES_PUB_URL}
 ENV StorageConfig__DownloadUrlTimeout=00:05:00
 ENV StorageConfig__AccessKey=FILE_S3_KEY
 ENV StorageConfig__SecretKey=SECRET33

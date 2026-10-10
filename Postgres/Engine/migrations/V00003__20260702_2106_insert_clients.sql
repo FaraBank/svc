@@ -83,3 +83,11 @@ UPDATE public.clients SET latest_version_id = 9 WHERE id= 9;
 UPDATE public.clients SET latest_version_id = 10 WHERE id= 10;
 UPDATE public.clients SET latest_version_id = 11 WHERE id= 11;
 UPDATE public.clients SET latest_version_id = 12 WHERE id= 12;
+
+INSERT INTO public.file_patterns
+	(id, version, created, updated, key, entity_type, property_name, extensions, max_length, authorization_expression, download_mode, global_id, sync_forced)
+	VALUES (1, 1, now(), now(), 'BankEnterpriseEntity.Logo', 'BankEnterpriseEntity', 'Logo', 'jpg|jpeg|png|gif|webp|bmp|avif|apng|tif|tiff|jfif|heic|heif|jxl', 10*1000*1000, '', 'Direct', gen_random_uuid(), false);
+
+INSERT INTO public.bank_enterprises(
+	id, version, created, updated, name, bic, logo_id, global_id, sync_forced)
+	VALUES (1, 1, now(), now(), 'FaraBank', 'BIC', null, gen_random_uuid(), false);
