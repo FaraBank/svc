@@ -11,7 +11,7 @@ services:
         FB_AP_VER: ${FB_AP_VER}
         PG_FB_DML_API_PWD: ${PG_FB_DML_API_PWD}
         KC_PUB_REALM_URL: ${FB_AUTH_REALM_URL}
-        FILES_PUB_URL: ${FILES_PUB_URL}
+        FB_FILES_PUB_URL: ${FB_FILES_PUB_URL}
     container_name: fb__services__fb_ap
     restart: always
     depends_on:
