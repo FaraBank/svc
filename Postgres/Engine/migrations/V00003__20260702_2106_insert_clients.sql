@@ -91,3 +91,29 @@ INSERT INTO public.file_patterns
 INSERT INTO public.bank_enterprises(
 	id, version, created, updated, name, bic, logo_id, global_id, sync_forced)
 	VALUES (1, 1, now(), now(), 'FaraBank', 'BIC', null, gen_random_uuid(), false);
+
+INSERT INTO public.currencies
+	(id, version, created, updated, key, symbol, order_index, global_id, sync_forced)
+VALUES 
+	(6, 1, now(), now(), 'CNY', '¥', 6, gen_random_uuid(), false),
+	(5, 1, now(), now(), 'JPY', '¥', 5, gen_random_uuid(), false),
+	(4, 1, now(), now(), 'GBP', '£', 4, gen_random_uuid(), false),
+	(3, 1, now(), now(), 'EUR', '€', 3, gen_random_uuid(), false),
+	(2, 1, now(), now(), 'USD', '$', 2, gen_random_uuid(), false),
+	(1, 1, now(), now(), 'IRR', '﷼', 1, gen_random_uuid(), false);
+
+INSERT INTO public.localized_resources (
+    id, version, created, updated, entity_class, entity_global_id,
+    key, culture, value, global_id, sync_forced
+)
+SELECT
+    v.id, 1, now(), now(), 'Currency', c.global_id, 'Name', 'en', v.name, gen_random_uuid(), false
+FROM (VALUES
+    (6, 'CNY', 'Chinese Yuan'),
+    (5, 'JPY', 'Japanese Yen'),
+    (4, 'GBP', 'British Pound'),
+    (3, 'EUR', 'Euro'),
+    (2, 'USD', 'US Dollar'),
+    (1, 'IRR', 'Iranian Rial')
+) AS v(id, key, name)
+JOIN public.currencies c ON c.key = v.key;
