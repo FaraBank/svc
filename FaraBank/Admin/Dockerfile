@@ -1,5 +1,5 @@
 ARG FB_AP_VER
-#FROM ghcr.local/farabank/api:${FB_AP_VER}
+#FROM ghcr.io/farabank/api:${FB_AP_VER}
 FROM ghcr.local/farabank/admin:dev
 
 ARG KC_URL
