@@ -1,8 +1,11 @@
 name: FaraBank
 
 on:
-  repository_dispatch:
-    types: [api-image-published]
+  push:
+    paths:
+      - FaraBank/Admin/**
+      - .github/workflows/FaraBankAdmin.yml
+      - '\+env'
   workflow_dispatch:
 
 jobs:
@@ -19,22 +22,6 @@ jobs:
 
       - name: Checkout repository
         uses: actions/checkout@v7
-
-      - name: Prepare
-        run: |
-          mkdir -p FaraBank/Api/.tls
-
-          cat > FaraBank/Api/.tls/root-ca.pem <<'EOF'
-          ${{ vars.ROOT_CA_PUB_PEM }}
-          EOF
-
-          cat > FaraBank/Api/.tls/client.pem <<'EOF'
-          ${{ vars.CLIENT_PUB_PEM }}
-          EOF
-          
-          cat > FaraBank/Api/.tls/client-key.pem <<'EOF'
-          ${{ secrets.CLIENT_KEY_PEM }}
-          EOF
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
@@ -53,16 +40,13 @@ jobs:
       - name: Push?
         run: echo ${{ github.ref == 'refs/heads/main' }}
 
-      - name: Build FaraBank Api
+      - name: Build FaraBank Admin
         uses: docker/build-push-action@v7
         with:
-          context: ./FaraBank/Api
+          context: ./FaraBank/Admin
           push: true
           platforms: linux/amd64,linux/arm64
           build-args: |
             BUILD_MODE=CI
-            FB_AP_VER=${{ github.event.client_payload.branch }}
-            PG_FB_DML_API_PWD=${{ env.PG_FB_DML_API_PWD }}
-            PRT_PFX=1
           tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/apidev:${{ github.event.client_payload.branch }}
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/admin-ready:${{ github.ref_name }}

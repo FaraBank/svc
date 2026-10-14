@@ -1,6 +1,5 @@
 ARG FB_AP_VER
-#FROM ghcr.io/farabank/api:${FB_AP_VER}
-FROM ghcr.io/farabank/admin:dev
+FROM ghcr.io/farabank/admin-dev:main
 
 ARG KC_URL
 RUN test -n "${KC_URL}" && echo "KC_URL is `${KC_URL}`"
