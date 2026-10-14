@@ -77,6 +77,15 @@ jobs:
       - name: Push?
         run: echo ${{ github.ref == 'refs/heads/main' }}
 
+      - name: Load docker.tag
+        run: |
+          tag=$(grep -E '^[[:space:]]*TAG[[:space:]]*=' docker.tag | head -n 1 | cut -d= -f2- | tr -d '\r' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' -e 's/^"//' -e "s/^'//" -e 's/"$//' -e "s/'$//")
+          if [ -z "$tag" ]; then
+            echo "TAG is not set in docker.tag" >&2
+            exit 1
+          fi
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+
       - name: Build OpenSearch Engine
         uses: docker/build-push-action@v7
         with:
@@ -88,7 +97,7 @@ jobs:
             OS_EG_VER=${{ env.OS_EG_VER }}
             OS_EG_PWD=${{ env.OS_EG_PWD }}
           tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/osxeg:dev
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/osxeg:${{ env.TAG }}
 
       - name: Build OpenSearch UI
         uses: docker/build-push-action@v7
@@ -102,4 +111,4 @@ jobs:
             OS_EG_PWD=${{ env.OS_EG_PWD }}
             OS_EG_URL=${{ env.OS_EG_URL }}
           tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/osxui:dev
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/osxui:${{ env.TAG }}
