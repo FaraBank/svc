@@ -75,5 +75,6 @@ jobs:
             BUILD_MODE=CI
             FB_AP_VER=${{ env.TAG }}
             PG_FB_DML_API_PWD=${{ env.PG_FB_DML_API_PWD }}
+            KC_PUB_REALM_URL=${{ env.KC_PUB_REALM_URL }}
           tags: |
             ghcr.io/${{ env.OWNER_LOWERCASE }}/api-ready:${{ env.TAG }}
