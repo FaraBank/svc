@@ -18,4 +18,5 @@ SW_EG_VER=4.38
 OS_EG_PWD=1ComplicatedPasswordWith_Symbol
 OS_EG_URL=["https://oseg:9200"]
 KC_PUB_REALM_URL=https://kc:8080/realms/fb
+FB_FILES_PUB_URL=https://fb-sw-s3:8333
 TAG=mobile
