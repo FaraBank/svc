@@ -4,6 +4,14 @@ param(
 
 Clear-Host
 
+$envFile = Join-Path $PSScriptRoot "docker.tag"
+$tagLine = Get-Content $envFile | Where-Object { $_ -match '^\s*TAG\s*=' } | Select-Object -First 1
+$tag = if ($tagLine) { ($tagLine -replace '^\s*TAG\s*=\s*', '').Trim().Trim('"').Trim("'") } else { "" }
+
+if ([string]::IsNullOrWhiteSpace($tag)) {
+    throw "TAG is not set in docker.tag"
+}
+
 # Get container name
 if ($PSBoundParameters.ContainsKey('c')) {
     $container = $c
@@ -19,8 +27,7 @@ Copy-Item .tls ./OpenSearch/Engine/ -Recurse -Force
 Copy-Item .tls ./OpenSearch/UI/ -Recurse -Force
 
 $env:PRT_PFX = 1
-$env:FB_AP_VER = git branch --show-current
-$env:FB_AP_VER = "main"
+$env:FB_AP_VER = $tag
 
 $env:KC_URL = $env:FB_AUTH_REALM_URL -replace '/realms/[^/]+$', ''
 $env:KC_REALM = $env:FB_AUTH_REALM_URL -replace '^.*/realms/', ''

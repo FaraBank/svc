@@ -56,6 +56,15 @@ jobs:
       - name: Push?
         run: echo ${{ github.ref == 'refs/heads/main' }}
 
+      - name: Load docker.tag
+        run: |
+          tag=$(grep -E '^[[:space:]]*TAG[[:space:]]*=' docker.tag | head -n 1 | cut -d= -f2- | tr -d '\r' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' -e 's/^"//' -e "s/^'//" -e 's/"$//' -e "s/'$//")
+          if [ -z "$tag" ]; then
+            echo "TAG is not set in docker.tag" >&2
+            exit 1
+          fi
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+
       - name: Build FaraBank Api
         uses: docker/build-push-action@v7
         with:
@@ -64,7 +73,7 @@ jobs:
           platforms: linux/amd64,linux/arm64
           build-args: |
             BUILD_MODE=CI
-            FB_AP_VER=${{ github.ref_name }}
+            FB_AP_VER=${{ env.TAG }}
             PG_FB_DML_API_PWD=${{ env.PG_FB_DML_API_PWD }}
           tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/api-ready:${{ github.ref_name }}
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/api-ready:${{ env.TAG }}
