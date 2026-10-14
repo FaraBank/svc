@@ -1,4 +1,4 @@
-name: FaraBank
+name: FaraBank Admin Rebuild
 
 on:
   repository_dispatch:

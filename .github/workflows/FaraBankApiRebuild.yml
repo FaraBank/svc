@@ -1,4 +1,4 @@
-name: FaraBank
+name: FaraBank Api Rebuild
 
 on:
   repository_dispatch:
