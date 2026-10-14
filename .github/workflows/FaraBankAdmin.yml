@@ -48,6 +48,6 @@ jobs:
           platforms: linux/amd64,linux/arm64
           build-args: |
             BUILD_MODE=CI
-            FB_AD_VER==${{ github.ref_name }}
+            FB_AD_VER=${{ github.ref_name }}
           tags: |
             ghcr.io/${{ env.OWNER_LOWERCASE }}/admin-ready:${{ github.ref_name }}
