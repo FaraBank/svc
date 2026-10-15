@@ -62,6 +62,9 @@ jobs:
           build-args: |
             BUILD_MODE=CI
             FB_AP_VER=${{ github.event.client_payload.TAG }}
+            FB_IMAGES_SUFFIX=${{ env.FB_IMAGES_SUFFIX }}
             PG_FB_DML_API_PWD=${{ env.PG_FB_DML_API_PWD }}
+            KC_PUB_REALM_URL=${{ env.KC_PUB_REALM_URL }}
+            FB_FILES_PUB_URL=${{ env.FB_FILES_PUB_URL }}
           tags: |
             ghcr.io/${{ env.OWNER_LOWERCASE }}/api-go:${{ github.event.client_payload.TAG }}
