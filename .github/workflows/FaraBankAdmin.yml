@@ -76,4 +76,4 @@ jobs:
             KC_REALM=${{ env.KC_REALM }}
             FB_API_URL=${{ env.FB_API_URL }}
           tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/admin-ready:${{ env.TAG }}
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/admin-go:${{ env.TAG }}

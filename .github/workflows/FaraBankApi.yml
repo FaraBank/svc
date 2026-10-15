@@ -78,4 +78,4 @@ jobs:
             KC_PUB_REALM_URL=${{ env.KC_PUB_REALM_URL }}
             FB_FILES_PUB_URL=${{ env.FB_FILES_PUB_URL }}
           tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/api-ready:${{ env.TAG }}
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/api-go:${{ env.TAG }}

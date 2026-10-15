@@ -2,7 +2,7 @@ services:
   fbapi:
     profiles:
       - api
-    image: ghcr.io/farabank/api-ready:${TAG}
+    image: ghcr.io/farabank/api-go:${TAG}
     hostname: fb-api
     build:
       context: ./FaraBank/Api/
@@ -34,7 +34,7 @@ services:
       - api
       - admin
       - full
-    image: ghcr.io/farabank/admin-ready:${TAG}
+    image: ghcr.io/farabank/admin-go:${TAG}
     hostname: fb-admin
     build:
       context: ./FaraBank/Admin/
@@ -59,7 +59,7 @@ services:
     build:
       context: ./NGinX/
       dockerfile: Dockerfile
-    image: ghcr.io/farabank/nginx-ready:${TAG}
+    image: ghcr.io/farabank/nginx-go:${TAG}
     container_name: fb__services__nginx
     hostname: fb-nginx
     ports:
@@ -120,7 +120,7 @@ services:
     depends_on:
       - sw-fl
   pgdb:
-    image: ghcr.io/farabank/pgxdb-ready:${TAG}
+    image: ghcr.io/farabank/pgxdb-go:${TAG}
     profiles:
       - pg
       - kc
@@ -146,7 +146,7 @@ services:
       timeout: 5s
       retries: 5
   pgui:
-    image: ghcr.io/farabank/pgxui-ready:${TAG}
+    image: ghcr.io/farabank/pgxui-go:${TAG}
     profiles:
       - pg
       - kc
@@ -171,7 +171,7 @@ services:
       pgdb:
         condition: service_healthy
   kckc:
-    image: ghcr.io/farabank/kcxkc-ready:${TAG}
+    image: ghcr.io/farabank/kcxkc-go:${TAG}
     profiles:
       - kc
       - api
@@ -191,7 +191,7 @@ services:
       pgdb:
         condition: service_healthy
   oseg:
-    image: ghcr.io/farabank/osxeg-ready:${TAG}
+    image: ghcr.io/farabank/osxeg-go:${TAG}
     profiles:
       - os
       - api
@@ -216,7 +216,7 @@ services:
       retries: 12
       start_period: 60s
   osui:
-    image: ghcr.io/farabank/osxui-ready:${TAG}
+    image: ghcr.io/farabank/osxui-go:${TAG}
     profiles:
       - os
       - api

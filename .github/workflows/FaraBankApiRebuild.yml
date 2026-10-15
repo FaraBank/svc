@@ -64,4 +64,4 @@ jobs:
             FB_AP_VER=${{ github.event.client_payload.TAG }}
             PG_FB_DML_API_PWD=${{ env.PG_FB_DML_API_PWD }}
           tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/api-ready:${{ github.event.client_payload.TAG }}
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/api-go:${{ github.event.client_payload.TAG }}

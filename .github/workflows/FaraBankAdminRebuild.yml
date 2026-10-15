@@ -48,4 +48,4 @@ jobs:
             BUILD_MODE=CI
             FB_AD_VER=${{ github.event.client_payload.TAG }}
           tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/admin-ready:${{ github.event.client_payload.TAG }}
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/admin-go:${{ github.event.client_payload.TAG }}
