@@ -9,6 +9,7 @@ services:
       dockerfile: Dockerfile
       args:
         FB_AP_VER: ${TAG}
+        FB_IMAGES_SUFFIX: ${FB_IMAGES_SUFFIX}
         PG_FB_DML_API_PWD: ${PG_FB_DML_API_PWD}
         KC_PUB_REALM_URL: ${FB_AUTH_REALM_URL}
         FB_FILES_PUB_URL: ${FB_FILES_PUB_URL}
@@ -41,6 +42,7 @@ services:
       dockerfile: Dockerfile
       args:
         FB_AD_VER: ${TAG}
+        FB_IMAGES_SUFFIX: ${FB_IMAGES_SUFFIX}
         KC_URL: ${KC_URL}
         KC_REALM: ${KC_REALM}
         FB_API_URL: ${FB_API_URL}

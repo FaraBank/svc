@@ -23,3 +23,4 @@ FB_FILES_PUB_URL=https://fb-sw-s3:8333
 FB_API_URL=https://api:8080
 KC_URL=https://fb-sw-s3:8333
 TAG=mobile
+FB_IMAGES_SUFFIX=dev

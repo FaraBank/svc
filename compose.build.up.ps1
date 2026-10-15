@@ -28,6 +28,7 @@ Copy-Item .tls ./OpenSearch/UI/ -Recurse -Force
 
 $env:PRT_PFX = 1
 $env:FB_AP_VER = $tag
+$env:FB_IMAGES_SUFFIX = "local"
 
 $env:KC_URL = $env:FB_AUTH_REALM_URL -replace '/realms/[^/]+$', ''
 $env:KC_REALM = $env:FB_AUTH_REALM_URL -replace '^.*/realms/', ''

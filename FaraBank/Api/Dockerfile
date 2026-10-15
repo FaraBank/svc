@@ -1,5 +1,6 @@
 ARG FB_AP_VER
-FROM ghcr.io/farabank/api-dev:${FB_AP_VER}
+ARG FB_IMAGES_SUFFIX
+FROM ghcr.io/farabank/api-${FB_IMAGES_SUFFIX}:${FB_AP_VER}
 
 
 ARG PG_FB_DML_API_PWD
