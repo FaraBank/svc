@@ -89,8 +89,8 @@ INSERT INTO public.file_patterns
 	VALUES (1, 1, now(), now(), 'BankEnterpriseEntity.Logo', 'BankEnterpriseEntity', 'Logo', 'jpg|jpeg|png|gif|webp|bmp|avif|apng|tif|tiff|jfif|heic|heif|jxl', 10*1000*1000, '', 'Direct', gen_random_uuid(), false);
 
 INSERT INTO public.bank_enterprises(
-	id, version, created, updated, name, bic, logo_id, global_id, sync_forced)
-	VALUES (1, 1, now(), now(), 'FaraBank', 'BIC', null, gen_random_uuid(), false);
+	id, version, created, updated, name, bic, logo_id, order_index, global_id, sync_forced)
+	VALUES (1, 1, now(), now(), 'FaraBank', 'BIC', null, 1, gen_random_uuid(), false);
 
 INSERT INTO public.currencies
 	(id, version, created, updated, key, symbol, order_index, global_id, sync_forced)

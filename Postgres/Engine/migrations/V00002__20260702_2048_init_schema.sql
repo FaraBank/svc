@@ -40,6 +40,7 @@ create table bank_enterprises (
 	name varchar(255) not null,
 	bic varchar(255) not null,
 	logo_id int8,
+	order_index int4 not null,
 	global_id uuid not null unique,
 	sync_forced boolean not null,
 	primary key (id)
