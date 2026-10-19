@@ -100,6 +100,8 @@ create table currencies (
 	created timestamp not null,
 	updated timestamp not null,
 	key varchar(255) not null,
+	enabled boolean not null,
+	flag varchar(255) not null,
 	symbol varchar(255) not null,
 	order_index int4 not null,
 	global_id uuid not null unique,
