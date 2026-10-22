@@ -98,7 +98,7 @@ VALUES
 	(6, 1, now(), now(), 'CNY', true, '🇨🇳', '¥', 6, gen_random_uuid(), false),
 	(5, 1, now(), now(), 'JPY', true, '🇯🇵', '¥', 5, gen_random_uuid(), false),
 	(4, 1, now(), now(), 'GBP', true, '🇬🇧', '£', 4, gen_random_uuid(), false),
-	(3, 1, now(), now(), 'EUR', true, '🇮🇪🇺', '€', 3, gen_random_uuid(), false),
+	(3, 1, now(), now(), 'EUR', true, '🇪🇺', '€', 3, gen_random_uuid(), false),
 	(2, 1, now(), now(), 'USD', true, '🇺🇸', '$', 2, gen_random_uuid(), false),
 	(1, 1, now(), now(), 'IRR', true, '🇮🇷', '﷼', 1, gen_random_uuid(), false);
 
