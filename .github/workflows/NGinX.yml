@@ -52,4 +52,4 @@ jobs:
           platforms: linux/amd64,linux/arm64
           build-args: |
           tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/nginx:${{ env.TAG }}
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/nginx-go:${{ env.TAG }}
