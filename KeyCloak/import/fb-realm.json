@@ -7,15 +7,15 @@
 	"refreshTokenMaxReuse": 0,
 	"accessTokenLifespan": 300,
 	"accessTokenLifespanForImplicitFlow": 900,
-	"ssoSessionIdleTimeout": 1800,
-	"ssoSessionMaxLifespan": 36000,
+	"ssoSessionIdleTimeout": 7776000,
+	"ssoSessionMaxLifespan": 15552000,
 	"ssoSessionIdleTimeoutRememberMe": 0,
 	"ssoSessionMaxLifespanRememberMe": 0,
-	"offlineSessionIdleTimeout": 2592000,
-	"offlineSessionMaxLifespanEnabled": false,
-	"offlineSessionMaxLifespan": 5184000,
-	"clientSessionIdleTimeout": 0,
-	"clientSessionMaxLifespan": 0,
+	"offlineSessionIdleTimeout": 15552000,
+	"offlineSessionMaxLifespanEnabled": true,
+	"offlineSessionMaxLifespan": 15552000,
+	"clientSessionIdleTimeout": 7776000,
+	"clientSessionMaxLifespan": 15552000,
 	"clientOfflineSessionIdleTimeout": 0,
 	"clientOfflineSessionMaxLifespan": 0,
 	"accessCodeLifespan": 60,
@@ -105,6 +105,8 @@
 			}
 		],
 		"client": {
+			"MAUI$IOS": [],
+			"MAUI$MAC": [],
 			"realm-management": [
 				{
 					"id": "3f7a5e67-580a-45dd-9940-648b6372f7ad",
@@ -295,8 +297,8 @@
 								"manage-users",
 								"query-clients",
 								"manage-realm",
-								"view-clients",
 								"query-realms",
+								"view-clients",
 								"view-events",
 								"view-realm",
 								"manage-clients",
@@ -317,9 +319,11 @@
 					"attributes": {}
 				}
 			],
+			"KMP$IOS": [],
 			"security-admin-console": [],
+			"KMP$MAC": [],
 			"SwaggerUI": [],
-			"admin-cli": [],
+			"MAUI$AND": [],
 			"account-console": [],
 			"Admin": [],
 			"broker": [
@@ -333,6 +337,11 @@
 					"attributes": {}
 				}
 			],
+			"KMP$WEB": [],
+			"KMP$AND": [],
+			"MAUI$WIN": [],
+			"KMP$WIN": [],
+			"admin-cli": [],
 			"account": [
 				{
 					"id": "39cc3e3a-0113-4926-aa10-6b27035d951c",
@@ -665,10 +674,14 @@
 			"alwaysDisplayInConsole": false,
 			"clientAuthenticatorType": "client-secret",
 			"redirectUris": [
-				"http://localhost:5173/*"
+				"http://localhost:5173/*",
+				"https://macad.farabank.app/*",
+				"https://winad.farabank.app/*"
 			],
 			"webOrigins": [
-				"http://localhost:5173"
+				"https://macad.farabank.app",
+				"http://localhost:5173",
+				"https://winad.farabank.app"
 			],
 			"notBefore": 0,
 			"bearerOnly": false,
@@ -682,9 +695,10 @@
 			"protocol": "openid-connect",
 			"attributes": {
 				"oidc.ciba.grant.enabled": "false",
-				"post.logout.redirect.uris": "http://localhost:5173/*",
-				"oauth2.device.authorization.grant.enabled": "false",
 				"backchannel.logout.session.required": "true",
+				"post.logout.redirect.uris": "http://localhost:5173/*##https://winad.farabank.app/*##https://macad.farabank.app/*",
+				"oauth2.device.authorization.grant.enabled": "false",
+				"display.on.consent.screen": "false",
 				"backchannel.logout.revoke.offline.tokens": "false"
 			},
 			"authenticationFlowBindingOverrides": {},
@@ -770,6 +784,471 @@
 			"authenticationFlowBindingOverrides": {},
 			"fullScopeAllowed": false,
 			"nodeReRegistrationTimeout": 0,
+			"defaultClientScopes": [
+				"web-origins",
+				"acr",
+				"roles",
+				"profile",
+				"email"
+			],
+			"optionalClientScopes": [
+				"address",
+				"phone",
+				"offline_access",
+				"microprofile-jwt"
+			]
+		},
+		{
+			"id": "14444be2-f3e1-4792-b4fd-5b1e9f171e1e",
+			"clientId": "KMP$AND",
+			"name": "",
+			"description": "",
+			"rootUrl": "",
+			"adminUrl": "",
+			"baseUrl": "",
+			"surrogateAuthRequired": false,
+			"enabled": true,
+			"alwaysDisplayInConsole": false,
+			"clientAuthenticatorType": "client-secret",
+			"redirectUris": [
+				"farabank://oauth/callback"
+			],
+			"webOrigins": [],
+			"notBefore": 0,
+			"bearerOnly": false,
+			"consentRequired": false,
+			"standardFlowEnabled": true,
+			"implicitFlowEnabled": false,
+			"directAccessGrantsEnabled": true,
+			"serviceAccountsEnabled": false,
+			"publicClient": true,
+			"frontchannelLogout": true,
+			"protocol": "openid-connect",
+			"attributes": {
+				"oidc.ciba.grant.enabled": "false",
+				"backchannel.logout.session.required": "true",
+				"post.logout.redirect.uris": "farabank://oauth/logout",
+				"display.on.consent.screen": "false",
+				"oauth2.device.authorization.grant.enabled": "false",
+				"backchannel.logout.revoke.offline.tokens": "false"
+			},
+			"authenticationFlowBindingOverrides": {},
+			"fullScopeAllowed": true,
+			"nodeReRegistrationTimeout": -1,
+			"defaultClientScopes": [
+				"web-origins",
+				"acr",
+				"roles",
+				"profile",
+				"email"
+			],
+			"optionalClientScopes": [
+				"address",
+				"phone",
+				"offline_access",
+				"microprofile-jwt"
+			]
+		},
+		{
+			"id": "748ba1cf-9388-4ab0-976b-4733d39d844c",
+			"clientId": "KMP$IOS",
+			"name": "",
+			"description": "",
+			"rootUrl": "",
+			"adminUrl": "",
+			"baseUrl": "",
+			"surrogateAuthRequired": false,
+			"enabled": true,
+			"alwaysDisplayInConsole": false,
+			"clientAuthenticatorType": "client-secret",
+			"redirectUris": [
+				"farabank://oauth/callback"
+			],
+			"webOrigins": [],
+			"notBefore": 0,
+			"bearerOnly": false,
+			"consentRequired": false,
+			"standardFlowEnabled": true,
+			"implicitFlowEnabled": false,
+			"directAccessGrantsEnabled": true,
+			"serviceAccountsEnabled": false,
+			"publicClient": true,
+			"frontchannelLogout": true,
+			"protocol": "openid-connect",
+			"attributes": {
+				"oidc.ciba.grant.enabled": "false",
+				"backchannel.logout.session.required": "true",
+				"post.logout.redirect.uris": "farabank://oauth/logout",
+				"display.on.consent.screen": "false",
+				"oauth2.device.authorization.grant.enabled": "false",
+				"backchannel.logout.revoke.offline.tokens": "false"
+			},
+			"authenticationFlowBindingOverrides": {},
+			"fullScopeAllowed": true,
+			"nodeReRegistrationTimeout": -1,
+			"defaultClientScopes": [
+				"web-origins",
+				"acr",
+				"roles",
+				"profile",
+				"email"
+			],
+			"optionalClientScopes": [
+				"address",
+				"phone",
+				"offline_access",
+				"microprofile-jwt"
+			]
+		},
+		{
+			"id": "e3c0c2c2-4c81-497b-9c0f-5aacc56922c2",
+			"clientId": "KMP$MAC",
+			"name": "",
+			"description": "",
+			"rootUrl": "",
+			"adminUrl": "",
+			"baseUrl": "",
+			"surrogateAuthRequired": false,
+			"enabled": true,
+			"alwaysDisplayInConsole": false,
+			"clientAuthenticatorType": "client-secret",
+			"redirectUris": [
+				"farabank://oauth/callback"
+			],
+			"webOrigins": [],
+			"notBefore": 0,
+			"bearerOnly": false,
+			"consentRequired": false,
+			"standardFlowEnabled": true,
+			"implicitFlowEnabled": false,
+			"directAccessGrantsEnabled": true,
+			"serviceAccountsEnabled": false,
+			"publicClient": true,
+			"frontchannelLogout": true,
+			"protocol": "openid-connect",
+			"attributes": {
+				"oidc.ciba.grant.enabled": "false",
+				"backchannel.logout.session.required": "true",
+				"post.logout.redirect.uris": "farabank://oauth/logout",
+				"oauth2.device.authorization.grant.enabled": "false",
+				"display.on.consent.screen": "false",
+				"backchannel.logout.revoke.offline.tokens": "false"
+			},
+			"authenticationFlowBindingOverrides": {},
+			"fullScopeAllowed": true,
+			"nodeReRegistrationTimeout": -1,
+			"defaultClientScopes": [
+				"web-origins",
+				"acr",
+				"roles",
+				"profile",
+				"email"
+			],
+			"optionalClientScopes": [
+				"address",
+				"phone",
+				"offline_access",
+				"microprofile-jwt"
+			]
+		},
+		{
+			"id": "d9dab3da-004f-4d37-a2cf-58acc101f3b1",
+			"clientId": "KMP$WEB",
+			"name": "",
+			"description": "",
+			"rootUrl": "",
+			"adminUrl": "",
+			"baseUrl": "",
+			"surrogateAuthRequired": false,
+			"enabled": true,
+			"alwaysDisplayInConsole": false,
+			"clientAuthenticatorType": "client-secret",
+			"redirectUris": [
+				"https://mackmp.farabank.app/oauth/callback",
+				"https://winkmp.farabank.app/oauth/callback"
+			],
+			"webOrigins": [
+				"https://mackmp.farabank.app",
+				"https://winkmp.farabank.app"
+			],
+			"notBefore": 0,
+			"bearerOnly": false,
+			"consentRequired": false,
+			"standardFlowEnabled": true,
+			"implicitFlowEnabled": false,
+			"directAccessGrantsEnabled": true,
+			"serviceAccountsEnabled": false,
+			"publicClient": true,
+			"frontchannelLogout": true,
+			"protocol": "openid-connect",
+			"attributes": {
+				"oidc.ciba.grant.enabled": "false",
+				"backchannel.logout.session.required": "true",
+				"post.logout.redirect.uris": "+",
+				"display.on.consent.screen": "false",
+				"oauth2.device.authorization.grant.enabled": "false",
+				"backchannel.logout.revoke.offline.tokens": "false"
+			},
+			"authenticationFlowBindingOverrides": {},
+			"fullScopeAllowed": true,
+			"nodeReRegistrationTimeout": -1,
+			"defaultClientScopes": [
+				"web-origins",
+				"acr",
+				"roles",
+				"profile",
+				"email"
+			],
+			"optionalClientScopes": [
+				"address",
+				"phone",
+				"offline_access",
+				"microprofile-jwt"
+			]
+		},
+		{
+			"id": "2cbb0dbf-753c-4dfb-b02f-3b2ddddc45f0",
+			"clientId": "KMP$WIN",
+			"name": "",
+			"description": "",
+			"rootUrl": "",
+			"adminUrl": "",
+			"baseUrl": "",
+			"surrogateAuthRequired": false,
+			"enabled": true,
+			"alwaysDisplayInConsole": false,
+			"clientAuthenticatorType": "client-secret",
+			"redirectUris": [
+				"farabank://oauth/callback"
+			],
+			"webOrigins": [],
+			"notBefore": 0,
+			"bearerOnly": false,
+			"consentRequired": false,
+			"standardFlowEnabled": true,
+			"implicitFlowEnabled": false,
+			"directAccessGrantsEnabled": true,
+			"serviceAccountsEnabled": false,
+			"publicClient": true,
+			"frontchannelLogout": true,
+			"protocol": "openid-connect",
+			"attributes": {
+				"oidc.ciba.grant.enabled": "false",
+				"backchannel.logout.session.required": "true",
+				"post.logout.redirect.uris": "farabank://oauth/logout",
+				"oauth2.device.authorization.grant.enabled": "false",
+				"display.on.consent.screen": "false",
+				"backchannel.logout.revoke.offline.tokens": "false"
+			},
+			"authenticationFlowBindingOverrides": {},
+			"fullScopeAllowed": true,
+			"nodeReRegistrationTimeout": -1,
+			"defaultClientScopes": [
+				"web-origins",
+				"acr",
+				"roles",
+				"profile",
+				"email"
+			],
+			"optionalClientScopes": [
+				"address",
+				"phone",
+				"offline_access",
+				"microprofile-jwt"
+			]
+		},
+		{
+			"id": "18ee511b-6a99-4d6a-8518-e033d46fb923",
+			"clientId": "MAUI$AND",
+			"name": "",
+			"description": "",
+			"rootUrl": "",
+			"adminUrl": "",
+			"baseUrl": "",
+			"surrogateAuthRequired": false,
+			"enabled": true,
+			"alwaysDisplayInConsole": false,
+			"clientAuthenticatorType": "client-secret",
+			"redirectUris": [
+				"farabanx://oauth/callback"
+			],
+			"webOrigins": [
+				"/*"
+			],
+			"notBefore": 0,
+			"bearerOnly": false,
+			"consentRequired": false,
+			"standardFlowEnabled": true,
+			"implicitFlowEnabled": false,
+			"directAccessGrantsEnabled": true,
+			"serviceAccountsEnabled": false,
+			"publicClient": true,
+			"frontchannelLogout": true,
+			"protocol": "openid-connect",
+			"attributes": {
+				"oidc.ciba.grant.enabled": "false",
+				"backchannel.logout.session.required": "true",
+				"post.logout.redirect.uris": "farabanx://oauth/logout",
+				"oauth2.device.authorization.grant.enabled": "false",
+				"display.on.consent.screen": "false",
+				"backchannel.logout.revoke.offline.tokens": "false"
+			},
+			"authenticationFlowBindingOverrides": {},
+			"fullScopeAllowed": true,
+			"nodeReRegistrationTimeout": -1,
+			"defaultClientScopes": [
+				"web-origins",
+				"acr",
+				"roles",
+				"profile",
+				"email"
+			],
+			"optionalClientScopes": [
+				"address",
+				"phone",
+				"offline_access",
+				"microprofile-jwt"
+			]
+		},
+		{
+			"id": "6eba67d8-0723-4f78-b5c5-5a4e606dcd79",
+			"clientId": "MAUI$IOS",
+			"name": "",
+			"description": "",
+			"rootUrl": "",
+			"adminUrl": "",
+			"baseUrl": "",
+			"surrogateAuthRequired": false,
+			"enabled": true,
+			"alwaysDisplayInConsole": false,
+			"clientAuthenticatorType": "client-secret",
+			"redirectUris": [
+				"farabanx://oauth/callback"
+			],
+			"webOrigins": [],
+			"notBefore": 0,
+			"bearerOnly": false,
+			"consentRequired": false,
+			"standardFlowEnabled": true,
+			"implicitFlowEnabled": false,
+			"directAccessGrantsEnabled": true,
+			"serviceAccountsEnabled": false,
+			"publicClient": true,
+			"frontchannelLogout": true,
+			"protocol": "openid-connect",
+			"attributes": {
+				"oidc.ciba.grant.enabled": "false",
+				"backchannel.logout.session.required": "true",
+				"post.logout.redirect.uris": "farabanx://oauth/logout",
+				"oauth2.device.authorization.grant.enabled": "false",
+				"display.on.consent.screen": "false",
+				"backchannel.logout.revoke.offline.tokens": "false"
+			},
+			"authenticationFlowBindingOverrides": {},
+			"fullScopeAllowed": true,
+			"nodeReRegistrationTimeout": -1,
+			"defaultClientScopes": [
+				"web-origins",
+				"acr",
+				"roles",
+				"profile",
+				"email"
+			],
+			"optionalClientScopes": [
+				"address",
+				"phone",
+				"offline_access",
+				"microprofile-jwt"
+			]
+		},
+		{
+			"id": "d7f3af61-d82d-4ec5-9650-19d01092acf8",
+			"clientId": "MAUI$MAC",
+			"name": "",
+			"description": "",
+			"rootUrl": "",
+			"adminUrl": "",
+			"baseUrl": "",
+			"surrogateAuthRequired": false,
+			"enabled": true,
+			"alwaysDisplayInConsole": false,
+			"clientAuthenticatorType": "client-secret",
+			"redirectUris": [
+				"farabanx://oauth/callback"
+			],
+			"webOrigins": [],
+			"notBefore": 0,
+			"bearerOnly": false,
+			"consentRequired": false,
+			"standardFlowEnabled": true,
+			"implicitFlowEnabled": false,
+			"directAccessGrantsEnabled": true,
+			"serviceAccountsEnabled": false,
+			"publicClient": true,
+			"frontchannelLogout": true,
+			"protocol": "openid-connect",
+			"attributes": {
+				"oidc.ciba.grant.enabled": "false",
+				"backchannel.logout.session.required": "true",
+				"post.logout.redirect.uris": "farabanx://oauth/logout",
+				"oauth2.device.authorization.grant.enabled": "false",
+				"display.on.consent.screen": "false",
+				"backchannel.logout.revoke.offline.tokens": "false"
+			},
+			"authenticationFlowBindingOverrides": {},
+			"fullScopeAllowed": true,
+			"nodeReRegistrationTimeout": -1,
+			"defaultClientScopes": [
+				"web-origins",
+				"acr",
+				"roles",
+				"profile",
+				"email"
+			],
+			"optionalClientScopes": [
+				"address",
+				"phone",
+				"offline_access",
+				"microprofile-jwt"
+			]
+		},
+		{
+			"id": "dc29ea70-b7bb-44f4-9db9-895a300235ce",
+			"clientId": "MAUI$WIN",
+			"name": "",
+			"description": "",
+			"rootUrl": "",
+			"adminUrl": "",
+			"baseUrl": "",
+			"surrogateAuthRequired": false,
+			"enabled": true,
+			"alwaysDisplayInConsole": false,
+			"clientAuthenticatorType": "client-secret",
+			"redirectUris": [
+				"farabanx://oauth/callback"
+			],
+			"webOrigins": [],
+			"notBefore": 0,
+			"bearerOnly": false,
+			"consentRequired": false,
+			"standardFlowEnabled": true,
+			"implicitFlowEnabled": false,
+			"directAccessGrantsEnabled": true,
+			"serviceAccountsEnabled": false,
+			"publicClient": true,
+			"frontchannelLogout": true,
+			"protocol": "openid-connect",
+			"attributes": {
+				"oidc.ciba.grant.enabled": "false",
+				"backchannel.logout.session.required": "true",
+				"post.logout.redirect.uris": "farabanx://oauth/logout",
+				"oauth2.device.authorization.grant.enabled": "false",
+				"display.on.consent.screen": "false",
+				"backchannel.logout.revoke.offline.tokens": "false"
+			},
+			"authenticationFlowBindingOverrides": {},
+			"fullScopeAllowed": true,
+			"nodeReRegistrationTimeout": -1,
 			"defaultClientScopes": [
 				"web-origins",
 				"acr",
@@ -901,19 +1380,22 @@
 			"enabled": true,
 			"alwaysDisplayInConsole": false,
 			"clientAuthenticatorType": "client-secret",
-			"secret": "UBZJJQiHzv8L5dk1X5mEAK8nFoFrWD41",
 			"redirectUris": [
 				"http://localhost:50000/swagger/oauth2-redirect.html",
 				"http://localhost:20000/swagger/oauth2-redirect.html",
 				"http://localhost:10000/swagger/oauth2-redirect.html",
 				"http://localhost:40000/swagger/oauth2-redirect.html",
-				"http://localhost:30000/swagger/oauth2-redirect.html"
+				"https://winapi.farabank.app/swagger/oauth2-redirect.html",
+				"http://localhost:30000/swagger/oauth2-redirect.html",
+				"https://macapi.farabank.app/swagger/oauth2-redirect.html"
 			],
 			"webOrigins": [
 				"http://localhost:30000",
 				"http://localhost:40000",
 				"http://localhost:20000",
 				"http://localhost:50000",
+				"https://winapi.farabank.app",
+				"https://macapi.farabank.app",
 				"http://localhost:10000"
 			],
 			"notBefore": 0,
@@ -1579,14 +2061,14 @@
 				"subComponents": {},
 				"config": {
 					"allowed-protocol-mapper-types": [
+						"oidc-sha256-pairwise-sub-mapper",
 						"oidc-address-mapper",
 						"oidc-full-name-mapper",
-						"oidc-usermodel-attribute-mapper",
-						"saml-user-attribute-mapper",
-						"saml-role-list-mapper",
-						"saml-user-property-mapper",
 						"oidc-usermodel-property-mapper",
-						"oidc-sha256-pairwise-sub-mapper"
+						"saml-user-property-mapper",
+						"oidc-usermodel-attribute-mapper",
+						"saml-role-list-mapper",
+						"saml-user-attribute-mapper"
 					]
 				}
 			},
@@ -1645,14 +2127,14 @@
 				"subComponents": {},
 				"config": {
 					"allowed-protocol-mapper-types": [
-						"oidc-sha256-pairwise-sub-mapper",
-						"oidc-address-mapper",
-						"oidc-full-name-mapper",
-						"saml-user-attribute-mapper",
-						"saml-role-list-mapper",
-						"oidc-usermodel-attribute-mapper",
 						"saml-user-property-mapper",
-						"oidc-usermodel-property-mapper"
+						"saml-role-list-mapper",
+						"oidc-address-mapper",
+						"saml-user-attribute-mapper",
+						"oidc-sha256-pairwise-sub-mapper",
+						"oidc-usermodel-property-mapper",
+						"oidc-full-name-mapper",
+						"oidc-usermodel-attribute-mapper"
 					]
 				}
 			}
@@ -2361,9 +2843,9 @@
 		"oauth2DeviceCodeLifespan": "600",
 		"clientOfflineSessionMaxLifespan": "0",
 		"oauth2DevicePollingInterval": "5",
-		"clientSessionIdleTimeout": "0",
+		"clientSessionIdleTimeout": "7776000",
 		"parRequestUriLifespan": "60",
-		"clientSessionMaxLifespan": "0",
+		"clientSessionMaxLifespan": "15552000",
 		"clientOfflineSessionIdleTimeout": "0",
 		"cibaInterval": "5",
 		"realmReusableOtpCode": "false"

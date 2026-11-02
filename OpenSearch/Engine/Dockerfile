@@ -1,13 +1,17 @@
 ARG OS_EG_VER
+FROM node:20-slim AS node-source
+RUN npm install -g zxcvbn
+
 FROM opensearchproject/opensearch:${OS_EG_VER}
 
 ARG OS_EG_PWD
 RUN test -n "${OS_EG_PWD}" && echo "OS_EG_PWD is `${OS_EG_PWD}`"
 USER root
 
-RUN yum install -y nodejs npm python3-pip && yum clean all
-RUN npm install -g zxcvbn
-ENV NODE_PATH=/usr/lib/node_modules
+# Copy Node.js and zxcvbn from official Node image instead of yum install
+COPY --from=node-source /usr/local/bin/node /usr/local/bin/node
+COPY --from=node-source /usr/local/lib/node_modules/zxcvbn /usr/local/lib/node_modules/zxcvbn
+ENV NODE_PATH=/usr/local/lib/node_modules
 
 COPY ./cfg/opensearch.yml /usr/share/opensearch/config/opensearch.yml
 COPY ./cfg/opensearch-security/internal_users.yml /usr/share/opensearch/config/opensearch-security/internal_users.yml

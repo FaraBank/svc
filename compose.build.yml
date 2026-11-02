@@ -1,14 +1,18 @@
 services:
-  apidev:
+  fbapi:
     profiles:
       - api
+    image: ghcr.io/farabank/api-go:${TAG}
+    hostname: fb-api
     build:
       context: ./FaraBank/Api/
       dockerfile: Dockerfile
       args:
-        FB_AP_VER: ${FB_AP_VER}
+        FB_AP_VER: ${TAG}
+        FB_IMAGES_SUFFIX: ${FB_IMAGES_SUFFIX}
         PG_FB_DML_API_PWD: ${PG_FB_DML_API_PWD}
-        PRT_PFX: ${PRT_PFX}
+        KC_PUB_REALM_URL: ${FB_AUTH_REALM_URL}
+        FB_FILES_PUB_URL: ${FB_FILES_PUB_URL}
     container_name: fb__services__fb_ap
     restart: always
     depends_on:
@@ -18,23 +22,63 @@ services:
         condition: service_healthy
     ports:
       - "30000:8080"
+    healthcheck:
+      # Use port 8080 for .NET 8+ (or port 80 for .NET 6/7)
+      test: ["CMD-SHELL", "curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/health | grep -qE '^(200|401)$'"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+  
+  fbadmin:
+    profiles:
+      - api
+      - admin
+      - full
+    image: ghcr.io/farabank/admin-go:${TAG}
+    hostname: fb-admin
+    build:
+      context: ./FaraBank/Admin/
+      dockerfile: Dockerfile
+      args:
+        FB_AD_VER: ${TAG}
+        FB_IMAGES_SUFFIX: ${FB_IMAGES_SUFFIX}
+        KC_URL: ${KC_URL}
+        KC_REALM: ${KC_REALM}
+        FB_API_URL: ${FB_API_URL}
+    container_name: fb__services__fb_ad
+    restart: always
+    depends_on:
+      fbapi:
+        condition: service_healthy
+    ports:
+      - "30001:80"
   
   nginx:
     profiles:
       - nginx
+      - api
     build:
       context: ./NGinX/
       dockerfile: Dockerfile
+    image: ghcr.io/farabank/nginx-go:${TAG}
     container_name: fb__services__nginx
     hostname: fb-nginx
     ports:
-      - "19994:80"
+      - "10010:10010"
+      - "10011:10011"
+      - "10012:10012"
+      - "10013:10013"
     depends_on:
       - sw-s3
+      - kckc
+      - fbapi
+      - fbadmin
   
   sw-mt:
     profiles:
       - sw
+      - api
     image: chrislusf/seaweedfs:latest
     container_name: fb__services__sw_master
     hostname: fb-sw-master
@@ -43,6 +87,7 @@ services:
   sw-vl:
     profiles:
       - sw
+      - api
     image: chrislusf/seaweedfs:latest
     container_name: fb__services__sw_volume
     hostname: fb-sw-volume
@@ -55,6 +100,7 @@ services:
   sw-fl:
     profiles:
       - sw
+      - api
     image: chrislusf/seaweedfs:latest
     container_name: fb__services__sw_filer
     hostname: fb-sw-filer
@@ -65,6 +111,7 @@ services:
   sw-s3:
     profiles:
       - sw
+      - api
     image: chrislusf/seaweedfs:latest
     container_name: fb__services__sw_s3
     hostname: fb-sw-s3
@@ -75,8 +122,11 @@ services:
     depends_on:
       - sw-fl
   pgdb:
+    image: ghcr.io/farabank/pgxdb-go:${TAG}
     profiles:
       - pg
+      - kc
+      - api
     build:
       context: ./Postgres/Engine/
       dockerfile: Dockerfile
@@ -98,8 +148,11 @@ services:
       timeout: 5s
       retries: 5
   pgui:
+    image: ghcr.io/farabank/pgxui-go:${TAG}
     profiles:
       - pg
+      - kc
+      - api
     build:
       context: ./Postgres/UI/
       dockerfile: Dockerfile
@@ -120,8 +173,10 @@ services:
       pgdb:
         condition: service_healthy
   kckc:
+    image: ghcr.io/farabank/kcxkc-go:${TAG}
     profiles:
       - kc
+      - api
     build:
       context: ./KeyCloak/
       dockerfile: Dockerfile
@@ -130,6 +185,7 @@ services:
         PG_KC_OWNER_PWD: ${PG_KC_OWNER_PWD}
         KC_ADMIN_PWD: ${KC_ADMIN_PWD}
     container_name: fb__services__kc_eg
+    hostname: kc
     restart: always
     ports:
       - "39999:8080"
@@ -137,8 +193,10 @@ services:
       pgdb:
         condition: service_healthy
   oseg:
+    image: ghcr.io/farabank/osxeg-go:${TAG}
     profiles:
       - os
+      - api
     build:
       context: ./OpenSearch/Engine/
       dockerfile: Dockerfile
@@ -160,8 +218,10 @@ services:
       retries: 12
       start_period: 60s
   osui:
+    image: ghcr.io/farabank/osxui-go:${TAG}
     profiles:
       - os
+      - api
     build:
       context: ./OpenSearch/UI/
       dockerfile: Dockerfile

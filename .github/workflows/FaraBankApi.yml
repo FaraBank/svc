@@ -1,11 +1,12 @@
-name: FaraBank
+name: FaraBank Api
 
 on:
   push:
     paths:
-      - FaraBank/**
-      - .github/workflows/FaraBank.yml
+      - FaraBank/Api/**
+      - .github/workflows/FaraBankApi.yml
       - '\+env'
+      - docker.tag
   workflow_dispatch:
 
 jobs:
@@ -56,6 +57,9 @@ jobs:
       - name: Push?
         run: echo ${{ github.ref == 'refs/heads/main' }}
 
+      - name: Resolve TAG
+        run: bash .github/scripts/tag.sh
+
       - name: Build FaraBank Api
         uses: docker/build-push-action@v7
         with:
@@ -64,8 +68,10 @@ jobs:
           platforms: linux/amd64,linux/arm64
           build-args: |
             BUILD_MODE=CI
-            FB_AP_VER=${{ github.ref_name }}
+            FB_AP_VER=${{ env.TAG }}
+            FB_IMAGES_SUFFIX=${{ env.FB_IMAGES_SUFFIX }}
             PG_FB_DML_API_PWD=${{ env.PG_FB_DML_API_PWD }}
-            PRT_PFX=1
+            KC_PUB_REALM_URL=${{ env.KC_PUB_REALM_URL }}
+            FB_FILES_PUB_URL=${{ env.FB_FILES_PUB_URL }}
           tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/apidev:${{ github.ref_name }}
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/api-go:${{ env.TAG }}

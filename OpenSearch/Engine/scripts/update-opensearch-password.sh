@@ -10,18 +10,11 @@ fi
 
 PASSWORD="$OS_EG_PWD"
 
-SCORE=$(echo -n "$PASSWORD" | node <<'EOF'
+SCORE=$(node -e "
 const zxcvbn = require('zxcvbn');
-
-let input = '';
-
-process.stdin.on('data', d => input += d);
-
-process.stdin.on('end', () => {
-    console.log(zxcvbn(input.trim()).score);
-});
-EOF
-)
+const password = process.argv[1];
+console.log(zxcvbn(password.trim()).score);
+" "$PASSWORD")
 
 echo "Password strength score: $SCORE"
 
