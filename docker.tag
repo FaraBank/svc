@@ -1,1 +1,1 @@
-TAG=mobile
+TAG=main
