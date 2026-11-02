@@ -31,14 +31,8 @@ jobs:
         run: |
           cat +env >> $GITHUB_ENV
 
-      - name: Load docker.tag
-        run: |
-          tag=$(grep -E '^[[:space:]]*TAG[[:space:]]*=' docker.tag | head -n 1 | cut -d= -f2- | tr -d '\r' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' -e 's/^"//' -e "s/^'//" -e 's/"$//' -e "s/'$//")
-          if [ -z "$tag" ]; then
-            echo "TAG is not set in docker.tag" >&2
-            exit 1
-          fi
-          echo "TAG=$tag" >> "$GITHUB_ENV"
+      - name: Resolve TAG
+        run: bash .github/scripts/tag.sh
 
       - name: Set Keycloak URL and realm
         run: |

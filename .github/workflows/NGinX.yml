@@ -6,6 +6,7 @@ on:
       - NGinX/**
       - .github/workflows/NGinX.yml
       - '\+env'
+      - docker.tag
   workflow_dispatch:
 
 jobs:
@@ -40,14 +41,8 @@ jobs:
       - name: Push?
         run: echo ${{ github.ref == 'refs/heads/main' }}
 
-      - name: Load docker.tag
-        run: |
-          tag=$(grep -E '^[[:space:]]*TAG[[:space:]]*=' docker.tag | head -n 1 | cut -d= -f2- | tr -d '\r' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' -e 's/^"//' -e "s/^'//" -e 's/"$//' -e "s/'$//")
-          if [ -z "$tag" ]; then
-            echo "TAG is not set in docker.tag" >&2
-            exit 1
-          fi
-          echo "TAG=$tag" >> "$GITHUB_ENV"
+      - name: Resolve TAG
+        run: bash .github/scripts/tag.sh
 
       - name: Build NGinX Api
         uses: docker/build-push-action@v7
