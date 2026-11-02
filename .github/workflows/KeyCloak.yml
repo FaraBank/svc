@@ -56,4 +56,4 @@ jobs:
             PG_KC_OWNER_PWD=${{ env.PG_KC_OWNER_PWD }}
             KC_ADMIN_PWD=${{ env.KC_ADMIN_PWD }}
           tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/kcxkc:${{ env.TAG }}
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/kcxkc-go:${{ env.TAG }}
