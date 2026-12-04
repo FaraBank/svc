@@ -1,15 +1,15 @@
 ARG OS_EG_VER
-FROM node:20-slim AS node-source
-RUN npm install -g zxcvbn
+ARG ND_VER
+FROM node:${ND_VER} AS node-source
+RUN npm install -g zxcvbn \
+	&& cp -a /lib/x86_64-linux-gnu/libatomic.so.1.2.0 /usr/local/lib/libatomic.so.1
 
 FROM opensearchproject/opensearch:${OS_EG_VER}
 
-ARG OS_EG_PWD
-RUN test -n "${OS_EG_PWD}" && echo "OS_EG_PWD is `${OS_EG_PWD}`"
 USER root
 
-# Copy Node.js and zxcvbn from official Node image instead of yum install
 COPY --from=node-source /usr/local/bin/node /usr/local/bin/node
+COPY --from=node-source /usr/local/lib/libatomic.so.1 /usr/lib64/libatomic.so.1
 COPY --from=node-source /usr/local/lib/node_modules/zxcvbn /usr/local/lib/node_modules/zxcvbn
 ENV NODE_PATH=/usr/local/lib/node_modules
 
@@ -29,15 +29,16 @@ RUN chown opensearch:opensearch /usr/share/opensearch/config/*.pem
 RUN chmod 600 /usr/share/opensearch/config/*-key.pem
 RUN chmod 644 /usr/share/opensearch/config/*.pem
 
-COPY ./scripts/update-opensearch-password.sh /tmp/update-opensearch-password.sh
-
-RUN chmod +x /tmp/update-opensearch-password.sh && OS_EG_PWD="${OS_EG_PWD}" /tmp/update-opensearch-password.sh
+COPY ./scripts/update-opensearch-password.sh /usr/local/bin/update-opensearch-password.sh
+COPY ./scripts/secret-entry.sh /usr/local/bin/opensearch-secret-entry.sh
+RUN chmod 755 /usr/local/bin/update-opensearch-password.sh /usr/local/bin/opensearch-secret-entry.sh \
+	&& chown -R opensearch:opensearch /usr/share/opensearch/config/opensearch-security
 
 ENV discovery.type=single-node
 ENV bootstrap.memory_lock=true
 ENV OPENSEARCH_JAVA_OPTS="-Xms512m -Xmx512m"
 ENV DISABLE_INSTALL_DEMO_CONFIG=true
 ENV DISABLE_SECURITY_PLUGIN=false
-ENV OPENSEARCH_INITIAL_ADMIN_PASSWORD=${OS_EG_PWD}
 
 USER opensearch
+ENTRYPOINT ["/usr/local/bin/opensearch-secret-entry.sh"]

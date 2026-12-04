@@ -5,13 +5,15 @@ on:
     paths:
       - Postgres/**
       - .github/workflows/Postgres.yml
-      - '\+env'
-      - docker.tag
   workflow_dispatch:
 
 jobs:
-  build:
+  build-pg:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      actions: write
 
     steps:
       - name: Log in to GitHub Container Registry
@@ -23,13 +25,11 @@ jobs:
 
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
-
-      - name: Load +env
-        run: |
-          cat +env >> $GITHUB_ENV
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
@@ -41,44 +41,132 @@ jobs:
       - name: Push?
         run: echo ${{ github.ref == 'refs/heads/main' }}
 
+      - name: Check Workspace token
+        id: workspace
+        env:
+          WORKSPACE_REPO_TOKEN: ${{ secrets.WORKSPACE_REPO_TOKEN }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          if [ -z "${WORKSPACE_REPO_TOKEN}" ]; then
+            echo "::error::Repository secret WORKSPACE_REPO_TOKEN is missing. Create a fine-grained PAT with contents read on FaraBank/Workspace and store it as WORKSPACE_REPO_TOKEN."
+            exit 1
+          fi
+          if GIT_TERMINAL_PROMPT=0 git -c "http.extraHeader=AUTHORIZATION: bearer ${WORKSPACE_REPO_TOKEN}" \
+            ls-remote --exit-code --heads "${GITHUB_SERVER_URL}/FaraBank/Workspace.git" "refs/heads/${BRANCH}" >/dev/null; then
+            ref="$BRANCH"
+          else
+            status=$?
+            if [ "$status" -eq 2 ]; then
+              ref=main
+            else
+              echo "::error::Could not look up FaraBank/Workspace branch ${BRANCH}."
+              exit "$status"
+            fi
+          fi
+          echo "ref=${ref}" >> "$GITHUB_OUTPUT"
+          echo "Workspace ref: ${ref}"
+
+      - name: Checkout Workspace
+        uses: actions/checkout@v7
+        with:
+          repository: FaraBank/Workspace
+          ref: ${{ steps.workspace.outputs.ref }}
+          token: ${{ secrets.WORKSPACE_REPO_TOKEN }}
+          path: .farabank-workspace
+          persist-credentials: false
+          sparse-checkout: |
+            +env
+            .github/scripts
+          sparse-checkout-cone-mode: false
+
+      - name: Load +env
+        run: |
+          cat .farabank-workspace/+env >> $GITHUB_ENV
+
       - name: Resolve TAG
-        run: bash .github/scripts/tag.sh
+        run: |
+          cleanup() { rm -rf .farabank-workspace; }
+          trap cleanup EXIT
+          bash .farabank-workspace/.github/scripts/tag.sh
+
+      - name: Select images
+        id: images
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -eu
+          pg=true
+          fw=true
+          ui=true
+          if [ "$EVENT_NAME" = "push" ] && [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] && git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+            files="$(git diff --name-only "$BEFORE" HEAD)"
+            printf '%s\n' "$files"
+            pg=false
+            fw=false
+            ui=false
+            if printf '%s\n' "$files" | grep -q -E '^(Postgres/Engine/Dockerfile|Postgres/Engine/pg\.sh|Postgres/Engine/\.dockerignore|\.github/workflows/Postgres\.yml)$'; then
+              pg=true
+            fi
+            if printf '%s\n' "$files" | grep -q -E '^(Postgres/Engine/Dockerfile\.fw|Postgres/Engine/fw\.sh|Postgres/Engine/\.dockerignore|Postgres/Engine/migrations/|\.github/workflows/Postgres\.yml)'; then
+              fw=true
+            fi
+            if printf '%s\n' "$files" | grep -q -E '^(Postgres/UI/|\.github/workflows/Postgres\.yml)'; then
+              ui=true
+            fi
+            if printf '%s\n' "$files" | grep -q -E '^Postgres/' && [ "$pg" = false ] && [ "$fw" = false ] && [ "$ui" = false ]; then
+              pg=true
+              fw=true
+              ui=true
+            fi
+          fi
+          echo "pg=$pg" >> "$GITHUB_OUTPUT"
+          echo "fw=$fw" >> "$GITHUB_OUTPUT"
+          echo "ui=$ui" >> "$GITHUB_OUTPUT"
+          echo "Build pgdb=$pg flyway=$fw ui=$ui"
 
       - name: Build Postgres Engine
+        if: steps.images.outputs.pg == 'true'
         uses: docker/build-push-action@v7
         with:
           context: ./Postgres/Engine
           push: true
           platforms: linux/amd64,linux/arm64
+          cache-from: type=gha,scope=pgxdb
+          cache-to: type=gha,scope=pgxdb,mode=max
           build-args: |
-            BUILD_MODE=CI
             PG_EG_VER=${{ env.PG_EG_VER }}
-            PG_FW_VER=${{ env.PG_FW_VER }}
             PG_PG_USR=${{ env.PG_PG_USR }}
-            PG_PG_PWD=${{ env.PG_PG_PWD }}
             PG_PG_DB=${{ env.PG_PG_DB }}
-            PG_FB_OWNER_PWD=${{ env.PG_FB_OWNER_PWD }}
-            PG_FB_DDL_FW_PWD=${{ env.PG_FB_DDL_FW_PWD }}
-            PG_FB_DML_API_PWD=${{ env.PG_FB_DML_API_PWD }}
-            PG_KC_OWNER_PWD=${{ env.PG_KC_OWNER_PWD }}
           tags: |
             ghcr.io/${{ env.OWNER_LOWERCASE }}/pgxdb-go:${{ env.TAG }}
 
+      - name: Build Flyway
+        if: steps.images.outputs.fw == 'true'
+        uses: docker/build-push-action@v7
+        with:
+          context: ./Postgres/Engine
+          file: ./Postgres/Engine/Dockerfile.fw
+          push: true
+          platforms: linux/amd64,linux/arm64
+          cache-from: type=gha,scope=pgxfw
+          cache-to: type=gha,scope=pgxfw,mode=max
+          build-args: |
+            PG_FW_VER=${{ env.PG_FW_VER }}
+          tags: |
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/pgxfw-go:${{ env.TAG }}
+
       - name: Build Postgres UI
+        if: steps.images.outputs.ui == 'true'
         uses: docker/build-push-action@v7
         with:
           context: ./Postgres/UI
           push: true
           platforms: linux/amd64,linux/arm64
+          cache-from: type=gha,scope=pgxui
+          cache-to: type=gha,scope=pgxui,mode=max
           build-args: |
-            BUILD_MODE=CI
             PG_MG_VER=${{ env.PG_MG_VER }}
             PG_MG_EMAIL=${{ env.PG_MG_EMAIL }}
-            PG_MG_PWD=${{ env.PG_MG_PWD }}
-            PG_PG_PWD=${{ env.PG_PG_PWD }}
-            PG_FB_OWNER_PWD=${{ env.PG_FB_OWNER_PWD }}
-            PG_FB_DDL_FW_PWD=${{ env.PG_FB_DDL_FW_PWD }}
-            PG_FB_DML_API_PWD=${{ env.PG_FB_DML_API_PWD }}
-            PG_KC_OWNER_PWD=${{ env.PG_KC_OWNER_PWD }}
           tags: |
             ghcr.io/${{ env.OWNER_LOWERCASE }}/pgxui-go:${{ env.TAG }}

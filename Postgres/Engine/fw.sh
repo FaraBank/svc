@@ -1,14 +1,30 @@
 #!/bin/bash
 set -e
 
+read_secret() {
+	local path="$1"
+	local value
+	if [ ! -r "$path" ]; then
+		echo "Missing secret file: $path" >&2
+		exit 1
+	fi
+	value="$(cat "$path")"
+	value="${value%$'\r'}"
+	if [ -z "$value" ]; then
+		echo "Secret file is empty: $path" >&2
+		exit 1
+	fi
+	printf '%s' "$value"
+}
+
+ddl_fw_pwd="$(read_secret /run/secrets/pg_fab_ddl_fw_password)"
+
 echo "Running Flyway migrations..."
 
-flyway \
+exec flyway \
     -X \
-    -url="jdbc:postgresql://localhost:5432/fb" \
-    -user="fb_ddl_fw" \
-    -password="${PG_FB_DDL_FW_PWD}" \
-    -locations="filesystem:/migrations" \
+    -url="jdbc:postgresql://pgdb:5432/fab" \
+    -user="fab_ddl_fw" \
+    -password="$ddl_fw_pwd" \
+    -locations="filesystem:/flyway/sql" \
     migrate
-
-echo "Flyway completed."

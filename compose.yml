@@ -1,0 +1,272 @@
+services:
+  fab_api:
+    image: ghcr.io/farabank/api-go:${FAB_TAG}
+    hostname: fab-api
+    build:
+      context: ./FaraBank/Api/
+      dockerfile: Dockerfile
+      args:
+        FAB_AP_VER: ${FAB_TAG}
+        FAB_IMAGES_SUFFIX: ${FAB_IMAGES_SUFFIX}
+        FAB_AUTH_REALM_URL: ${FAB_AUTH_REALM_URL}
+        FAB_FILES_PUB_URL: ${FAB_FILES_PUB_URL}
+    container_name: fab__svc__api
+    restart: always
+    secrets:
+      - pg_fab_dml_api_password
+    depends_on:
+      pgdb:
+        condition: service_healthy
+      pgfw:
+        condition: service_completed_successfully
+      oseg:
+        condition: service_healthy
+    ports:
+      - "30000:8080"
+    healthcheck:
+      test: [ "CMD-SHELL", "curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/health | grep -qE '^(200|401)$'" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  fab_admin:
+    image: ghcr.io/farabank/admin-go:${FAB_TAG}
+    hostname: fab-admin
+    build:
+      context: ./FaraBank/Admin/
+      dockerfile: Dockerfile
+      args:
+        FAB_AD_VER: ${FAB_TAG}
+        FAB_IMAGES_SUFFIX: ${FAB_IMAGES_SUFFIX}
+        FAB_AUTH_REALM_URL: ${FAB_AUTH_REALM_URL}
+        FAB_API_URL: ${FAB_API_URL}
+    container_name: fab__svc__admin
+    restart: always
+    depends_on:
+      fab_api:
+        condition: service_healthy
+    ports:
+      - "30001:80"
+
+  # nginx:
+  #   profiles:
+  #     - nginx
+  #     - api
+  #   build:
+  #     context: ./NGinX/
+  #     dockerfile: Dockerfile
+  #   image: ghcr.io/farabank/nginx-go:${FAB_TAG}
+  #   container_name: fab__svc__nginx
+  #   hostname: fab-nginx
+  #   ports:
+  #     - "10010:10010"
+  #     - "10011:10011"
+  #     - "10012:10012"
+  #     - "10013:10013"
+  #   depends_on:
+  #     - sw-s3
+  #     - kckc
+  #     - fab_api
+  #     - fab_admin
+
+  sw-mt:
+    profiles:
+      - sw
+      - api
+    image: chrislusf/seaweedfs:latest
+    container_name: fab__svc__sw_master
+    hostname: fab-sw-master
+    command: master
+
+  sw-vl:
+    profiles:
+      - sw
+      - api
+    image: chrislusf/seaweedfs:latest
+    container_name: fab__svc__sw_volume
+    hostname: fab-sw-volume
+    command: volume -mserver=sw-mt:9333 -dir=/data
+    depends_on:
+      - sw-mt
+    volumes:
+      - sw_vl:/data
+
+  sw-fl:
+    profiles:
+      - sw
+      - api
+    image: chrislusf/seaweedfs:latest
+    container_name: fab__svc__sw_filer
+    hostname: fab-sw-filer
+    command: filer -master=sw-mt:9333
+    depends_on:
+      - sw-mt
+
+  sw-s3:
+    profiles:
+      - sw
+      - api
+    image: chrislusf/seaweedfs:latest
+    container_name: fab__svc__sw_s3
+    hostname: fab-sw-s3
+    command: s3 -filer=sw-fl:8888
+    environment:
+      - AWS_ACCESS_KEY_ID=FILE_S3_KEY
+      - AWS_SECRET_ACCESS_KEY=SECRET33
+    depends_on:
+      - sw-fl
+  pgdb:
+    image: ghcr.io/farabank/pgxdb-go:${FAB_TAG}
+    build:
+      context: ./Postgres/Engine/
+      dockerfile: Dockerfile
+      args:
+        PG_EG_VER: ${PG_EG_VER}
+        PG_PG_USR: ${PG_PG_USR}
+        PG_PG_DB: ${PG_PG_DB}
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/pg_password
+    secrets:
+      - pg_password
+      - pg_fab_owner_password
+      - pg_fab_ddl_fw_password
+      - pg_fab_dml_api_password
+      - pg_kc_owner_password
+    container_name: fab__svc__pg_eg
+    restart: always
+    volumes:
+      - fab_pg:/var/lib/postgresql
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U pg -d fab" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+  pgfw:
+    image: ghcr.io/farabank/pgxfw-go:${FAB_TAG}
+    build:
+      context: ./Postgres/Engine/
+      dockerfile: Dockerfile.fw
+      args:
+        PG_FW_VER: ${PG_FW_VER}
+    secrets:
+      - pg_fab_ddl_fw_password
+    container_name: fab__svc__pg_fw
+    depends_on:
+      pgdb:
+        condition: service_healthy
+    restart: on-failure:5
+  pgui:
+    image: ghcr.io/farabank/pgxui-go:${FAB_TAG}
+    profiles:
+      - pg
+      - kc
+      - api
+    build:
+      context: ./Postgres/UI/
+      dockerfile: Dockerfile
+      args:
+        PG_MG_VER: ${PG_MG_VER}
+        PG_MG_EMAIL: ${PG_MG_EMAIL}
+    secrets:
+      - pgadmin_password
+      - pg_password
+      - pg_fab_owner_password
+      - pg_fab_ddl_fw_password
+      - pg_fab_dml_api_password
+      - pg_kc_owner_password
+    container_name: fab__svc__pg_mg
+    restart: always
+    ports:
+      - "39998:80"
+    depends_on:
+      pgdb:
+        condition: service_healthy
+  kckc:
+    image: ghcr.io/farabank/kcxkc-go:${FAB_TAG}
+    profiles:
+      - kc
+      - api
+    build:
+      context: ./KeyCloak/
+      dockerfile: Dockerfile
+      args:
+        KC_EG_VER: ${KC_EG_VER}
+    secrets:
+      - pg_kc_owner_password
+      - kc_admin_password
+    container_name: fab__svc__kc_eg
+    hostname: kc
+    restart: always
+    ports:
+      - "39999:8080"
+    depends_on:
+      pgdb:
+        condition: service_healthy
+  oseg:
+    image: ghcr.io/farabank/osxeg-go:${FAB_TAG}
+    build:
+      context: ./OpenSearch/Engine/
+      dockerfile: Dockerfile
+      args:
+        OS_EG_VER: ${OS_EG_VER}
+    secrets:
+      - opensearch_password
+    container_name: fab__svc__os_eg
+    restart: always
+    ports:
+      - "39996:9200"
+      - "39995:9600"
+    depends_on:
+      pgdb:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - |
+          pw=$$(tr -d '\r\n' < /run/secrets/opensearch_password)
+          curl -fsS -u "admin:$$pw" -k https://localhost:9200
+      interval: 30s
+      timeout: 10s
+      retries: 12
+      start_period: 60s
+  osui:
+    image: ghcr.io/farabank/osxui-go:${FAB_TAG}
+    build:
+      context: ./OpenSearch/UI/
+      dockerfile: Dockerfile
+      args:
+        OS_UI_VER: ${OS_UI_VER}
+        OS_EG_URL: ${OS_EG_URL}
+    secrets:
+      - opensearch_password
+    container_name: fab__svc__os_ui
+    restart: always
+    ports:
+      - "39997:5601"
+    depends_on:
+      oseg:
+        condition: service_healthy
+volumes:
+  fab_pg:
+    name: fab__svc__pg
+  sw_vl:
+    name: fab__svc__sw_vl
+
+secrets:
+  pg_password:
+    file: ./.secrets/pg_password
+  pg_fab_owner_password:
+    file: ./.secrets/pg_fab_owner_password
+  pg_fab_ddl_fw_password:
+    file: ./.secrets/pg_fab_ddl_fw_password
+  pg_fab_dml_api_password:
+    file: ./.secrets/pg_fab_dml_api_password
+  pg_kc_owner_password:
+    file: ./.secrets/pg_kc_owner_password
+  pgadmin_password:
+    file: ./.secrets/pgadmin_password
+  kc_admin_password:
+    file: ./.secrets/kc_admin_password
+  opensearch_password:
+    file: ./.secrets/opensearch_password

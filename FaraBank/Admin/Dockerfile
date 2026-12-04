@@ -1,19 +1,15 @@
-ARG FB_AD_VER
-ARG FB_IMAGES_SUFFIX
-FROM ghcr.io/farabank/admin-${FB_IMAGES_SUFFIX}:${FB_AD_VER}
+ARG FAB_AD_VER
+ARG FAB_IMAGES_SUFFIX
+FROM ghcr.io/farabank/admin-${FAB_IMAGES_SUFFIX}:${FAB_AD_VER}
 
-ARG KC_URL
-RUN test -n "${KC_URL}" && echo "KC_URL is `${KC_URL}`"
+ARG FAB_AUTH_REALM_URL
+RUN test -n "${FAB_AUTH_REALM_URL}" && echo "FAB_AUTH_REALM_URL is `${FAB_AUTH_REALM_URL}`"
 
-ARG KC_REALM
-RUN test -n "${KC_REALM}" && echo "KC_REALM is `${KC_REALM}`"
+ARG FAB_API_URL
+RUN test -n "${FAB_API_URL}" && echo "FAB_API_URL is `${FAB_API_URL}`"
 
-ARG FB_API_URL
-RUN test -n "${FB_API_URL}" && echo "FB_API_URL is `${FB_API_URL}`"
-
-ENV KC_URL=${KC_URL}
-ENV KC_REALM=${KC_REALM}
-ENV API_BASE=${FB_API_URL}
+ENV FAB_AUTH_REALM_URL=${FAB_AUTH_REALM_URL}
+ENV FAB_API_URL=${FAB_API_URL}
 
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]

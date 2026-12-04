@@ -1,6 +1,6 @@
 {
 	"id": "73c226da-3acc-4e54-bc37-13953aca431c",
-	"realm": "fb",
+	"realm": "fab",
 	"notBefore": 0,
 	"defaultSignatureAlgorithm": "RS256",
 	"revokeRefreshToken": false,
@@ -83,7 +83,7 @@
 			},
 			{
 				"id": "28d05792-dd50-4afc-9efa-474859913411",
-				"name": "default-roles-fb",
+				"name": "default-roles-fab",
 				"description": "${role_default-roles}",
 				"composite": true,
 				"composites": {
@@ -435,7 +435,7 @@
 	"groups": [],
 	"defaultRole": {
 		"id": "28d05792-dd50-4afc-9efa-474859913411",
-		"name": "default-roles-fb",
+		"name": "default-roles-fab",
 		"description": "${role_default-roles}",
 		"composite": true,
 		"clientRole": false,
@@ -487,13 +487,13 @@
 		{
 			"id": "bcf62c5d-8cf2-4f9f-9d0e-4b27adfee035",
 			"createdTimestamp": 1764621719349,
-			"username": "cm@fb.ir",
+			"username": "cm@fab.ir",
 			"enabled": true,
 			"totp": false,
 			"emailVerified": true,
 			"firstName": "Fara",
 			"lastName": "Bank",
-			"email": "cm@fb.ir",
+			"email": "cm@fab.ir",
 			"credentials": [
 				{
 					"id": "8c2b48ec-fcc8-4047-8d8a-99fc76f80239",
@@ -508,7 +508,7 @@
 			"requiredActions": [],
 			"realmRoles": [
 				"Customer",
-				"default-roles-fb"
+				"default-roles-fab"
 			],
 			"notBefore": 0,
 			"groups": []
@@ -516,12 +516,12 @@
 		{
 			"id": "90cd843f-0fcb-4ae3-85a3-99dd9e9d1587",
 			"createdTimestamp": 1782397755258,
-			"username": "mg@fb.ir",
+			"username": "mg@fab.ir",
 			"enabled": true,
 			"totp": false,
 			"emailVerified": true,
 			"firstName": "Manager",
-			"email": "mg@fb.ir",
+			"email": "mg@fab.ir",
 			"credentials": [
 				{
 					"id": "b59a0be4-8568-4599-a923-a5761b4d3379",
@@ -536,7 +536,7 @@
 			"requiredActions": [],
 			"realmRoles": [
 				"Manager",
-				"default-roles-fb"
+				"default-roles-fab"
 			],
 			"notBefore": 0,
 			"groups": []
@@ -567,13 +567,13 @@
 			"clientId": "account",
 			"name": "${client_account}",
 			"rootUrl": "${authBaseUrl}",
-			"baseUrl": "/realms/fb/account/",
+			"baseUrl": "/realms/fab/account/",
 			"surrogateAuthRequired": false,
 			"enabled": true,
 			"alwaysDisplayInConsole": false,
 			"clientAuthenticatorType": "client-secret",
 			"redirectUris": [
-				"/realms/fb/account/*"
+				"/realms/fab/account/*"
 			],
 			"webOrigins": [],
 			"notBefore": 0,
@@ -611,13 +611,13 @@
 			"clientId": "account-console",
 			"name": "${client_account-console}",
 			"rootUrl": "${authBaseUrl}",
-			"baseUrl": "/realms/fb/account/",
+			"baseUrl": "/realms/fab/account/",
 			"surrogateAuthRequired": false,
 			"enabled": true,
 			"alwaysDisplayInConsole": false,
 			"clientAuthenticatorType": "client-secret",
 			"redirectUris": [
-				"/realms/fb/account/*"
+				"/realms/fab/account/*"
 			],
 			"webOrigins": [],
 			"notBefore": 0,
@@ -1308,13 +1308,13 @@
 			"clientId": "security-admin-console",
 			"name": "${client_security-admin-console}",
 			"rootUrl": "${authAdminUrl}",
-			"baseUrl": "/admin/fb/console/",
+			"baseUrl": "/admin/fab/console/",
 			"surrogateAuthRequired": false,
 			"enabled": true,
 			"alwaysDisplayInConsole": false,
 			"clientAuthenticatorType": "client-secret",
 			"redirectUris": [
-				"/admin/fb/console/*"
+				"/admin/fab/console/*"
 			],
 			"webOrigins": [
 				"+"
