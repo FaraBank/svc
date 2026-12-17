@@ -28,14 +28,14 @@ jobs:
       - name: Check Workspace token
         id: workspace
         env:
-          FAB_REPOS_READ_FG_PAT: ${{ secrets.FAB_REPOS_READ_FG_PAT }}
+          FAB_REPOS_RO_FG_PAT: ${{ secrets.FAB_REPOS_RO_FG_PAT }}
           BRANCH: ${{ github.ref_name }}
         run: |
-          if [ -z "${FAB_REPOS_READ_FG_PAT}" ]; then
-            echo "::error::Repository secret FAB_REPOS_READ_FG_PAT is missing. Create a fine-grained PAT with contents read on FaraBank/Workspace and store it as FAB_REPOS_READ_FG_PAT."
+          if [ -z "${FAB_REPOS_RO_FG_PAT}" ]; then
+            echo "::error::Repository secret FAB_REPOS_RO_FG_PAT is missing. Create a fine-grained PAT with contents read on FaraBank/Workspace and store it as FAB_REPOS_RO_FG_PAT."
             exit 1
           fi
-          if GIT_TERMINAL_PROMPT=0 git -c "http.extraHeader=AUTHORIZATION: bearer ${FAB_REPOS_READ_FG_PAT}" \
+          if GIT_TERMINAL_PROMPT=0 git -c "http.extraHeader=AUTHORIZATION: bearer ${FAB_REPOS_RO_FG_PAT}" \
             ls-remote --exit-code --heads "${GITHUB_SERVER_URL}/FaraBank/Workspace.git" "refs/heads/${BRANCH}" >/dev/null; then
             ref="$BRANCH"
           else
@@ -55,7 +55,7 @@ jobs:
         with:
           repository: FaraBank/Workspace
           ref: ${{ steps.workspace.outputs.ref }}
-          token: ${{ secrets.FAB_REPOS_READ_FG_PAT }}
+          token: ${{ secrets.FAB_REPOS_RO_FG_PAT }}
           path: .farabank-workspace
           persist-credentials: false
           sparse-checkout: |
