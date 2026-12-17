@@ -24,7 +24,11 @@ services:
     ports:
       - "30000:8080"
     healthcheck:
-      test: [ "CMD-SHELL", "curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/health | grep -qE '^(200|401)$'" ]
+      test:
+        [
+          "CMD-SHELL",
+          "curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/health | grep -qE '^(200|401)$'",
+        ]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -138,7 +142,7 @@ services:
     volumes:
       - fab_pg:/var/lib/postgresql
     healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -U pg -d fab" ]
+      test: ["CMD-SHELL", "pg_isready -U pg -d fab"]
       interval: 5s
       timeout: 5s
       retries: 5

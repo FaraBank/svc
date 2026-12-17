@@ -487,13 +487,13 @@
 		{
 			"id": "bcf62c5d-8cf2-4f9f-9d0e-4b27adfee035",
 			"createdTimestamp": 1764621719349,
-			"username": "cm@fab.ir",
+			"username": "appuser@behzadian.com",
 			"enabled": true,
 			"totp": false,
 			"emailVerified": true,
 			"firstName": "Fara",
 			"lastName": "Bank",
-			"email": "cm@fab.ir",
+			"email": "appuser@behzadian.com",
 			"credentials": [
 				{
 					"id": "8c2b48ec-fcc8-4047-8d8a-99fc76f80239",
@@ -516,12 +516,12 @@
 		{
 			"id": "90cd843f-0fcb-4ae3-85a3-99dd9e9d1587",
 			"createdTimestamp": 1782397755258,
-			"username": "mg@fab.ir",
+			"username": "appadmin@behzadian.com",
 			"enabled": true,
 			"totp": false,
 			"emailVerified": true,
 			"firstName": "Manager",
-			"email": "mg@fab.ir",
+			"email": "appadmin@behzadian.com",
 			"credentials": [
 				{
 					"id": "b59a0be4-8568-4599-a923-a5761b4d3379",

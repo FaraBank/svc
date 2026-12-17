@@ -79,7 +79,7 @@ jobs:
           path: .farabank-workspace
           persist-credentials: false
           sparse-checkout: |
-            +env/build-push-action@v7
+            +env
             .github/scripts
           sparse-checkout-cone-mode: false
 

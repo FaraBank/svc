@@ -1,15 +1,14 @@
 ARG OS_EG_VER
-ARG ND_VER
-FROM node:${ND_VER} AS node-source
-RUN npm install -g zxcvbn \
-	&& cp -a /lib/x86_64-linux-gnu/libatomic.so.1.2.0 /usr/local/lib/libatomic.so.1
+# Must be a glibc (Debian) node tag: the binary is copied into the glibc-based OpenSearch image.
+ARG ND_OSEG_VER=24-slim
+FROM node:${ND_OSEG_VER} AS node-source
+RUN npm install -g zxcvbn
 
 FROM opensearchproject/opensearch:${OS_EG_VER}
 
 USER root
 
 COPY --from=node-source /usr/local/bin/node /usr/local/bin/node
-COPY --from=node-source /usr/local/lib/libatomic.so.1 /usr/lib64/libatomic.so.1
 COPY --from=node-source /usr/local/lib/node_modules/zxcvbn /usr/local/lib/node_modules/zxcvbn
 ENV NODE_PATH=/usr/local/lib/node_modules
 
