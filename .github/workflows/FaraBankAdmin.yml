@@ -93,4 +93,4 @@ jobs:
             KC_REALM=${{ env.KC_REALM }}
             FAB_API_URL=${{ env.FAB_API_URL }}
           tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/admin-go:${{ env.TAG }}
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/admin-go:${{ env.FAB_TAG }}

@@ -79,7 +79,7 @@ jobs:
           path: .farabank-workspace
           persist-credentials: false
           sparse-checkout: |
-            +env
+            +env/build-push-action@v7
             .github/scripts
           sparse-checkout-cone-mode: false
 
@@ -113,7 +113,7 @@ jobs:
             BUILD_MODE=CI
             OS_EG_VER=${{ env.OS_EG_VER }}
           tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/osxeg:${{ env.TAG }}
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/osxeg:${{ env.FAB_CAT }}
 
       - name: Build OpenSearch UI
         uses: docker/build-push-action@v7
@@ -126,4 +126,4 @@ jobs:
             OS_UI_VER=${{ env.OS_UI_VER }}
             OS_EG_URL=${{ env.OS_EG_URL }}
           tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/osxui:${{ env.TAG }}
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/osxui:${{ env.FAB_CAT }}

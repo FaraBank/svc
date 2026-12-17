@@ -76,4 +76,4 @@ jobs:
             BUILD_MODE=CI
             KC_EG_VER=${{ env.KC_EG_VER }}
           tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/kcxkc-go:${{ env.TAG }}
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/kcxkc-go:${{ env.FAB_TAG }}

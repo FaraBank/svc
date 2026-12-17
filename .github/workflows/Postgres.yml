@@ -122,7 +122,7 @@ jobs:
             PG_PG_USR=${{ env.PG_PG_USR }}
             PG_PG_DB=${{ env.PG_PG_DB }}
           tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/pgxdb-go:${{ env.TAG }}
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/pgxdb-go:${{ env.FAB_TAG }}
 
       - name: Build Flyway
         if: steps.images.outputs.fw == 'true'
@@ -137,7 +137,7 @@ jobs:
           build-args: |
             PG_FW_VER=${{ env.PG_FW_VER }}
           tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/pgxfw-go:${{ env.TAG }}
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/pgxfw-go:${{ env.FAB_TAG }}
 
       - name: Build Postgres UI
         if: steps.images.outputs.ui == 'true'
@@ -152,4 +152,4 @@ jobs:
             PG_MG_VER=${{ env.PG_MG_VER }}
             PG_MG_EMAIL=${{ env.PG_MG_EMAIL }}
           tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/pgxui-go:${{ env.TAG }}
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/pgxui-go:${{ env.FAB_TAG }}
