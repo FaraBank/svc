@@ -88,7 +88,7 @@ jobs:
           build-args: |
             BUILD_MODE=CI
             FAB_AP_VER=${{ env.FAB_TAG }}
-            FAB_IMAGES_SUFFIX=${{ env.FAB_IMAGES_SUFFIX }}
+            FAB_IMAGES_SUFFIX=dev
             FAB_AUTH_REALM_URL=${{ env.FAB_AUTH_REALM_URL }}
             FAB_FILES_PUB_URL=${{ env.FAB_FILES_PUB_URL }}
           tags: |
