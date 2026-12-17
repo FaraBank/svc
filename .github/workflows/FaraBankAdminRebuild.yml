@@ -20,21 +20,20 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
 
       - name: Check Workspace token
         id: workspace
         env:
-          WORKSPACE_REPO_TOKEN: ${{ secrets.WORKSPACE_REPO_TOKEN }}
+          FAB_REPOS_READ_FG_PAT: ${{ secrets.FAB_REPOS_READ_FG_PAT }}
           BRANCH: ${{ github.ref_name }}
         run: |
-          if [ -z "${WORKSPACE_REPO_TOKEN}" ]; then
-            echo "::error::Repository secret WORKSPACE_REPO_TOKEN is missing. Create a fine-grained PAT with contents read on FaraBank/Workspace and store it as WORKSPACE_REPO_TOKEN."
+          if [ -z "${FAB_REPOS_READ_FG_PAT}" ]; then
+            echo "::error::Repository secret FAB_REPOS_READ_FG_PAT is missing. Create a fine-grained PAT with contents read on FaraBank/Workspace and store it as FAB_REPOS_READ_FG_PAT."
             exit 1
           fi
-          if GIT_TERMINAL_PROMPT=0 git -c "http.extraHeader=AUTHORIZATION: bearer ${WORKSPACE_REPO_TOKEN}" \
+          if GIT_TERMINAL_PROMPT=0 git -c "http.extraHeader=AUTHORIZATION: bearer ${FAB_REPOS_READ_FG_PAT}" \
             ls-remote --exit-code --heads "${GITHUB_SERVER_URL}/FaraBank/Workspace.git" "refs/heads/${BRANCH}" >/dev/null; then
             ref="$BRANCH"
           else
@@ -54,7 +53,7 @@ jobs:
         with:
           repository: FaraBank/Workspace
           ref: ${{ steps.workspace.outputs.ref }}
-          token: ${{ secrets.WORKSPACE_REPO_TOKEN }}
+          token: ${{ secrets.FAB_REPOS_READ_FG_PAT }}
           path: .farabank-workspace
           persist-credentials: false
           sparse-checkout: |
