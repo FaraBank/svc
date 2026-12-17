@@ -5,6 +5,7 @@ on:
     paths:
       - KeyCloak/**
       - .github/workflows/KeyCloak.yml
+      - .github/scripts/check-workspace-token.sh
   workflow_dispatch:
 
 jobs:
@@ -30,25 +31,7 @@ jobs:
         env:
           FAB_REPOS_RO_FG_PAT: ${{ secrets.FAB_REPOS_RO_FG_PAT }}
           BRANCH: ${{ github.ref_name }}
-        run: |
-          if [ -z "${FAB_REPOS_RO_FG_PAT}" ]; then
-            echo "::error::Repository secret FAB_REPOS_RO_FG_PAT is missing. Create a fine-grained PAT with contents read on FaraBank/Workspace and store it as FAB_REPOS_RO_FG_PAT."
-            exit 1
-          fi
-          if GIT_TERMINAL_PROMPT=0 git -c "http.extraHeader=AUTHORIZATION: bearer ${FAB_REPOS_RO_FG_PAT}" \
-            ls-remote --exit-code --heads "${GITHUB_SERVER_URL}/FaraBank/Workspace.git" "refs/heads/${BRANCH}" >/dev/null; then
-            ref="$BRANCH"
-          else
-            status=$?
-            if [ "$status" -eq 2 ]; then
-              ref=main
-            else
-              echo "::error::Could not look up FaraBank/Workspace branch ${BRANCH}."
-              exit "$status"
-            fi
-          fi
-          echo "ref=${ref}" >> "$GITHUB_OUTPUT"
-          echo "Workspace ref: ${ref}"
+        run: bash .github/scripts/check-workspace-token.sh
 
       - name: Checkout Workspace
         uses: actions/checkout@v7
