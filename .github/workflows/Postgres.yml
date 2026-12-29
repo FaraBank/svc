@@ -5,6 +5,7 @@ on:
     paths:
       - Postgres/**
       - .github/workflows/Postgres.yml
+      - scripts/read-secret.sh
       - .github/scripts/check-workspace-token.sh
   workflow_dispatch:
 
@@ -14,7 +15,6 @@ jobs:
     permissions:
       contents: read
       packages: write
-      actions: write
 
     steps:
       - name: Log in to GitHub Container Registry
@@ -80,39 +80,33 @@ jobs:
         run: |
           set -eu
           pg=true
-          fw=true
           ui=true
           if [ "$EVENT_NAME" = "push" ] && [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] && git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
             files="$(git diff --name-only "$BEFORE" HEAD)"
             printf '%s\n' "$files"
             pg=false
-            fw=false
             ui=false
-            if printf '%s\n' "$files" | grep -q -E '^(Postgres/Engine/Dockerfile|Postgres/Engine/pg\.sh|Postgres/Engine/\.dockerignore|\.github/workflows/Postgres\.yml)$'; then
+            if printf '%s\n' "$files" | grep -q -E '^(Postgres/Engine/Dockerfile|Postgres/Engine/pg\.sh|scripts/read-secret\.sh|Postgres/Engine/\.dockerignore|\.github/workflows/Postgres\.yml)$'; then
               pg=true
             fi
-            if printf '%s\n' "$files" | grep -q -E '^(Postgres/Engine/Dockerfile\.fw|Postgres/Engine/fw\.sh|Postgres/Engine/\.dockerignore|Postgres/Engine/migrations/|\.github/workflows/Postgres\.yml)'; then
-              fw=true
-            fi
-            if printf '%s\n' "$files" | grep -q -E '^(Postgres/UI/|\.github/workflows/Postgres\.yml)'; then
+            if printf '%s\n' "$files" | grep -q -E '^(Postgres/UI/|scripts/read-secret\.sh|\.github/workflows/Postgres\.yml)'; then
               ui=true
             fi
-            if printf '%s\n' "$files" | grep -q -E '^Postgres/' && [ "$pg" = false ] && [ "$fw" = false ] && [ "$ui" = false ]; then
+            if printf '%s\n' "$files" | grep -q -E '^Postgres/' && [ "$pg" = false ] && [ "$ui" = false ]; then
               pg=true
-              fw=true
               ui=true
             fi
           fi
           echo "pg=$pg" >> "$GITHUB_OUTPUT"
-          echo "fw=$fw" >> "$GITHUB_OUTPUT"
           echo "ui=$ui" >> "$GITHUB_OUTPUT"
-          echo "Build pgdb=$pg flyway=$fw ui=$ui"
+          echo "Build pgdb=$pg ui=$ui"
 
       - name: Build Postgres Engine
         if: steps.images.outputs.pg == 'true'
         uses: docker/build-push-action@v7
         with:
           context: ./Postgres/Engine
+          build-contexts: shared=./scripts
           push: true
           platforms: linux/amd64,linux/arm64
           cache-from: type=gha,scope=pgxdb
@@ -124,26 +118,12 @@ jobs:
           tags: |
             ghcr.io/${{ env.OWNER_LOWERCASE }}/pgxdb-go:${{ env.FAB_TAG }}
 
-      - name: Build Flyway
-        if: steps.images.outputs.fw == 'true'
-        uses: docker/build-push-action@v7
-        with:
-          context: ./Postgres/Engine
-          file: ./Postgres/Engine/Dockerfile.fw
-          push: true
-          platforms: linux/amd64,linux/arm64
-          cache-from: type=gha,scope=pgxfw
-          cache-to: type=gha,scope=pgxfw,mode=max
-          build-args: |
-            PG_FW_VER=${{ env.PG_FW_VER }}
-          tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/pgxfw-go:${{ env.FAB_TAG }}
-
       - name: Build Postgres UI
         if: steps.images.outputs.ui == 'true'
         uses: docker/build-push-action@v7
         with:
           context: ./Postgres/UI
+          build-contexts: shared=./scripts
           push: true
           platforms: linux/amd64,linux/arm64
           cache-from: type=gha,scope=pgxui

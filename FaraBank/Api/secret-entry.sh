@@ -1,21 +1,14 @@
 #!/bin/sh
+# Entrypoint of the API image. Builds the connection strings from the Docker
+# secrets, so passwords are never stored in the image or in compose.yml.
 set -e
+. /usr/local/lib/read-secret.sh
 
-read_secret() {
-	path="$1"
-	if [ ! -r "$path" ]; then
-		echo "Missing secret file: $path" >&2
-		exit 1
-	fi
-	value=$(tr -d '\r' < "$path")
-	if [ -z "$value" ]; then
-		echo "Secret file is empty: $path" >&2
-		exit 1
-	fi
-	printf '%s' "$value"
-}
+dml_pwd="$(read_secret /run/secrets/pg_fab_dml_api_password)"
+export NHibernateExtendedConfig__ConnectionString="Server=pgdb;Port=5432;Database=fab;uid=fab_dml_api;pwd=${dml_pwd}"
 
-pwd="$(read_secret /run/secrets/pg_fab_dml_api_password)"
-export NHibernateExtendedConfig__ConnectionString="Server=pgdb;Port=5432;Database=fab;uid=fab_dml_api;pwd=${pwd}"
+# The API applies its own migrations at startup, as the DDL user.
+ddl_pwd="$(read_secret /run/secrets/pg_fab_ddl_fw_password)"
+export MigrationConfig__ConnectionString="Server=pgdb;Port=5432;Database=fab;uid=fab_ddl_fw;pwd=${ddl_pwd}"
 
 exec "$@"

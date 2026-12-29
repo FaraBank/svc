@@ -11,6 +11,7 @@ COPY ./cfg/opensearch_dashboards.yml /usr/share/opensearch-dashboards/config/ope
 COPY ./.tls/root-ca.pem /usr/share/opensearch-dashboards/config/root-ca.pem
 COPY ./.tls/admin.pem /usr/share/opensearch-dashboards/config/admin.pem
 COPY ./.tls/admin-key.pem /usr/share/opensearch-dashboards/config/admin-key.pem
+COPY --from=shared --chmod=644 read-secret.sh /usr/local/lib/read-secret.sh
 COPY ./secret-entry.sh /usr/local/bin/opensearch-dashboards-secret-entry.sh
 RUN chmod 755 /usr/local/bin/opensearch-dashboards-secret-entry.sh \
 	&& chown -R opensearch-dashboards:opensearch-dashboards /usr/share/opensearch-dashboards/config

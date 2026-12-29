@@ -1,9 +1,24 @@
+# Host ports are 19SNN:
+#   19xxx  FaraBank
+#   191xx  this file (svc-fab)
+#   193xx  api-fab/compose.yml (its KeyCloak is the exception: 19999)
+# NN is the service, the same in every compose file:
+#   00-19  behind nginx: 00 api, 02 amn, 13 KeyCloak, 14 files (S3)
+#   83     KeyCloak
+#   84     pgAdmin
+#   85-87  OpenSearch: 85 REST, 86 performance analyzer, 87 dashboards
+#   88     PostgreSQL
+#   89     files (S3)
+#   90     api, direct
+#   92     amn, direct
 services:
   fab_api:
     image: ghcr.io/farabank/api-go:${FAB_TAG}
     hostname: fab-api
     build:
       context: ./FaraBank/Api/
+      additional_contexts:
+        shared: ./scripts
       dockerfile: Dockerfile
       args:
         FAB_AP_VER: ${FAB_TAG}
@@ -14,11 +29,10 @@ services:
     restart: always
     secrets:
       - pg_fab_dml_api_password
+      - pg_fab_ddl_fw_password
     depends_on:
       pgdb:
         condition: service_healthy
-      pgfw:
-        condition: service_completed_successfully
       oseg:
         condition: service_healthy
     ports:
@@ -120,6 +134,8 @@ services:
     image: ghcr.io/farabank/pgxdb-go:${FAB_TAG}
     build:
       context: ./Postgres/Engine/
+      additional_contexts:
+        shared: ./scripts
       dockerfile: Dockerfile
       args:
         PG_EG_VER: ${PG_EG_VER}
@@ -142,24 +158,12 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
-  pgfw:
-    image: ghcr.io/farabank/pgxfw-go:${FAB_TAG}
-    build:
-      context: ./Postgres/Engine/
-      dockerfile: Dockerfile.fw
-      args:
-        PG_FW_VER: ${PG_FW_VER}
-    secrets:
-      - pg_fab_ddl_fw_password
-    container_name: fab__svc__pg_fw
-    depends_on:
-      pgdb:
-        condition: service_healthy
-    restart: on-failure:5
   pgui:
     image: ghcr.io/farabank/pgxui-go:${FAB_TAG}
     build:
       context: ./Postgres/UI/
+      additional_contexts:
+        shared: ./scripts
       dockerfile: Dockerfile
       args:
         PG_MG_VER: ${PG_MG_VER}
@@ -183,6 +187,8 @@ services:
     image: ghcr.io/farabank/kcxkc-go:${FAB_TAG}
     build:
       context: ./KeyCloak/
+      additional_contexts:
+        shared: ./scripts
       dockerfile: Dockerfile
       args:
         KC_EG_VER: ${KC_EG_VER}
@@ -201,10 +207,12 @@ services:
     image: ghcr.io/farabank/osxeg-go:${FAB_TAG}
     build:
       context: ./OpenSearch/Engine/
+      additional_contexts:
+        shared: ./scripts
       dockerfile: Dockerfile
       args:
         OS_EG_VER: ${OS_EG_VER}
-        ND_OSEG_VER: ${ND_OSEG_VER}
+        ND_VER: ${ND_VER}
     secrets:
       - opensearch_password
     container_name: fab__svc__os_eg
@@ -229,6 +237,8 @@ services:
     image: ghcr.io/farabank/osxui-go:${FAB_TAG}
     build:
       context: ./OpenSearch/UI/
+      additional_contexts:
+        shared: ./scripts
       dockerfile: Dockerfile
       args:
         OS_UI_VER: ${OS_UI_VER}
@@ -252,22 +262,24 @@ volumes:
   ltse_libs_vl:
     name: fab__svc__ltse_libs_vl
 
+# _secrets holds default passwords for development and is in git.
+# Production must set FAB_SECRETS_DIR=./.secrets, which is not in git.
 secrets:
   pg_password:
-    file: ./.secrets/pg_password
+    file: ${FAB_SECRETS_DIR:-./_secrets}/pg_password
   pg_fab_owner_password:
-    file: ./.secrets/pg_fab_owner_password
+    file: ${FAB_SECRETS_DIR:-./_secrets}/pg_fab_owner_password
   pg_fab_ddl_fw_password:
-    file: ./.secrets/pg_fab_ddl_fw_password
+    file: ${FAB_SECRETS_DIR:-./_secrets}/pg_fab_ddl_fw_password
   pg_fab_dml_api_password:
-    file: ./.secrets/pg_fab_dml_api_password
+    file: ${FAB_SECRETS_DIR:-./_secrets}/pg_fab_dml_api_password
   pg_kc_owner_password:
-    file: ./.secrets/pg_kc_owner_password
+    file: ${FAB_SECRETS_DIR:-./_secrets}/pg_kc_owner_password
   pgadmin_password:
-    file: ./.secrets/pgadmin_password
+    file: ${FAB_SECRETS_DIR:-./_secrets}/pgadmin_password
   kc_admin_password:
-    file: ./.secrets/kc_admin_password
+    file: ${FAB_SECRETS_DIR:-./_secrets}/kc_admin_password
   opensearch_password:
-    file: ./.secrets/opensearch_password
+    file: ${FAB_SECRETS_DIR:-./_secrets}/opensearch_password
   cloudflare_api_token:
-    file: ./.secrets/cloudflare_api_token
+    file: ${FAB_SECRETS_DIR:-./_secrets}/cloudflare_api_token

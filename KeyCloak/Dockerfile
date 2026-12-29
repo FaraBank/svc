@@ -2,6 +2,7 @@ ARG KC_EG_VER
 FROM quay.io/keycloak/keycloak:${KC_EG_VER}
 
 COPY import/fab.json /opt/keycloak/data/import/fab.json
+COPY --from=shared --chmod=644 read-secret.sh /usr/local/lib/read-secret.sh
 COPY secret-entry.sh /opt/keycloak/secret-entry.sh
 
 ENV KC_DB=postgres

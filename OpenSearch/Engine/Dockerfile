@@ -1,7 +1,7 @@
 ARG OS_EG_VER
 # Must be a glibc (Debian) node tag: the binary is copied into the glibc-based OpenSearch image.
-ARG ND_OSEG_VER
-FROM node:${ND_OSEG_VER} AS node-source
+ARG ND_VER
+FROM node:${ND_VER} AS node-source
 RUN npm install -g zxcvbn
 
 FROM opensearchproject/opensearch:${OS_EG_VER}
@@ -29,6 +29,7 @@ RUN chmod 600 /usr/share/opensearch/config/*-key.pem
 RUN chmod 644 /usr/share/opensearch/config/*.pem
 
 COPY ./scripts/update-opensearch-password.sh /usr/local/bin/update-opensearch-password.sh
+COPY --from=shared --chmod=644 read-secret.sh /usr/local/lib/read-secret.sh
 COPY ./scripts/secret-entry.sh /usr/local/bin/opensearch-secret-entry.sh
 RUN chmod 755 /usr/local/bin/update-opensearch-password.sh /usr/local/bin/opensearch-secret-entry.sh \
 	&& chown -R opensearch:opensearch /usr/share/opensearch/config/opensearch-security

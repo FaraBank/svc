@@ -12,12 +12,13 @@ RUN test -n "${FAB_FILES_PUB_URL}" && echo "FAB_FILES_PUB_URL is `${FAB_FILES_PU
 ENV ASPNETCORE_ENVIRONMENT=DockerDevelopment
 ENV CorsConfig__Origins__0=http://localhost:5173
 ENV CorsConfig__Origins__1=http://localhost:8080
-ENV CorsConfig__Origins__2=https://winad.farabank.app
-ENV CorsConfig__Origins__3=https://fab-mac-amn.homayouny.ir
-ENV CorsConfig__Origins__4=https://winkmp.farabank.app
-ENV CorsConfig__Origins__5=https://fab-mac-kmp.homayouny.ir
+ENV CorsConfig__Origins__2=https://amn.farabank.app
+ENV CorsConfig__Origins__3=https://fab-mac-amn.behzadian.com
+ENV CorsConfig__Origins__4=https://kmp.farabank.app
+ENV CorsConfig__Origins__5=https://fab-mac-kmp.behzadian.com
 ENV CorsConfig__Methods__0=*
 ENV CorsConfig__Headers__0=*
+ENV MigrationConfig__Enabled=true
 ENV NHibernateExtendedConfig__MappingsExportFolder=
 ENV NHibernateExtendedConfig__LogFormattedSql=true
 ENV NHibernateExtendedConfig__LogSqlInConsole=true
@@ -41,6 +42,7 @@ ENV StorageConfig__SecretKey=SECRET33
 COPY ./.tls/root-ca.pem /usr/share/opensearch/config/root-ca.pem
 COPY ./.tls/client.pem /usr/share/opensearch/config/client.pem
 COPY ./.tls/client-key.pem /usr/share/opensearch/config/client-key.pem
+COPY --from=shared --chmod=644 read-secret.sh /usr/local/lib/read-secret.sh
 COPY secret-entry.sh /usr/local/bin/secret-entry.sh
 
 USER root

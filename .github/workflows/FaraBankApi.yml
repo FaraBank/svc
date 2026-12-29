@@ -5,6 +5,7 @@ on:
     paths:
       - FaraBank/Api/**
       - .github/workflows/FaraBankApi.yml
+      - scripts/read-secret.sh
       - .github/scripts/check-workspace-token.sh
   workflow_dispatch:
 
@@ -83,6 +84,7 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: ./FaraBank/Api
+          build-contexts: shared=./scripts
           push: true
           platforms: linux/amd64,linux/arm64
           build-args: |

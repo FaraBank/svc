@@ -5,6 +5,7 @@ on:
     paths:
       - OpenSearch/**
       - .github/workflows/OpenSearch.yml
+      - scripts/read-secret.sh
       - .github/scripts/check-workspace-token.sh
   workflow_dispatch:
 
@@ -107,12 +108,13 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: ./OpenSearch/Engine
+          build-contexts: shared=./scripts
           push: true
           platforms: linux/amd64,linux/arm64
           build-args: |
             BUILD_MODE=CI
             OS_EG_VER=${{ env.OS_EG_VER }}
-            ND_OSEG_VER=${{ env.ND_OSEG_VER }}
+            ND_VER=${{ env.ND_VER }}
           tags: |
             ghcr.io/${{ env.OWNER_LOWERCASE }}/osxeg:${{ env.FAB_TAG }}
 
@@ -120,6 +122,7 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: ./OpenSearch/UI
+          build-contexts: shared=./scripts
           push: true
           platforms: linux/amd64,linux/arm64
           build-args: |

@@ -1,21 +1,7 @@
 #!/bin/bash
 set -e
 
-read_secret() {
-	local path="$1"
-	local value
-	if [ ! -r "$path" ]; then
-		echo "Missing secret file: $path" >&2
-		exit 1
-	fi
-	value="$(cat "$path")"
-	value="${value%$'\r'}"
-	if [ -z "$value" ]; then
-		echo "Secret file is empty: $path" >&2
-		exit 1
-	fi
-	printf '%s' "$value"
-}
+. /usr/local/lib/read-secret.sh
 
 owner_pwd="$(read_secret /run/secrets/pg_fab_owner_password)"
 ddl_fw_pwd="$(read_secret /run/secrets/pg_fab_ddl_fw_password)"
@@ -51,7 +37,7 @@ GRANT fab_dml TO fab_dml_api;
 -- ---------------------------------------------------------------------------
 CREATE DATABASE fab OWNER fab_owner;
 
--- Flyway needs ability to create schemas
+-- API migrations need the ability to create schemas
 GRANT CONNECT, CREATE ON DATABASE fab TO fab_ddl;
 
 -- API only connects
@@ -66,7 +52,7 @@ EOSQL
 psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "fab" <<'EOSQL'
 
 -- ---------------------------------------------------------------------------
--- IMPORTANT: public schema must be usable by Flyway
+-- IMPORTANT: public schema must be usable by the API migrations
 -- ---------------------------------------------------------------------------
 ALTER SCHEMA public OWNER TO fab_owner;
 
@@ -87,7 +73,7 @@ TO fab_dml;
 -- ---------------------------------------------------------------------------
 -- Default privileges (CRITICAL)
 -- ---------------------------------------------------------------------------
--- Objects created by Flyway
+-- Objects created by the API migrations
 ALTER DEFAULT PRIVILEGES FOR ROLE fab_ddl GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO fab_dml;
 ALTER DEFAULT PRIVILEGES FOR ROLE fab_ddl GRANT USAGE, SELECT ON SEQUENCES TO fab_dml;
 

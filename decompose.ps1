@@ -5,7 +5,7 @@ $env:FAB_TAG = $fabTag
 $env:FAB_TAG
 
 try {
-	docker compose --profile api -f compose.yml down -v
+	docker compose -f compose.yml down -v
 }
 finally {
 	$env:FAB_TAG = $savedFabTag

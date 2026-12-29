@@ -1,19 +1,10 @@
 #!/bin/bash
 set -euo pipefail
 
-secret=/run/secrets/opensearch_password
-if [ ! -r "$secret" ]; then
-	echo "Missing secret file: $secret" >&2
-	exit 1
-fi
+. /usr/local/lib/read-secret.sh
 
-value=$(tr -d '\r' < "$secret")
-if [ -z "$value" ]; then
-	echo "Secret file is empty: $secret" >&2
-	exit 1
-fi
-
-export OS_EG_PWD="$value"
+OS_EG_PWD="$(read_secret /run/secrets/opensearch_password)"
+export OS_EG_PWD
 
 /usr/local/bin/update-opensearch-password.sh
 unset OS_EG_PWD

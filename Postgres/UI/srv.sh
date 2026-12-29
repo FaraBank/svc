@@ -1,19 +1,7 @@
 #!/bin/sh
 set -e
 
-read_secret() {
-	path="$1"
-	if [ ! -r "$path" ]; then
-		echo "Missing secret file: $path" >&2
-		exit 1
-	fi
-	value=$(tr -d '\r' < "$path")
-	if [ -z "$value" ]; then
-		echo "Secret file is empty: $path" >&2
-		exit 1
-	fi
-	printf '%s' "$value"
-}
+. /usr/local/lib/read-secret.sh
 
 pgpass_escape() {
 	printf '%s' "$1" | sed 's/\\/\\\\/g; s/:/\\:/g'

@@ -10,6 +10,7 @@ ENV PGADMIN_SERVER_JSON_FILE=/var/lib/pgadmin/servers.json
 ENV PGPASSFILE=/var/lib/pgadmin/.pgpass
 
 COPY srv.json /var/lib/pgadmin/servers.json
+COPY --from=shared --chmod=644 read-secret.sh /usr/local/lib/read-secret.sh
 COPY srv.sh /srv.sh
 
 ENTRYPOINT ["/bin/sh", "/srv.sh"]
