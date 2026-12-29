@@ -3,7 +3,7 @@ name: FaraBank Admin
 on:
   push:
     paths:
-      - FaraBank/Admin/**
+      - FaraBank/Amn/**
       - .github/workflows/FaraBankAdmin.yml
       - .github/scripts/check-workspace-token.sh
   workflow_dispatch:
@@ -82,15 +82,14 @@ jobs:
       - name: Build FaraBank Admin
         uses: docker/build-push-action@v7
         with:
-          context: ./FaraBank/Admin
+          context: ./FaraBank/Amn
           push: true
           platforms: linux/amd64,linux/arm64
           build-args: |
             BUILD_MODE=CI
             FAB_AD_VER=${{ env.FAB_TAG }}
-            FAB_IMAGES_SUFFIX=${{ env.FAB_IMAGES_SUFFIX }}
-            KC_URL=${{ env.KC_URL }}
-            KC_REALM=${{ env.KC_REALM }}
+            FAB_IMAGES_SUFFIX=dev
+            FAB_AUTH_REALM_URL=${{ env.FAB_AUTH_REALM_URL }}
             FAB_API_URL=${{ env.FAB_API_URL }}
           tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/admin-go:${{ env.FAB_TAG }}
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/amn-go:${{ env.FAB_TAG }}
