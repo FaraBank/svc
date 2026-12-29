@@ -1268,6 +1268,62 @@
 			]
 		},
 		{
+			"id": "5a6b65a3-85ba-421e-8b1a-60cbd5022d98",
+			"clientId": "PWA",
+			"name": "",
+			"description": "",
+			"rootUrl": "",
+			"adminUrl": "",
+			"baseUrl": "",
+			"surrogateAuthRequired": false,
+			"enabled": true,
+			"alwaysDisplayInConsole": false,
+			"clientAuthenticatorType": "client-secret",
+			"redirectUris": [
+				"http://localhost:5191/auth/callback",
+				"http://localhost:19291/auth/callback"
+			],
+			"webOrigins": [
+				"http://localhost:5191",
+				"http://localhost:19291"
+			],
+			"notBefore": 0,
+			"bearerOnly": false,
+			"consentRequired": false,
+			"standardFlowEnabled": true,
+			"implicitFlowEnabled": false,
+			"directAccessGrantsEnabled": false,
+			"serviceAccountsEnabled": false,
+			"publicClient": true,
+			"frontchannelLogout": true,
+			"protocol": "openid-connect",
+			"attributes": {
+				"oidc.ciba.grant.enabled": "false",
+				"backchannel.logout.session.required": "true",
+				"post.logout.redirect.uris": "http://localhost:5191/##http://localhost:19291/",
+				"display.on.consent.screen": "false",
+				"oauth2.device.authorization.grant.enabled": "false",
+				"backchannel.logout.revoke.offline.tokens": "false",
+				"pkce.code.challenge.method": "S256"
+			},
+			"authenticationFlowBindingOverrides": {},
+			"fullScopeAllowed": true,
+			"nodeReRegistrationTimeout": -1,
+			"defaultClientScopes": [
+				"web-origins",
+				"acr",
+				"roles",
+				"profile",
+				"email"
+			],
+			"optionalClientScopes": [
+				"address",
+				"phone",
+				"offline_access",
+				"microprofile-jwt"
+			]
+		},
+		{
 			"id": "9545a5af-038d-4bf8-87c1-26b99b0c4625",
 			"clientId": "realm-management",
 			"name": "${client_realm-management}",
