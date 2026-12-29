@@ -675,11 +675,11 @@
 			"clientAuthenticatorType": "client-secret",
 			"redirectUris": [
 				"http://localhost:5173/*",
-				"https://macad.farabank.app/*",
+				"https://fab-mac-amn.homayouny.ir/*",
 				"https://winad.farabank.app/*"
 			],
 			"webOrigins": [
-				"https://macad.farabank.app",
+				"https://fab-mac-amn.homayouny.ir",
 				"http://localhost:5173",
 				"https://winad.farabank.app"
 			],
@@ -696,7 +696,7 @@
 			"attributes": {
 				"oidc.ciba.grant.enabled": "false",
 				"backchannel.logout.session.required": "true",
-				"post.logout.redirect.uris": "http://localhost:5173/*##https://winad.farabank.app/*##https://macad.farabank.app/*",
+				"post.logout.redirect.uris": "http://localhost:5173/*##https://winad.farabank.app/*##https://fab-mac-amn.homayouny.ir/*",
 				"oauth2.device.authorization.grant.enabled": "false",
 				"display.on.consent.screen": "false",
 				"backchannel.logout.revoke.offline.tokens": "false"
@@ -964,11 +964,11 @@
 			"alwaysDisplayInConsole": false,
 			"clientAuthenticatorType": "client-secret",
 			"redirectUris": [
-				"https://mackmp.farabank.app/oauth/callback",
+				"https://fab-mac-kmp.homayouny.ir/oauth/callback",
 				"https://winkmp.farabank.app/oauth/callback"
 			],
 			"webOrigins": [
-				"https://mackmp.farabank.app",
+				"https://fab-mac-kmp.homayouny.ir",
 				"https://winkmp.farabank.app"
 			],
 			"notBefore": 0,
@@ -984,7 +984,7 @@
 			"attributes": {
 				"oidc.ciba.grant.enabled": "false",
 				"backchannel.logout.session.required": "true",
-				"post.logout.redirect.uris": "+",
+				"post.logout.redirect.uris": "+##https://fab-mac-kmp.homayouny.ir##https://winkmp.farabank.app",
 				"display.on.consent.screen": "false",
 				"oauth2.device.authorization.grant.enabled": "false",
 				"backchannel.logout.revoke.offline.tokens": "false"
@@ -1382,20 +1382,26 @@
 			"clientAuthenticatorType": "client-secret",
 			"redirectUris": [
 				"http://localhost:50000/swagger/oauth2-redirect.html",
+				"http://localhost:19190/swagger/oauth2-redirect.html",
+				"http://localhost:19390/swagger/oauth2-redirect.html",
+				"https://localhost:20001/swagger/oauth2-redirect.html",
 				"http://localhost:20000/swagger/oauth2-redirect.html",
 				"http://localhost:10000/swagger/oauth2-redirect.html",
 				"http://localhost:40000/swagger/oauth2-redirect.html",
 				"https://winapi.farabank.app/swagger/oauth2-redirect.html",
 				"http://localhost:30000/swagger/oauth2-redirect.html",
-				"https://macapi.farabank.app/swagger/oauth2-redirect.html"
+				"https://fab-mac-api.homayouny.ir/swagger/oauth2-redirect.html"
 			],
 			"webOrigins": [
 				"http://localhost:30000",
 				"http://localhost:40000",
 				"http://localhost:20000",
 				"http://localhost:50000",
+				"http://localhost:19190",
+				"http://localhost:19390",
+				"https://localhost:20001",
 				"https://winapi.farabank.app",
-				"https://macapi.farabank.app",
+				"https://fab-mac-api.homayouny.ir",
 				"http://localhost:10000"
 			],
 			"notBefore": 0,

@@ -70,5 +70,8 @@ jobs:
           push: true
           platforms: linux/amd64,linux/arm64
           build-args: |
+            CB_VER=${{ env.CB_VER }}
+            NX_VER=${{ env.NX_VER }}
+            FAB_NGINX_SSL=${{ env.FAB_NGINX_SSL }}
           tags: |
             ghcr.io/${{ env.OWNER_LOWERCASE }}/nginx-go:${{ env.FAB_TAG }}

@@ -22,7 +22,7 @@ services:
       oseg:
         condition: service_healthy
     ports:
-      - "30000:8080"
+      - "19190:8080"
     healthcheck:
       test:
         [
@@ -34,59 +34,61 @@ services:
       retries: 3
       start_period: 10s
 
-  fab_admin:
-    image: ghcr.io/farabank/admin-go:${FAB_TAG}
-    hostname: fab-admin
+  fab_amn:
+    image: ghcr.io/farabank/amn-go:${FAB_TAG}
+    hostname: fab-amn
     build:
-      context: ./FaraBank/Admin/
+      context: ./FaraBank/Amn/
       dockerfile: Dockerfile
       args:
         FAB_AD_VER: ${FAB_TAG}
         FAB_IMAGES_SUFFIX: ${FAB_IMAGES_SUFFIX}
         FAB_AUTH_REALM_URL: ${FAB_AUTH_REALM_URL}
         FAB_API_URL: ${FAB_API_URL}
-    container_name: fab__svc__admin
+    container_name: fab__svc__amn
     restart: always
     depends_on:
       fab_api:
         condition: service_healthy
     ports:
-      - "30001:80"
+      - "19192:80"
 
-  # nginx:
-  #   profiles:
-  #     - nginx
-  #     - api
-  #   build:
-  #     context: ./NGinX/
-  #     dockerfile: Dockerfile
-  #   image: ghcr.io/farabank/nginx-go:${FAB_TAG}
-  #   container_name: fab__svc__nginx
-  #   hostname: fab-nginx
-  #   ports:
-  #     - "10010:10010"
-  #     - "10011:10011"
-  #     - "10012:10012"
-  #     - "10013:10013"
-  #   depends_on:
-  #     - sw-s3
-  #     - kckc
-  #     - fab_api
-  #     - fab_admin
+  nginx:
+    build:
+      context: ./NGinX/
+      dockerfile: Dockerfile
+      args:
+        CB_VER: ${CB_VER}
+        NX_VER: ${NX_VER}
+        FAB_NGINX_SSL: false
+    image: ghcr.io/farabank/nginx-go:${FAB_TAG}
+    container_name: fab__svc__nginx
+    hostname: fab-nginx
+    restart: always
+    secrets:
+      - source: cloudflare_api_token
+        target: /etc/cloudflare.token
+    volumes:
+      - ltse_keys_vl:/etc/letsencrypt
+      - ltse_libs_vl:/var/lib/letsencrypt
+    ports:
+      - "19100:8000"
+      - "19102:8002"
+      - "19113:8013"
+      - "19114:8014"
+    depends_on:
+      - sw-s3
+      - kckc
+      - fab_api
+      - fab_amn
 
   sw-mt:
-    profiles:
-      - sw
-      - api
     image: chrislusf/seaweedfs:latest
     container_name: fab__svc__sw_master
     hostname: fab-sw-master
     command: master
 
   sw-vl:
-    profiles:
-      - sw
-      - api
     image: chrislusf/seaweedfs:latest
     container_name: fab__svc__sw_volume
     hostname: fab-sw-volume
@@ -97,9 +99,6 @@ services:
       - sw_vl:/data
 
   sw-fl:
-    profiles:
-      - sw
-      - api
     image: chrislusf/seaweedfs:latest
     container_name: fab__svc__sw_filer
     hostname: fab-sw-filer
@@ -108,9 +107,6 @@ services:
       - sw-mt
 
   sw-s3:
-    profiles:
-      - sw
-      - api
     image: chrislusf/seaweedfs:latest
     container_name: fab__svc__sw_s3
     hostname: fab-sw-s3
@@ -162,10 +158,6 @@ services:
     restart: on-failure:5
   pgui:
     image: ghcr.io/farabank/pgxui-go:${FAB_TAG}
-    profiles:
-      - pg
-      - kc
-      - api
     build:
       context: ./Postgres/UI/
       dockerfile: Dockerfile
@@ -180,17 +172,15 @@ services:
       - pg_fab_dml_api_password
       - pg_kc_owner_password
     container_name: fab__svc__pg_mg
+    hostname: pg-mg
     restart: always
     ports:
-      - "39998:80"
+      - "19184:80"
     depends_on:
       pgdb:
         condition: service_healthy
   kckc:
     image: ghcr.io/farabank/kcxkc-go:${FAB_TAG}
-    profiles:
-      - kc
-      - api
     build:
       context: ./KeyCloak/
       dockerfile: Dockerfile
@@ -203,7 +193,7 @@ services:
     hostname: kc
     restart: always
     ports:
-      - "39999:8080"
+      - "19183:8080"
     depends_on:
       pgdb:
         condition: service_healthy
@@ -214,13 +204,14 @@ services:
       dockerfile: Dockerfile
       args:
         OS_EG_VER: ${OS_EG_VER}
+        ND_OSEG_VER: ${ND_OSEG_VER}
     secrets:
       - opensearch_password
     container_name: fab__svc__os_eg
     restart: always
     ports:
-      - "39996:9200"
-      - "39995:9600"
+      - "19185:9200"
+      - "19186:9600"
     depends_on:
       pgdb:
         condition: service_healthy
@@ -247,7 +238,7 @@ services:
     container_name: fab__svc__os_ui
     restart: always
     ports:
-      - "39997:5601"
+      - "19187:5601"
     depends_on:
       oseg:
         condition: service_healthy
@@ -256,6 +247,10 @@ volumes:
     name: fab__svc__pg
   sw_vl:
     name: fab__svc__sw_vl
+  ltse_keys_vl:
+    name: fab__svc__ltse_keys_vl
+  ltse_libs_vl:
+    name: fab__svc__ltse_libs_vl
 
 secrets:
   pg_password:
@@ -274,3 +269,5 @@ secrets:
     file: ./.secrets/kc_admin_password
   opensearch_password:
     file: ./.secrets/opensearch_password
+  cloudflare_api_token:
+    file: ./.secrets/cloudflare_api_token

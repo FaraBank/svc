@@ -1,6 +1,6 @@
 ARG OS_EG_VER
 # Must be a glibc (Debian) node tag: the binary is copied into the glibc-based OpenSearch image.
-ARG ND_OSEG_VER=24-slim
+ARG ND_OSEG_VER
 FROM node:${ND_OSEG_VER} AS node-source
 RUN npm install -g zxcvbn
 
