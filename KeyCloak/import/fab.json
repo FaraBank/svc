@@ -676,10 +676,12 @@
 			"redirectUris": [
 				"http://localhost:5173/*",
 				"https://fab-mac-amn.behzadian.com/*",
+				"https://fab-win-amn.behzadian.com/*",
 				"https://amn.farabank.app/*"
 			],
 			"webOrigins": [
 				"https://fab-mac-amn.behzadian.com",
+				"https://fab-win-amn.behzadian.com",
 				"http://localhost:5173",
 				"https://amn.farabank.app"
 			],
@@ -696,7 +698,7 @@
 			"attributes": {
 				"oidc.ciba.grant.enabled": "false",
 				"backchannel.logout.session.required": "true",
-				"post.logout.redirect.uris": "http://localhost:5173/*##https://amn.farabank.app/*##https://fab-mac-amn.behzadian.com/*",
+				"post.logout.redirect.uris": "http://localhost:5173/*##https://amn.farabank.app/*##https://fab-mac-amn.behzadian.com/*##https://fab-win-amn.behzadian.com/*",
 				"oauth2.device.authorization.grant.enabled": "false",
 				"display.on.consent.screen": "false",
 				"backchannel.logout.revoke.offline.tokens": "false"
@@ -965,10 +967,12 @@
 			"clientAuthenticatorType": "client-secret",
 			"redirectUris": [
 				"https://fab-mac-kmp.behzadian.com/oauth/callback",
+				"https://fab-win-kmp.behzadian.com/oauth/callback",
 				"https://kmp.farabank.app/oauth/callback"
 			],
 			"webOrigins": [
 				"https://fab-mac-kmp.behzadian.com",
+				"https://fab-win-kmp.behzadian.com",
 				"https://kmp.farabank.app"
 			],
 			"notBefore": 0,
@@ -984,7 +988,7 @@
 			"attributes": {
 				"oidc.ciba.grant.enabled": "false",
 				"backchannel.logout.session.required": "true",
-				"post.logout.redirect.uris": "+##https://fab-mac-kmp.behzadian.com##https://kmp.farabank.app",
+				"post.logout.redirect.uris": "+##https://fab-mac-kmp.behzadian.com##https://fab-win-kmp.behzadian.com##https://kmp.farabank.app",
 				"display.on.consent.screen": "false",
 				"oauth2.device.authorization.grant.enabled": "false",
 				"backchannel.logout.revoke.offline.tokens": "false"
@@ -1386,8 +1390,13 @@
 				"http://localhost:19190/swagger/oauth2-redirect.html",
 				"http://localhost:19300/swagger/oauth2-redirect.html",
 				"http://localhost:19390/swagger/oauth2-redirect.html",
+				"http://localhost:19200/swagger/oauth2-redirect.html",
+				"http://localhost:19290/swagger/oauth2-redirect.html",
+				"http://localhost:19400/swagger/oauth2-redirect.html",
+				"http://localhost:19490/swagger/oauth2-redirect.html",
 				"https://api.farabank.app/swagger/oauth2-redirect.html",
-				"https://fab-mac-api.behzadian.com/swagger/oauth2-redirect.html"
+				"https://fab-mac-api.behzadian.com/swagger/oauth2-redirect.html",
+				"https://fab-win-api.behzadian.com/swagger/oauth2-redirect.html"
 			],
 			"webOrigins": [
 				"http://localhost:8080",
@@ -1395,8 +1404,13 @@
 				"http://localhost:19190",
 				"http://localhost:19300",
 				"http://localhost:19390",
+				"http://localhost:19200",
+				"http://localhost:19290",
+				"http://localhost:19400",
+				"http://localhost:19490",
 				"https://api.farabank.app",
-				"https://fab-mac-api.behzadian.com"
+				"https://fab-mac-api.behzadian.com",
+				"https://fab-win-api.behzadian.com"
 			],
 			"notBefore": 0,
 			"bearerOnly": false,

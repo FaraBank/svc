@@ -1,7 +1,8 @@
 # Host ports are 19SNN:
 #   19xxx  FaraBank
 #   191xx  this file (svc-fab)
-#   193xx  api-fab/compose.yml (its KeyCloak is the exception: 19999)
+#   193xx  api-fab/compose.yml
+#   192xx, 194xx  other FaraBank stacks, same NN
 # NN is the service, the same in every compose file:
 #   00-19  behind nginx: 00 api, 02 amn, 13 KeyCloak, 14 files (S3)
 #   83     KeyCloak
