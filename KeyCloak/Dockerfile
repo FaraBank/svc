@@ -1,33 +1,26 @@
 ARG KC_EG_VER
 FROM quay.io/keycloak/keycloak:${KC_EG_VER}
 
-# Copy realms
-COPY import/fb-realm.json /opt/keycloak/data/import/fb-realm.json
+COPY import/fab.json /opt/keycloak/data/import/fab.json
+COPY --from=shared --chmod=644 read-secret.sh /usr/local/lib/read-secret.sh
+COPY secret-entry.sh /opt/keycloak/secret-entry.sh
 
-ARG PG_KC_OWNER_PWD
-RUN test -n "${PG_KC_OWNER_PWD}" && echo "PG_KC_OWNER_PWD is `${PG_KC_OWNER_PWD}`"
-
-ARG KC_ADMIN_PWD
-RUN test -n "${KC_ADMIN_PWD}" && echo "KC_ADMIN_PWD is `${KC_ADMIN_PWD}`"
-
-# Default configuration
 ENV KC_DB=postgres
 ENV KC_DB_URL=jdbc:postgresql://pgdb:5432/kc
 ENV KC_DB_USERNAME=kc_owner
-ENV KC_DB_PASSWORD=${PG_KC_OWNER_PWD}
-#ENV KC_HOSTNAME=http://auth.farabank.local:19994
 ENV KC_HOSTNAME_STRICT=false
-ENV KC_HOSTNAME_STRICT_HTTPS=false
 ENV KC_LOG_LEVEL=info
 ENV KC_METRICS_ENABLED=true
 ENV KC_HEALTH_ENABLED=true
-ENV KEYCLOAK_ADMIN=admin
-ENV KEYCLOAK_ADMIN_PASSWORD=${KC_ADMIN_PWD}
+# Keep /health on 8080, where the API checks it. Metrics are on the management port, 9000.
+ENV KC_HTTP_MANAGEMENT_HEALTH_ENABLED=false
+ENV KC_BOOTSTRAP_ADMIN_USERNAME=admin
 ENV KC_HTTP_ENABLED=true
 ENV KC_PROXY_HEADERS=xforwarded
 
-#KC < 23
-ENV KC_PROXY=edge
+USER root
+RUN chmod 755 /opt/keycloak/secret-entry.sh
+USER 1000
 
-ENTRYPOINT ["/opt/keycloak/bin/kc.sh"]
+ENTRYPOINT ["/bin/sh", "/opt/keycloak/secret-entry.sh"]
 CMD ["start", "--import-realm"]

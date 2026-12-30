@@ -1,0 +1,288 @@
+# Host ports are 19SNN:
+#   19xxx  FaraBank
+#   191xx  this file (svc-fab)
+#   193xx  api-fab/compose.yml
+#   192xx, 194xx  other FaraBank stacks, same NN
+# NN is the service, the same in every compose file:
+#   00-19  behind nginx: 00 api, 02 amn, 13 KeyCloak, 14 files (S3)
+#   83     KeyCloak
+#   84     pgAdmin
+#   85-87  OpenSearch: 85 REST, 86 performance analyzer, 87 dashboards
+#   88     PostgreSQL
+#   89     files (S3)
+#   90     api, direct
+#   92     amn, direct
+services:
+  fab_api:
+    image: ghcr.io/farabank/api-go:${FAB_TAG}
+    hostname: fab-api
+    build:
+      context: ./FaraBank/Api/
+      additional_contexts:
+        shared: ./scripts
+      dockerfile: Dockerfile
+      args:
+        FAB_AP_VER: ${FAB_TAG}
+        FAB_IMAGES_SUFFIX: ${FAB_IMAGES_SUFFIX}
+        FAB_AUTH_REALM_URL: ${FAB_AUTH_REALM_URL}
+        FAB_FILES_PUB_URL: ${FAB_FILES_PUB_URL}
+    container_name: fab__svc__api
+    restart: always
+    environment:
+      AuthConfig__PublicRealmUrl: ${FAB_AUTH_REALM_URL}
+    secrets:
+      - pg_fab_dml_api_password
+      - pg_fab_ddl_fw_password
+    depends_on:
+      pgdb:
+        condition: service_healthy
+      oseg:
+        condition: service_healthy
+    ports:
+      - "19190:8080"
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/health | grep -qE '^(200|401)$'",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  fab_amn:
+    image: ghcr.io/farabank/amn-go:${FAB_TAG}
+    hostname: fab-amn
+    build:
+      context: ./FaraBank/Amn/
+      dockerfile: Dockerfile
+      args:
+        FAB_AD_VER: ${FAB_TAG}
+        FAB_IMAGES_SUFFIX: ${FAB_IMAGES_SUFFIX}
+        FAB_AUTH_REALM_URL: ${FAB_AUTH_REALM_URL}
+        FAB_API_URL: ${FAB_API_URL}
+    container_name: fab__svc__amn
+    restart: always
+    depends_on:
+      fab_api:
+        condition: service_healthy
+    ports:
+      - "19192:80"
+
+  nginx:
+    build:
+      context: ./NGinX/
+      dockerfile: Dockerfile
+      args:
+        CB_VER: ${CB_VER}
+        NX_VER: ${NX_VER}
+        FAB_NGINX_SSL: false
+    image: ghcr.io/farabank/nginx-go:${FAB_TAG}
+    container_name: fab__svc__nginx
+    hostname: fab-nginx
+    restart: always
+    secrets:
+      - source: cloudflare_api_token
+        target: /etc/cloudflare.token
+    volumes:
+      - ltse_keys_vl:/etc/letsencrypt
+      - ltse_libs_vl:/var/lib/letsencrypt
+    ports:
+      - "19100:8000"
+      - "19102:8002"
+      - "19113:8013"
+      - "19114:8014"
+    depends_on:
+      - sw-s3
+      - kckc
+      - fab_api
+      - fab_amn
+
+  sw-mt:
+    image: chrislusf/seaweedfs:latest
+    container_name: fab__svc__sw_master
+    hostname: fab-sw-master
+    command: master
+
+  sw-vl:
+    image: chrislusf/seaweedfs:latest
+    container_name: fab__svc__sw_volume
+    hostname: fab-sw-volume
+    command: volume -mserver=sw-mt:9333 -dir=/data
+    depends_on:
+      - sw-mt
+    volumes:
+      - sw_vl:/data
+
+  sw-fl:
+    image: chrislusf/seaweedfs:latest
+    container_name: fab__svc__sw_filer
+    hostname: fab-sw-filer
+    command: filer -master=sw-mt:9333
+    depends_on:
+      - sw-mt
+
+  sw-s3:
+    image: chrislusf/seaweedfs:latest
+    container_name: fab__svc__sw_s3
+    hostname: fab-sw-s3
+    command: s3 -filer=sw-fl:8888
+    environment:
+      - AWS_ACCESS_KEY_ID=FILE_S3_KEY
+      - AWS_SECRET_ACCESS_KEY=SECRET33
+    depends_on:
+      - sw-fl
+  pgdb:
+    image: ghcr.io/farabank/pgxdb-go:${FAB_TAG}
+    build:
+      context: ./Postgres/Engine/
+      additional_contexts:
+        shared: ./scripts
+      dockerfile: Dockerfile
+      args:
+        PG_EG_VER: ${PG_EG_VER}
+        PG_PG_USR: ${PG_PG_USR}
+        PG_PG_DB: ${PG_PG_DB}
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/pg_password
+    secrets:
+      - pg_password
+      - pg_fab_owner_password
+      - pg_fab_ddl_fw_password
+      - pg_fab_dml_api_password
+      - pg_kc_owner_password
+    container_name: fab__svc__pg_eg
+    restart: always
+    volumes:
+      - fab_pg:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pg -d fab"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+  pgui:
+    image: ghcr.io/farabank/pgxui-go:${FAB_TAG}
+    build:
+      context: ./Postgres/UI/
+      additional_contexts:
+        shared: ./scripts
+      dockerfile: Dockerfile
+      args:
+        PG_MG_VER: ${PG_MG_VER}
+        PG_MG_EMAIL: ${PG_MG_EMAIL}
+    secrets:
+      - pgadmin_password
+      - pg_password
+      - pg_fab_owner_password
+      - pg_fab_ddl_fw_password
+      - pg_fab_dml_api_password
+      - pg_kc_owner_password
+    container_name: fab__svc__pg_mg
+    hostname: pg-mg
+    restart: always
+    ports:
+      - "19184:80"
+    depends_on:
+      pgdb:
+        condition: service_healthy
+  kckc:
+    image: ghcr.io/farabank/kcxkc-go:${FAB_TAG}
+    build:
+      context: ./KeyCloak/
+      additional_contexts:
+        shared: ./scripts
+      dockerfile: Dockerfile
+      args:
+        KC_EG_VER: ${KC_EG_VER}
+    secrets:
+      - pg_kc_owner_password
+      - kc_admin_password
+    container_name: fab__svc__kc_eg
+    hostname: kc
+    restart: always
+    ports:
+      - "19183:8080"
+    depends_on:
+      pgdb:
+        condition: service_healthy
+  oseg:
+    image: ghcr.io/farabank/osxeg-go:${FAB_TAG}
+    build:
+      context: ./OpenSearch/Engine/
+      additional_contexts:
+        shared: ./scripts
+      dockerfile: Dockerfile
+      args:
+        OS_EG_VER: ${OS_EG_VER}
+        ND_VER: ${ND_VER}
+    secrets:
+      - opensearch_password
+    container_name: fab__svc__os_eg
+    restart: always
+    ports:
+      - "19185:9200"
+      - "19186:9600"
+    depends_on:
+      pgdb:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - |
+          pw=$$(tr -d '\r\n' < /run/secrets/opensearch_password)
+          curl -fsS -u "admin:$$pw" -k https://localhost:9200
+      interval: 30s
+      timeout: 10s
+      retries: 12
+      start_period: 60s
+  osui:
+    image: ghcr.io/farabank/osxui-go:${FAB_TAG}
+    build:
+      context: ./OpenSearch/UI/
+      additional_contexts:
+        shared: ./scripts
+      dockerfile: Dockerfile
+      args:
+        OS_UI_VER: ${OS_UI_VER}
+        OS_EG_URL: ${OS_EG_URL}
+    secrets:
+      - opensearch_password
+    container_name: fab__svc__os_ui
+    restart: always
+    ports:
+      - "19187:5601"
+    depends_on:
+      oseg:
+        condition: service_healthy
+volumes:
+  fab_pg:
+    name: fab__svc__pg
+  sw_vl:
+    name: fab__svc__sw_vl
+  ltse_keys_vl:
+    name: fab__svc__ltse_keys_vl
+  ltse_libs_vl:
+    name: fab__svc__ltse_libs_vl
+
+# _secrets holds default passwords for development and is in git.
+# Production must set FAB_SECRETS_DIR=./.secrets, which is not in git.
+secrets:
+  pg_password:
+    file: ${FAB_SECRETS_DIR:-./_secrets}/pg_password
+  pg_fab_owner_password:
+    file: ${FAB_SECRETS_DIR:-./_secrets}/pg_fab_owner_password
+  pg_fab_ddl_fw_password:
+    file: ${FAB_SECRETS_DIR:-./_secrets}/pg_fab_ddl_fw_password
+  pg_fab_dml_api_password:
+    file: ${FAB_SECRETS_DIR:-./_secrets}/pg_fab_dml_api_password
+  pg_kc_owner_password:
+    file: ${FAB_SECRETS_DIR:-./_secrets}/pg_kc_owner_password
+  pgadmin_password:
+    file: ${FAB_SECRETS_DIR:-./_secrets}/pgadmin_password
+  kc_admin_password:
+    file: ${FAB_SECRETS_DIR:-./_secrets}/kc_admin_password
+  opensearch_password:
+    file: ${FAB_SECRETS_DIR:-./_secrets}/opensearch_password
+  cloudflare_api_token:
+    file: ${FAB_SECRETS_DIR:-./_secrets}/cloudflare_api_token

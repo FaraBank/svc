@@ -13,36 +13,36 @@
 			}
 		},
 		"2": {
-			"Name": "FB OWN",
+			"Name": "FAB OWN",
 			"Group": "Servers",
 			"Host": "pgdb",
 			"Port": 5432,
 			"MaintenanceDB": "postgres",
-			"Username": "fb_owner",
+			"Username": "fab_owner",
 			"SSLMode": "prefer",
 			"ConnectionParameters": {
 				"passfile": "/var/lib/pgadmin/.pgpass"
 			}
 		},
 		"3": {
-			"Name": "FB DDL",
+			"Name": "FAB DDL",
 			"Group": "Servers",
 			"Host": "pgdb",
 			"Port": 5432,
 			"MaintenanceDB": "postgres",
-			"Username": "fb_ddl_fw",
+			"Username": "fab_ddl_fw",
 			"SSLMode": "prefer",
 			"ConnectionParameters": {
 				"passfile": "/var/lib/pgadmin/.pgpass"
 			}
 		},
 		"4": {
-			"Name": "FB DML",
+			"Name": "FAB DML",
 			"Group": "Servers",
 			"Host": "pgdb",
 			"Port": 5432,
 			"MaintenanceDB": "postgres",
-			"Username": "fb_dml_api",
+			"Username": "fab_dml_api",
 			"SSLMode": "prefer",
 			"ConnectionParameters": {
 				"passfile": "/var/lib/pgadmin/.pgpass"

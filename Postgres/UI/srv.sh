@@ -1,14 +1,20 @@
 #!/bin/sh
+set -e
 
+. /usr/local/lib/read-secret.sh
 
-# Create pgpass file in pgAdmin's storage directory
+pgpass_escape() {
+	printf '%s' "$1" | sed 's/\\/\\\\/g; s/:/\\:/g'
+}
+
 mkdir -p /var/lib/pgadmin
-echo "pgdb:5432:*:pg:${PG_PG_PWD}" >> /var/lib/pgadmin/.pgpass
-echo "pgdb:5432:*:fb_owner:${PG_FB_OWNER_PWD}" >> /var/lib/pgadmin/.pgpass
-echo "pgdb:5432:*:fb_ddl_fw:${PG_FB_DDL_FW_PWD}" >> /var/lib/pgadmin/.pgpass
-echo "pgdb:5432:*:fb_dml_api:${PG_FB_DML_API_PWD}" >> /var/lib/pgadmin/.pgpass
-echo "pgdb:5432:*:kc_owner:${PG_KC_OWNER_PWD}" >> /var/lib/pgadmin/.pgpass
-chmod 600 /var/lib/pgadmin/.pgpass
+passfile=/var/lib/pgadmin/.pgpass
+: > "$passfile"
+printf '%s\n' "pgdb:5432:*:pg:$(pgpass_escape "$(read_secret /run/secrets/pg_password)")" >> "$passfile"
+printf '%s\n' "pgdb:5432:*:fab_owner:$(pgpass_escape "$(read_secret /run/secrets/pg_fab_owner_password)")" >> "$passfile"
+printf '%s\n' "pgdb:5432:*:fab_ddl_fw:$(pgpass_escape "$(read_secret /run/secrets/pg_fab_ddl_fw_password)")" >> "$passfile"
+printf '%s\n' "pgdb:5432:*:fab_dml_api:$(pgpass_escape "$(read_secret /run/secrets/pg_fab_dml_api_password)")" >> "$passfile"
+printf '%s\n' "pgdb:5432:*:kc_owner:$(pgpass_escape "$(read_secret /run/secrets/pg_kc_owner_password)")" >> "$passfile"
+chmod 600 "$passfile"
 
-
-/entrypoint.sh
+exec /entrypoint.sh

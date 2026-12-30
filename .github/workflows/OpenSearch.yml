@@ -5,8 +5,8 @@ on:
     paths:
       - OpenSearch/**
       - .github/workflows/OpenSearch.yml
-      - '\+env'
-      - docker.tag
+      - scripts/read-secret.sh
+      - .github/scripts/check-workspace-token.sh
   workflow_dispatch:
 
 jobs:
@@ -36,7 +36,7 @@ jobs:
           cat > OpenSearch/UI/.tls/admin.pem <<'EOF'
           ${{ vars.ADMIN_PUB_PEM }}
           EOF
-          
+
           cat > OpenSearch/UI/.tls/admin-key.pem <<'EOF'
           ${{ secrets.ADMIN_KEY_PEM }}
           EOF
@@ -48,15 +48,15 @@ jobs:
           cat > OpenSearch/Engine/.tls/admin.pem <<'EOF'
           ${{ vars.ADMIN_PUB_PEM }}
           EOF
-          
+
           cat > OpenSearch/Engine/.tls/admin-key.pem <<'EOF'
           ${{ secrets.ADMIN_KEY_PEM }}
           EOF
-          
+
           cat > OpenSearch/Engine/.tls/node1.pem <<'EOF'
           ${{ vars.NODE1_PUB_PEM }}
           EOF
-          
+
           cat > OpenSearch/Engine/.tls/node1-key.pem <<'EOF'
           ${{ secrets.NODE1_KEY_PEM }}
           EOF
@@ -64,9 +64,29 @@ jobs:
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
 
+      - name: Check Workspace token
+        id: workspace
+        env:
+          FAB_REPOS_RO_FG_PAT: ${{ secrets.FAB_REPOS_RO_FG_PAT }}
+          BRANCH: ${{ github.ref_name }}
+        run: bash .github/scripts/check-workspace-token.sh
+
+      - name: Checkout Workspace
+        uses: actions/checkout@v7
+        with:
+          repository: FaraBank/Workspace
+          ref: ${{ steps.workspace.outputs.ref }}
+          token: ${{ secrets.FAB_REPOS_RO_FG_PAT }}
+          path: .farabank-workspace
+          persist-credentials: false
+          sparse-checkout: |
+            +env
+            .github/scripts
+          sparse-checkout-cone-mode: false
+
       - name: Load +env
         run: |
-          cat +env >> $GITHUB_ENV
+          cat .farabank-workspace/+env >> $GITHUB_ENV
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
@@ -79,31 +99,35 @@ jobs:
         run: echo ${{ github.ref == 'refs/heads/main' }}
 
       - name: Resolve TAG
-        run: bash .github/scripts/tag.sh
+        run: |
+          cleanup() { rm -rf .farabank-workspace; }
+          trap cleanup EXIT
+          bash .farabank-workspace/.github/scripts/tag.sh
 
       - name: Build OpenSearch Engine
         uses: docker/build-push-action@v7
         with:
           context: ./OpenSearch/Engine
+          build-contexts: shared=./scripts
           push: true
           platforms: linux/amd64,linux/arm64
           build-args: |
             BUILD_MODE=CI
             OS_EG_VER=${{ env.OS_EG_VER }}
-            OS_EG_PWD=${{ env.OS_EG_PWD }}
+            ND_VER=${{ env.ND_VER }}
           tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/osxeg:${{ env.TAG }}
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/osxeg-go:${{ env.FAB_TAG }}
 
       - name: Build OpenSearch UI
         uses: docker/build-push-action@v7
         with:
           context: ./OpenSearch/UI
+          build-contexts: shared=./scripts
           push: true
           platforms: linux/amd64,linux/arm64
           build-args: |
             BUILD_MODE=CI
             OS_UI_VER=${{ env.OS_UI_VER }}
-            OS_EG_PWD=${{ env.OS_EG_PWD }}
             OS_EG_URL=${{ env.OS_EG_URL }}
           tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/osxui:${{ env.TAG }}
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/osxui-go:${{ env.FAB_TAG }}

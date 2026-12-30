@@ -5,8 +5,7 @@ on:
     paths:
       - NGinX/**
       - .github/workflows/NGinX.yml
-      - '\+env'
-      - docker.tag
+      - .github/scripts/check-workspace-token.sh
   workflow_dispatch:
 
 jobs:
@@ -27,9 +26,29 @@ jobs:
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
 
+      - name: Check Workspace token
+        id: workspace
+        env:
+          FAB_REPOS_RO_FG_PAT: ${{ secrets.FAB_REPOS_RO_FG_PAT }}
+          BRANCH: ${{ github.ref_name }}
+        run: bash .github/scripts/check-workspace-token.sh
+
+      - name: Checkout Workspace
+        uses: actions/checkout@v7
+        with:
+          repository: FaraBank/Workspace
+          ref: ${{ steps.workspace.outputs.ref }}
+          token: ${{ secrets.FAB_REPOS_RO_FG_PAT }}
+          path: .farabank-workspace
+          persist-credentials: false
+          sparse-checkout: |
+            +env
+            .github/scripts
+          sparse-checkout-cone-mode: false
+
       - name: Load +env
         run: |
-          cat +env >> $GITHUB_ENV
+          cat .farabank-workspace/+env >> $GITHUB_ENV
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
@@ -38,11 +57,11 @@ jobs:
         run: |
           echo "OWNER_LOWERCASE=$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
 
-      - name: Push?
-        run: echo ${{ github.ref == 'refs/heads/main' }}
-
       - name: Resolve TAG
-        run: bash .github/scripts/tag.sh
+        run: |
+          cleanup() { rm -rf .farabank-workspace; }
+          trap cleanup EXIT
+          bash .farabank-workspace/.github/scripts/tag.sh
 
       - name: Build NGinX Api
         uses: docker/build-push-action@v7
@@ -51,5 +70,8 @@ jobs:
           push: true
           platforms: linux/amd64,linux/arm64
           build-args: |
+            CB_VER=${{ env.CB_VER }}
+            NX_VER=${{ env.NX_VER }}
+            FAB_NGINX_SSL=${{ env.FAB_NGINX_SSL }}
           tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/nginx-go:${{ env.TAG }}
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/nginx-go:${{ env.FAB_TAG }}
