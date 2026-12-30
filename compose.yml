@@ -28,6 +28,8 @@ services:
         FAB_FILES_PUB_URL: ${FAB_FILES_PUB_URL}
     container_name: fab__svc__api
     restart: always
+    environment:
+      AuthConfig__PublicRealmUrl: ${FAB_AUTH_REALM_URL}
     secrets:
       - pg_fab_dml_api_password
       - pg_fab_ddl_fw_password
